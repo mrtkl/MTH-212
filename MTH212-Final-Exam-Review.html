@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MTH 212 Final Exam Review | Oregon State University</title>
+<meta name="author" content="Dr. Murat Kol">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Barlow+Semi+Condensed:wght@600;700;800&display=swap">
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
+<style>
+
+/* Layout: a two-tab lab. Each tab is a big Venn diagram with its tools beside it (stacked on phones). */
+:root {
+  --bg: #f3f4f8;
+  --panel: #ffffff;
+  --paper: #ffffff;
+  --fg: #1f2433;
+  --muted: #5d6478;
+  --line: #d3d7e2;
+  --ink: #1f2433;
+  --accent: #3949ab;
+  --accent-ink: #ffffff;
+  --good: #2e7d4f; --good-bg: #e2f3e8;
+  --warn: #b3401a; --warn-bg: #fbe8e0;
+  --pen1: #c8372d; --pen2: #2160a8; --pen3: #2e8540; --pen4: #8a3fb0;
+  --answer: #c58b00;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "Atkinson Hyperlegible Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12141b; --panel: #1b1e28; --paper: #1f2330; --fg: #e8eaf2; --muted: #a0a6b8; --line: #343a4c; --ink: #e8eaf2;
+    --accent: #8c9cff; --accent-ink: #10131c; --good: #7fd19a; --good-bg: #1b3324; --warn: #f29a78; --warn-bg: #3a2219;
+    --pen1: #ff7b6e; --pen2: #6aa8ff; --pen3: #6fd08a; --pen4: #c88cf0; --answer: #f2c14e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12141b; --panel: #1b1e28; --paper: #1f2330; --fg: #e8eaf2; --muted: #a0a6b8; --line: #343a4c; --ink: #e8eaf2;
+  --accent: #8c9cff; --accent-ink: #10131c; --good: #7fd19a; --good-bg: #1b3324; --warn: #f29a78; --warn-bg: #3a2219;
+  --pen1: #ff7b6e; --pen2: #6aa8ff; --pen3: #6fd08a; --pen4: #c88cf0; --answer: #f2c14e;
+  color-scheme: dark;
+}
+html, body { background: var(--bg); color: var(--fg); }
+body { font-family: var(--body); font-size: 15px; line-height: 1.45; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 20px 32px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 14px; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(1.6rem, 3.6vw, 2.3rem); letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.1rem; margin: 0; }
+.byline { margin: 4px 0 0; font-size: 0.9rem; color: var(--muted); }
+.byline strong { color: var(--fg); }
+.lede { margin: 2px 0 0; color: var(--muted); max-width: 72ch; }
+.credit { text-align: center; font-size: 0.85rem; color: var(--muted); margin: 6px 0 0; }
+.label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 7px 12px; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+select, input[type="text"] { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 7px 10px; min-width: 0; }
+
+.topbar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
+.seg button { border: 0; border-radius: 0; padding: 7px 14px; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.field { display: grid; gap: 4px; }
+
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.tabs [role="tab"] { border: 1px solid transparent; border-bottom: 0; border-radius: 10px 10px 0 0; padding: 9px 16px; background: transparent; color: var(--muted); font-weight: 700; margin-bottom: -1px; }
+.tabs [role="tab"][aria-selected="true"] { background: var(--panel); border-color: var(--line); color: var(--fg); }
+
+.lab { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .lab { grid-template-columns: 1fr; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.diagram { position: relative; width: 100%; touch-action: manipulation; }
+.diagram canvas { display: block; width: 100%; border-radius: 10px; cursor: pointer; }
+.chip-layer { position: absolute; inset: 0; pointer-events: none; }
+.chip-layer .chip { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; }
+
+.sets { display: grid; gap: 4px; font-family: var(--mono); font-size: 0.98rem; overflow-wrap: anywhere; }
+.sets div b { font-family: var(--body); }
+.tray { display: flex; flex-wrap: wrap; gap: 6px; min-height: 44px; padding: 8px; border: 2px dashed var(--line); border-radius: 12px; }
+.tray:empty::before { content: "All elements are on the diagram."; color: var(--muted); font-size: 0.9rem; }
+.chip { min-width: 32px; height: 32px; padding: 0 8px; border-radius: 999px; font-family: var(--mono); font-weight: 600; font-size: 0.95rem; background: var(--panel); border: 2px solid var(--ink); touch-action: none; user-select: none; line-height: 1; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.chip.ok { border-color: var(--good); box-shadow: 0 0 0 3px var(--good-bg); }
+.chip.bad { border-color: var(--warn); box-shadow: 0 0 0 3px var(--warn-bg); }
+.chip.dragging { position: fixed !important; transform: translate(-50%, -50%); z-index: 50; pointer-events: none; box-shadow: 0 6px 14px rgba(0,0,0,.25); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.note { font-size: 0.92rem; border-radius: 10px; padding: 8px 10px; }
+.note.good { background: var(--good-bg); color: var(--good); }
+.note.warn { background: var(--warn-bg); color: var(--warn); }
+.note:empty { display: none; }
+.help { font-size: 0.88rem; color: var(--muted); margin: 0; }
+
+.qs { display: grid; gap: 10px; }
+.q { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; }
+.q .expr { font-family: var(--mono); font-weight: 600; font-size: 1.05rem; }
+.q .row input { flex: 1 1 140px; font-family: var(--mono); }
+.q .fb { font-size: 0.9rem; }
+.q .fb.good { color: var(--good); } .q .fb.warn { color: var(--warn); }
+
+.target { font-family: var(--mono); font-size: 1.35rem; font-weight: 600; overflow-wrap: anywhere; }
+.tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; }
+.tool { display: flex; align-items: center; gap: 8px; text-align: left; padding: 6px 8px; }
+.tool svg { flex: none; border-radius: 4px; border: 1px solid var(--line); }
+.tool[aria-pressed="true"] { border: 2px solid var(--accent); padding: 5px 7px; font-weight: 700; }
+.regions { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.regions button { text-align: left; font-size: 0.85rem; padding: 6px 8px; }
+.regions button small { display: block; color: var(--muted); font-size: 0.75rem; }
+.symbols { display: flex; flex-wrap: wrap; gap: 4px; }
+.symbols button { font-family: var(--mono); min-width: 38px; padding: 5px 8px; }
+details summary { cursor: pointer; font-weight: 700; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ===== Chapter 2 outline shell ===== */
+:root { --hl: #f2b632; --pv: #6d4aa8; --good: #23633a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hl: #f2c14e; --pv: #c4a4f0; } }
+:root[data-theme="dark"] { --hl: #f2c14e; --pv: #c4a4f0; }
+.shell { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .shell { grid-template-columns: 1fr; } }
+.pnav { position: sticky; top: 12px; display: grid; gap: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
+@media (max-width: 860px) { .pnav { position: static; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } .pnav .nav-h { grid-column: 1 / -1; } }
+.pnav .nav-h { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; margin: 8px 6px 2px; }
+.pnav .nav-h:first-child { margin-top: 2px; }
+.pnav a { display: block; text-decoration: none; color: var(--fg); padding: 7px 10px; border-radius: 9px; line-height: 1.25; }
+.pnav a small { display: block; color: var(--muted); font-size: 0.76rem; }
+.pnav a:hover { background: var(--bg); }
+.pnav a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.pnav a[aria-current="page"] small { color: var(--accent-ink); opacity: .85; }
+.page { display: grid; gap: 16px; min-width: 0; }
+.page > h2 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 800; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 0.8rem; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 3px 10px; }
+.tag b { color: var(--accent); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.card > h3, .card h3 { font-family: var(--display); font-weight: 600; font-size: 1.12rem; margin: 0; }
+.card h4 { margin: 0; font-size: 1rem; }
+.card p { margin: 0; }
+.prose { max-width: 78ch; display: grid; gap: 10px; }
+.prose ul, .prose ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.defn { border-left: 4px solid var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--panel)); padding: 10px 12px; border-radius: 0 10px 10px 0; }
+.defn b:first-child { color: var(--accent); }
+.ex { border-left: 4px solid var(--pen3); background: color-mix(in srgb, var(--pen3) 7%, var(--panel)); padding: 10px 12px; border-radius: 0 10px 10px 0; }
+.mono { font-family: var(--mono); }
+.ov { text-decoration: overline; text-decoration-thickness: 1.5px; }
+.teach { border: 1px dashed var(--pv); border-radius: 12px; padding: 0; }
+.teach > summary { padding: 10px 12px; color: var(--pv); }
+.teach > div { padding: 0 14px 12px; display: grid; gap: 8px; }
+.teach ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 14px; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+.tbl { overflow-x: auto; }
+.tbl table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+.tbl th, .tbl td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
+.tbl th { background: var(--bg); font-size: 0.8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.tbl tr.here td { background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+.tbl a { color: var(--accent); }
+a { color: var(--accent); }
+
+/* Venn widget */
+.vbox { position: relative; width: 100%; max-width: 520px; }
+.vbox svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.vbox svg.clickable { cursor: pointer; }
+.vbox .vlayer { position: absolute; inset: 0; pointer-events: none; }
+.vbox .vlayer > * { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; }
+.vin { width: 3.4em; text-align: center; font-family: var(--mono); font-weight: 600; padding: 3px 2px !important; border-radius: 8px !important; border: 1.5px solid var(--line); background: var(--panel); font-size: 0.95rem; }
+.vin.given { border-color: var(--accent); }
+.vin.okv { border-color: var(--good); box-shadow: 0 0 0 2px var(--good-bg); }
+.vnum { font-family: var(--mono); font-weight: 700; font-size: 1.05rem; pointer-events: none !important; }
+.vstroke { fill: none; stroke: var(--ink); stroke-width: 2; }
+.vlabel { fill: var(--ink); font-family: var(--body); font-weight: 700; }
+.reg-hl { fill: var(--hl); fill-opacity: .45; }
+.reg-ans { fill: var(--answer); fill-opacity: .55; }
+
+/* Tool rows */
+.tools2 { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tools2 button[aria-pressed="true"] { border: 2px solid var(--accent); padding: 6px 11px; font-weight: 700; }
+.tools2 svg { vertical-align: middle; margin-right: 4px; border-radius: 3px; border: 1px solid var(--line); }
+.prob { display: grid; gap: 10px; }
+.prob-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.prob-num { font-family: var(--display); font-weight: 800; font-size: 1.25rem; color: var(--accent); }
+.prob-expr { font-family: var(--mono); font-size: 1.35rem; font-weight: 600; }
+.steps-out { display: grid; gap: 6px; }
+.steps-out ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.qline { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; }
+.qline .row input[type="text"] { flex: 1 1 120px; }
+.fb { font-size: 0.9rem; }
+.fb.good { color: var(--good); } .fb.warn { color: var(--warn); }
+.clues { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.clues li { display: flex; gap: 8px; align-items: baseline; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line); font-size: 0.93rem; }
+.clues li .st { flex: none; width: 1.4em; text-align: center; font-weight: 700; }
+.clues li.met { border-color: var(--good); background: var(--good-bg); color: var(--good); }
+.clues li.off .st { color: var(--warn); }
+.clues li .have { margin-left: auto; font-family: var(--mono); font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
+.clues li.met .have { color: var(--good); }
+.tok { min-width: 34px; height: 34px; padding: 0 10px; border-radius: 999px; font-family: var(--body); font-weight: 700; font-size: 0.9rem; background: var(--panel); border: 2px solid var(--ink); touch-action: none; user-select: none; line-height: 1; }
+.tok[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.tok.ok { border-color: var(--good); box-shadow: 0 0 0 3px var(--good-bg); }
+.tok.bad { border-color: var(--warn); box-shadow: 0 0 0 3px var(--warn-bg); }
+.tok.dragging { position: fixed !important; z-index: 60; pointer-events: none; transform: translate(-50%, -50%); }
+.tok.mono { font-family: var(--mono); }
+.ttray { display: flex; flex-wrap: wrap; gap: 6px; min-height: 46px; padding: 8px; border: 2px dashed var(--line); border-radius: 12px; }
+.ttray:empty::before { content: attr(data-empty); color: var(--muted); font-size: 0.9rem; align-self: center; }
+.pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.pick button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+.tf { display: grid; gap: 8px; }
+.tf .item { display: grid; gap: 6px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.tf .stmt { font-family: var(--mono); font-size: 1.05rem; }
+.match { display: grid; gap: 8px; }
+.match svg { width: 100%; height: auto; display: block; }
+.mtok { cursor: pointer; }
+.mtok circle { fill: var(--panel); stroke: var(--ink); stroke-width: 2; }
+.mtok.sel circle { fill: var(--accent); stroke: var(--accent); }
+.mtok.sel text { fill: var(--accent-ink); }
+.mtok.done circle { stroke: var(--good); stroke-width: 3; }
+.mtok text { fill: var(--ink); font-family: var(--mono); font-weight: 600; font-size: 15px; pointer-events: none; }
+.mtok:focus { outline: none; }
+.mtok:focus-visible circle { stroke: var(--accent); stroke-width: 4; }
+.mline { stroke: var(--pen2); stroke-width: 2.5; }
+.mleft circle { stroke: var(--warn); stroke-dasharray: 4 3; stroke-width: 3; }
+.subsets { display: flex; flex-wrap: wrap; gap: 6px; }
+.subsets span { font-family: var(--mono); border: 1px solid var(--line); border-radius: 8px; padding: 3px 8px; background: var(--bg); }
+.subsets span.proper { border-color: var(--accent); }
+.subsets span.cur { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.prod { border-collapse: collapse; }
+.prod th, .prod td { border: 1px solid var(--line); padding: 6px 9px; text-align: center; font-family: var(--mono); font-size: 0.88rem; }
+.prod th { background: var(--bg); font-family: var(--body); }
+.prod td.on { background: var(--accent); color: var(--accent-ink); }
+.big2 { font-family: var(--display); font-weight: 800; font-size: 1.5rem; }
+.dots { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-height: 34px; }
+.dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--ink); display: inline-grid; place-items: center; font-size: .7rem; font-weight: 700; }
+.dot.a { background: color-mix(in srgb, var(--pen1) 30%, var(--panel)); }
+.dot.b { background: color-mix(in srgb, var(--pen2) 30%, var(--panel)); }
+.dot.left { border-color: var(--warn); border-style: dashed; }
+.slider { display: grid; grid-template-columns: 9em 1fr 3ch; gap: 8px; align-items: center; }
+.slider input { width: 100%; accent-color: var(--accent); }
+.slider output { font-family: var(--mono); font-weight: 700; }
+.kbd-regions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.kbd-regions button { font-size: 0.8rem; padding: 4px 8px; }
+.lab-wrap { display: grid; gap: 14px; }
+.lab-wrap .topbar { margin-top: 2px; }
+@media print { .pnav, .teach > summary::marker { display: none; } .shell { grid-template-columns: 1fr; } }
+
+.page > h2:focus { outline: none; }
+.card, .page, .prob { grid-template-columns: minmax(0, 1fr); }
+
+.embed { min-height: 60px; border-radius: 12px; background: var(--bg); }
+.go { font-size: 0.85rem; padding: 3px 10px; border-radius: 999px; }
+.pilebox { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-end; min-height: 120px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.pone { display: inline-block; line-height: 0; }
+.pone.left { outline: 2px dashed var(--warn); outline-offset: 2px; border-radius: 3px; }
+.pgrp { display: inline-flex; gap: 2px; align-items: flex-end; padding: 4px; border: 2px dashed var(--accent); border-radius: 10px; line-height: 0; }
+.cncol { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-width: 2.2em; min-height: 2.2em; padding: 6px; border: 1.5px solid var(--line); border-radius: 10px; font-size: 1.5rem; line-height: 1.1; background: var(--paper); }
+.cnrow { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; margin-top: 8px; }
+.cnfig { margin: 0; display: grid; justify-items: center; gap: 6px; }
+.cnfig figcaption { font-size: .85rem; color: var(--muted); }
+.cnbtn { font-size: 1.15rem; padding: 4px 9px; }
+td.cn { font-size: 1.3rem; }
+.embed { min-height: 60px; border-radius: 12px; background: var(--bg); }
+.go { font-size: 0.85rem; padding: 3px 10px; border-radius: 999px; margin-left: 4px; }
+.quick { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.dgroups { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.dgroup { border: 1.5px solid var(--line); border-radius: 10px; padding: 6px 8px; display: grid; gap: 4px; max-width: 220px; }
+.dgroup.left { border-style: dashed; border-color: var(--warn); }
+.dgroup .dot { width: 18px; height: 18px; }
+.prod td.on { background: var(--accent); color: var(--accent-ink); }
+.stmt { font-family: var(--mono); }
+.go2 { font-size: 0.85rem; padding: 3px 10px; border-radius: 999px; }
+.ppath { margin: 6px 0 0; padding-left: 1.4em; display: grid; gap: 4px; }
+.ppath li { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+.ppath .why { font-size: 0.85rem; color: var(--pv); font-style: italic; }
+table.alg { border-collapse: collapse; font-family: var(--mono); font-size: 1.15rem; margin: 6px 0; }
+table.alg td { padding: 2px 6px; text-align: right; min-width: 1.2em; }
+table.alg tr.carry td { font-size: 0.8rem; color: var(--pen1); }
+table.alg tr.under td { border-bottom: 2px solid var(--ink); }
+table.alg tr.over td { border-top: 2px solid var(--ink); }
+table.alg s { color: var(--muted); }
+table.alg.inter td:nth-child(2) { text-align: left; font-family: var(--body); }
+table.alg.scaf td { text-align: left; padding: 3px 10px; }
+.muted { color: var(--muted); }
+.rects { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin-top: 8px; }
+.rect { margin: 0; display: grid; gap: 4px; justify-items: center; }
+.rect figcaption { font-family: var(--mono); font-size: .85rem; color: var(--muted); }
+.arr { display: grid; gap: 2px; }
+.arr span { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in srgb, var(--pen2) 55%, var(--panel)); border: 1px solid var(--ink); }
+.sieve { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; max-width: 460px; margin: 8px 0; }
+.sv { display: grid; place-items: center; font-family: var(--mono); font-size: .85rem; padding: 6px 0; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.sv.x { background: color-mix(in srgb, var(--c) 18%, var(--panel)); color: var(--muted); text-decoration: line-through; text-decoration-color: var(--c); text-decoration-thickness: 2px; }
+.sv.p { background: var(--good-bg); color: var(--good); font-weight: 700; border-color: var(--good); }
+.sv.one { color: var(--muted); border-style: dashed; }
+.ftree { font-family: var(--mono); overflow-x: auto; padding: 4px 0; }
+.tnode { display: inline-flex; flex-direction: column; align-items: center; margin: 0 4px; }
+.tval { padding: 2px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.tkids { display: flex; gap: 6px; align-items: flex-start; margin-top: 10px; position: relative; padding-top: 4px; border-top: 1.5px solid var(--muted); }
+.tleaf { display: inline-block; padding: 2px 8px; border: 2px solid var(--good); border-radius: 999px; color: var(--good); font-weight: 700; margin: 0 4px; }
+.pchip { fill: color-mix(in srgb, var(--answer) 35%, var(--panel)); stroke: var(--ink); stroke-width: 1.5; }
+.cupview { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
+.chipn { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--ink); font-family: var(--mono); font-weight: 700; background: var(--paper); }
+b.yes { color: var(--good); } b.no { color: var(--warn); }
+
+.fig{margin:4px 0;display:grid;gap:6px}
+.fig figcaption{font-size:.86rem;color:var(--muted);text-align:center}
+.figrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-items:end}
+.worked{border-left:4px solid var(--pen3);background:color-mix(in srgb,var(--pen3) 7%,var(--panel));padding:10px 12px;border-radius:0 10px 10px 0}
+.worked>div,.worked>.tbl{margin-top:6px}
+.worked .steps{font-family:var(--mono);font-size:.95rem;display:grid;grid-template-columns:auto 1fr;gap:2px 16px}
+.worked .steps span:nth-child(2n){color:var(--muted);font-family:var(--body);font-size:.85rem;align-self:center}
+.newtag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.02em;border-radius:999px;padding:1px 8px;margin-left:6px;background:color-mix(in srgb,var(--pen4) 16%,var(--panel));color:var(--pen4);vertical-align:middle}
+.ft-grid{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:2px;max-width:460px;font-family:var(--mono);font-size:.8rem}
+.ft-grid div{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:3px;background:var(--panel);min-width:0}
+.ft-grid .hd{background:color-mix(in srgb,var(--fg) 8%,var(--panel));font-weight:700}
+.ft-grid .sh{background:color-mix(in srgb,var(--fg) 14%,var(--panel));color:transparent}
+.ft-status{font-size:.95rem}
+.ft-status b{font-family:var(--mono)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.84rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line)}
+.cls-item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px}
+.cls-item p{margin:0}
+.cls-item .fb{font-size:.9rem}
+.cls-item .fb.bad{color:var(--warn)}
+.cls-item .fb.ok{color:var(--good)}
+.grid22{table-layout:fixed;width:100%}.grid22 th:first-child{width:22%}
+.scaffold{font-family:var(--mono);font-size:.95rem;line-height:1.35;display:inline-grid;grid-template-columns:auto auto;column-gap:14px}
+.scaffold .r{text-align:right}
+
+.cls-item{min-width:0}.cls-item label{flex-wrap:wrap;max-width:100%}.cls-item select{max-width:100%;min-width:0}
+.card .figrow{align-items:start}
+.fgrid td,.fgrid th{text-align:center;font-family:var(--mono)}
+
+/* ===== Oregon State University theme for the MTH 212 teaching outlines =====
+   Primary: Beaver Orange #D73F09 and Black. Secondary accents from the OSU palette:
+   Stratosphere #006A8E, Pine Stand #4A773C, Luminance #FFB500, High Tide #0D5257, Seafoam #B8DDE1. */
+:root {
+  --osu-orange: #D73F09; --osu-black: #000000; --osu-strat: #006A8E; --osu-pine: #4A773C; --osu-lum: #FFB500; --osu-tide: #0D5257;
+  --bg: #f6f4f1; --panel: #ffffff; --paper: #ffffff; --fg: #1b1b1b; --muted: #5a5753; --line: #ddd8d1; --ink: #1b1b1b;
+  --accent: #D73F09; --accent-ink: #ffffff; --accent-text: #A8370A;
+  --good: #2f6b2a; --good-bg: #e5f0df; --warn: #b3261e; --warn-bg: #fbe6e3;
+  --pen1: #D73F09; --pen2: #006A8E; --pen3: #4A773C; --pen4: #7a4f9a; --answer: #FFB500;
+  --hl: #FFB500; --pv: #0D5257;
+  --chip-red: #c62828; --chip-black: #1b1b1b;
+  --display: "Barlow Semi Condensed", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "Atkinson Hyperlegible Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111111; --panel: #1b1b1b; --paper: #202020; --fg: #f1eeea; --muted: #b0aaa3; --line: #3a3632; --ink: #f1eeea;
+    --accent: #ff6a2b; --accent-ink: #140800; --accent-text: #ff8a55;
+    --good: #8fd18a; --good-bg: #1d3320; --warn: #ff8f84; --warn-bg: #3d1f1c;
+    --pen1: #ff6a2b; --pen2: #4fb3d9; --pen3: #8cc97f; --pen4: #c59be6; --answer: #FFB500; --hl: #FFB500; --pv: #7fd0c8;
+    --chip-red: #ff6b6b; --chip-black: #e9e9e9;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111111; --panel: #1b1b1b; --paper: #202020; --fg: #f1eeea; --muted: #b0aaa3; --line: #3a3632; --ink: #f1eeea;
+  --accent: #ff6a2b; --accent-ink: #140800; --accent-text: #ff8a55;
+  --good: #8fd18a; --good-bg: #1d3320; --warn: #ff8f84; --warn-bg: #3d1f1c;
+  --pen1: #ff6a2b; --pen2: #4fb3d9; --pen3: #8cc97f; --pen4: #c59be6; --answer: #FFB500; --hl: #FFB500; --pv: #7fd0c8;
+  --chip-red: #ff6b6b; --chip-black: #e9e9e9;
+  color-scheme: dark;
+}
+a, .tbl a { color: var(--accent-text); }
+.tag b { color: var(--accent-text); }
+.defn b:first-child { color: var(--accent-text); }
+.prob-num { color: var(--accent-text); }
+h1, h2, .card h3, .page > h2 { font-family: var(--display); }
+.page > h2 { font-weight: 700; letter-spacing: .005em; }
+
+/* --- Brand bar --- */
+.osu-bar { background: #000; color: #fff; border-radius: 14px; overflow: hidden; display: grid; }
+.osu-bar .top { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; justify-content: space-between; padding: 12px 18px; }
+.osu-word { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+.osu-mark { width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--osu-orange); display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 1.05rem; color: #fff; letter-spacing: .02em; }
+.osu-name { display: grid; line-height: 1.05; }
+.osu-name b { font-family: var(--display); font-weight: 800; font-size: 1.15rem; letter-spacing: .09em; text-transform: uppercase; }
+.osu-name span { font-size: .8rem; color: #d9d4ce; letter-spacing: .03em; }
+.osu-course { text-align: right; font-size: .85rem; color: #e8e3dc; line-height: 1.25; }
+.osu-course b { color: var(--osu-lum); font-family: var(--display); font-size: 1.05rem; letter-spacing: .03em; }
+.osu-bar .stripe { height: 6px; background: var(--osu-orange); }
+.hero { display: grid; gap: 6px; padding: 18px 18px 16px; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 14px 14px; background: var(--panel); margin-top: -14px; padding-top: 28px; }
+.hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem, 3.8vw, 2.5rem); letter-spacing: .005em; }
+.hero .kicker { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: .82rem; color: var(--accent-text); }
+.hero .byline { margin: 0; }
+.hero .lede { margin: 0; }
+.osu-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: center; font-size: .83rem; color: var(--muted); border-top: 4px solid var(--osu-orange); padding-top: 10px; margin-top: 8px; }
+.osu-foot b { color: var(--fg); font-family: var(--display); letter-spacing: .06em; text-transform: uppercase; }
+@media (max-width: 640px) { .osu-course { text-align: left; } }
+
+/* --- Navigation and cards in OSU style --- */
+.pnav { border-top: 4px solid var(--osu-orange); }
+.pnav a[aria-current="page"] { background: var(--osu-black); color: #fff; box-shadow: inset 4px 0 0 var(--osu-orange); }
+:root[data-theme="dark"] .pnav a[aria-current="page"] { background: #2c2c2c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pnav a[aria-current="page"] { background: #2c2c2c; } }
+.pnav .nav-h { color: var(--accent-text); }
+.card > h3, .card h3 { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.wk { display: inline-block; font-family: var(--display); font-weight: 700; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; background: var(--osu-black); color: #fff; border-radius: 999px; padding: 2px 9px; }
+.wk.o { background: var(--osu-orange); }
+.manip-h { font-family: var(--display); font-weight: 700; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-text); }
+.teach { border-color: var(--pv); background: color-mix(in srgb, var(--pv) 5%, var(--panel)); }
+.teach > summary { color: var(--pv); }
+button.primary { background: var(--osu-orange); border-color: var(--osu-orange); color: #fff; }
+.seg button[aria-pressed="true"], .pick button[aria-pressed="true"] { background: var(--osu-black); color: #fff; border-color: var(--osu-black); box-shadow: inset 0 -3px 0 var(--osu-orange); }
+:root[data-theme="dark"] .seg button[aria-pressed="true"], :root[data-theme="dark"] .pick button[aria-pressed="true"] { background: #333; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .seg button[aria-pressed="true"], :root:not([data-theme="light"]) .pick button[aria-pressed="true"] { background: #333; } }
+.go { border-color: var(--osu-orange); color: var(--accent-text); font-weight: 700; background: color-mix(in srgb, var(--osu-orange) 6%, var(--panel)); }
+.go:hover { background: var(--osu-orange); color: #fff; }
+.tabs [role="tab"][aria-selected="true"] { box-shadow: inset 0 3px 0 var(--osu-orange); }
+.theme-t { margin-left: auto; font-size: .8rem; padding: 4px 10px; border-radius: 999px; background: #1f1f1f; color: #fff; border-color: #444; }
+
+/* --- Stacked fractions --- */
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .82em; line-height: 1.05; margin: 0 .08em; }
+.fr > b { font-weight: inherit; display: block; padding: 0 .12em; }
+.fr > b:first-child { border-bottom: 1.4px solid currentColor; }
+.mx { white-space: nowrap; }
+
+/* --- Widgets shared by all chapters --- */
+.wbox { display: grid; gap: 10px; min-width: 0; }
+.wbox svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.wbox .ctrl { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.wbox .ctrl label { display: inline-flex; gap: 6px; align-items: center; font-size: .92rem; }
+.wbox input[type="text"], .wbox input[type="number"] { width: 6.5em; font-family: var(--mono); border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 6px 8px; }
+.wbox input[type="number"] { width: 5em; }
+.wbox input[type="range"] { accent-color: var(--osu-orange); }
+.out { font-size: .95rem; border-radius: 10px; padding: 9px 12px; background: var(--bg); border: 1px solid var(--line); display: block; }
+.out > * + * { margin-top: 5px; }
+.out:empty { display: none; }
+.out .big { font-family: var(--mono); font-weight: 700; font-size: 1.15rem; }
+.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.steps li.now { font-weight: 700; }
+.steps li.later { color: var(--muted); }
+.stage { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); padding: 8px; min-width: 0; overflow-x: auto; }
+.legend2 { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .84rem; color: var(--muted); }
+.legend2 i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 5px; vertical-align: -2px; border: 1px solid var(--ink); }
+.reveal-a { border-left: 4px solid var(--osu-lum); background: color-mix(in srgb, var(--osu-lum) 10%, var(--panel)); padding: 8px 12px; border-radius: 0 10px 10px 0; }
+.ans-btn { font-size: .82rem; padding: 3px 10px; border-radius: 999px; }
+.qlist { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; }
+.qlist > li > .go { margin-left: 6px; }
+.flash { animation: flash 1.2s ease-out; }
+@keyframes flash { from { box-shadow: 0 0 0 4px var(--osu-orange); } to { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .flash { animation: none; } }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; font-size: .93rem; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; font-family: var(--mono); font-weight: 700; }
+.chipc { cursor: pointer; }
+.sel-ring { stroke: var(--osu-orange) !important; stroke-width: 3.5 !important; }
+.pill { display: inline-block; font-size: .78rem; border-radius: 999px; padding: 1px 8px; border: 1px solid var(--line); background: var(--bg); }
+.pill.ok { border-color: var(--good); color: var(--good); background: var(--good-bg); }
+.pill.no { border-color: var(--warn); color: var(--warn); background: var(--warn-bg); }
+.calrow td:first-child { white-space: nowrap; font-weight: 700; }
+.ext { font-size: .85rem; }
+.ext a { font-weight: 700; }
+@media print { .osu-bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .go, .theme-t { display: none; } }
+
+/* --- Self-study quiz --- */
+.quizlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.qz { border-left: 5px solid var(--osu-orange); }
+.qz-h { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.qz-st { margin-left: auto; }
+.quiz-top { position: sticky; top: 8px; z-index: 5; border-top: 4px solid var(--osu-orange); }
+.reveal-a .tbl { margin-top: 6px; }
+
+</style>
+<!--cn:css--><style id="cn-css">
+.cnav { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px 12px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: .88rem; }
+.cnav a { text-decoration: none; color: var(--fg); }
+.cnav .cn-side { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.cnav .cn-side.r { justify-content: flex-end; text-align: right; }
+.cnav .cn-side a { display: inline-flex; gap: 6px; align-items: center; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); max-width: 100%; }
+.cnav .cn-side a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cnav .cn-side a:hover, .cnav .cn-pills a:hover { border-color: var(--osu-orange, #D73F09); color: var(--accent-text); }
+.cnav .cn-pills { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+.cnav .cn-pills a { min-width: 30px; height: 30px; padding: 0 8px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--line); font-family: var(--display); font-weight: 700; }
+.cnav .cn-pills a.home { padding: 0 12px; }
+.cnav .cn-pills a[aria-current="page"] { background: #000; color: #fff; border-color: #000; box-shadow: inset 0 -3px 0 var(--osu-orange, #D73F09); }
+.cn-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
+.cn-pager a { display: grid; gap: 2px; text-decoration: none; color: var(--fg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--panel); }
+.cn-pager a:hover { border-color: var(--osu-orange, #D73F09); }
+.cn-pager a.next { text-align: right; grid-column: 2; }
+.cn-pager small { font-family: var(--display); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .72rem; color: var(--accent-text); }
+.cn-pager b { font-weight: 700; }
+@media (max-width: 720px) { .cnav { grid-template-columns: 1fr 1fr; } .cnav .cn-pills { grid-column: 1 / -1; order: -1; } .cn-pager { grid-template-columns: 1fr; } .cn-pager a.next { grid-column: 1; } }
+</style><!--/cn-->
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="osu-bar">
+      <div class="top">
+        <div class="osu-word"><span class="osu-mark" aria-hidden="true">212</span><span class="osu-name"><b>Oregon State University</b><span>College of Science · Department of Mathematics</span></span></div>
+        <div class="osu-course"><b>MTH 212</b> · Foundations of Elementary Mathematics<br><button type="button" class="theme-t" id="themeT">Dark mode</button></div>
+      </div>
+      <div class="stripe"></div>
+    </div>
+    <div class="hero">
+      <div class="kicker">Final exam · Quiz and practice for all chapters</div>
+      <h1>MTH 212 Final Exam Review</h1>
+      <p class="byline">By <strong>Dr. Murat Kol</strong> · Department of Mathematics, Oregon State University</p>
+      <p class="lede">A comprehensive review of Chapters 6–11: a practice final with detailed solutions, a final quiz for each chapter, and a practice lab with new problems from every chapter.</p>
+    </div>
+  </header>
+<!--cn:bar--><nav class="cnav" aria-label="Course chapters"><div class="cn-side"><a href="Chapter11-Probability.html" title="Chapter 11: Probability">←<span>Chapter 11: Probability</span></a></div><div class="cn-pills"><a class="home" href="index.html">⌂ All chapters</a><a href="Chapter6-Fractions.html" title="Chapter 6: Fractions">6</a><a href="Chapter7-Decimals%2C%20Ratio%2C%20Proportion%2C%20and%20Percent.html" title="Chapter 7: Decimals, Ratio, Proportion, and Percent">7</a><a href="Chapter8-Integers.html" title="Chapter 8: Integers">8</a><a href="Chapter9-Rational%20Numbers%2C%20Real%20Numbers%2C%20and%20Algebra.html" title="Chapter 9: Rational Numbers, Real Numbers, and Algebra">9</a><a href="Chapter10-Statistics.html" title="Chapter 10: Statistics">10</a><a href="Chapter11-Probability.html" title="Chapter 11: Probability">11</a><a href="MTH212-Final-Exam-Review.html" title="Final Exam Review" aria-current="page">★</a></div><div class="cn-side r"></div></nav><!--/cn-->
+
+  <div class="shell">
+    <nav class="pnav" aria-label="Pages">
+      <div class="nav-h">Start here</div>
+      <a href="#overview" data-page="overview">Final exam overview<small>Topics and study plan</small></a>
+      <div class="nav-h">Final exam practice</div>
+      <a href="#qall" data-page="qall">Comprehensive practice final<small>All chapters, with solutions</small></a>
+      <a href="#q6" data-page="q6">Chapter 6 final quiz<small>Fractions</small></a>
+      <a href="#q7" data-page="q7">Chapter 7 final quiz<small>Decimals, Ratio, Proportion, and Percent</small></a>
+      <a href="#q8" data-page="q8">Chapter 8 final quiz<small>Integers</small></a>
+      <a href="#q9" data-page="q9">Chapter 9 final quiz<small>Rational Numbers, Real Numbers, and Algebra</small></a>
+      <a href="#q10" data-page="q10">Chapter 10 final quiz<small>Statistics</small></a>
+      <a href="#q11" data-page="q11">Chapter 11 final quiz<small>Probability</small></a>
+      <div class="nav-h">Mixed practice</div>
+      <a href="#practice" data-page="practice">Final Practice Lab<small>New problems from every chapter</small></a>
+    </nav>
+    <main id="main">
+<section class="page" id="pg-overview" aria-labelledby="h-overview">
+  <h2 id="h-overview">Final exam review: Chapters 6–11</h2>
+  <div class="card prose">
+    <p><b>What this covers.</b> Every chapter of MTH 212. The final exam asks you to compute, to model (with the manipulatives from class) and to explain why procedures work, so read each worked solution even when your answer is correct.</p>
+    <p><b>Suggested study plan.</b> (1) Take the comprehensive practice final without notes and note which topics you miss. (2) Redo the chapter final quizzes for those topics and reopen the chapter outlines and their manipulatives. (3) Use the Final Practice Lab for new problems until each topic feels routine. (4) Review the Self-Study Quiz in each chapter outline.</p>
+  </div>
+  <div class="card">
+    <h3>Topics on the final</h3>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">Chapter</th><th scope="col">Topics</th><th scope="col">Practice</th></tr></thead>
+      <tbody>
+<tr><td>6</td><td><b>Fractions</b><br><span class="muted">the set of fractions; adding and subtracting with models; area model for multiplication; “how many” and “how much” division; properties</span></td><td><a href="#q6">Final quiz</a> · <a href="Chapter6-Fractions.html">Chapter 6 outline</a></td></tr>
+<tr><td>7</td><td><b>Decimals, Ratio, Proportion, and Percent</b><br><span class="muted">decimals with base pieces; terminating and repeating decimals; decimal operations; ratio and proportion; percent (grid, proportion, equation); working backward</span></td><td><a href="#q7">Final quiz</a> · <a href="Chapter7-Decimals, Ratio, Proportion, and Percent.html">Chapter 7 outline</a></td></tr>
+<tr><td>8</td><td><b>Integers</b><br><span class="muted">chip and number line models; three approaches to subtraction; multiplication; three approaches to division; order</span></td><td><a href="#q8">Final quiz</a> · <a href="Chapter8-Integers.html">Chapter 8 outline</a></td></tr>
+<tr><td>9</td><td><b>Rational Numbers, Real Numbers, and Algebra</b><br><span class="muted">number systems and closure; square roots and irrational numbers; equations and inequalities with the balance model</span></td><td><a href="#q9">Final quiz</a> · <a href="Chapter9-Rational Numbers, Real Numbers, and Algebra.html">Chapter 9 outline</a></td></tr>
+<tr><td>10</td><td><b>Statistics</b><br><span class="muted">the mean as leveling; mean, median, mode; quartiles and IQR; variance and standard deviation; graphs</span></td><td><a href="#q10">Final quiz</a> · <a href="Chapter10-Statistics.html">Chapter 10 outline</a></td></tr>
+<tr><td>11</td><td><b>Probability</b><br><span class="muted">experimental and theoretical probability; trees; complements; conditional probability; expected value; misconceptions</span></td><td><a href="#q11">Final quiz</a> · <a href="Chapter11-Probability.html">Chapter 11 outline</a></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="page" id="pg-qall" hidden aria-labelledby="h-qall">
+  <h2 id="h-qall">Comprehensive practice final</h2>
+  <p class="lede">Questions from every chapter, in chapter order. Work on paper first, then check. Your score is kept at the top; “Reset quiz” starts over.</p>
+  <div id="w-qall"></div>
+</section>
+
+<section class="page" id="pg-q6" hidden aria-labelledby="h-q6">
+  <h2 id="h-q6">Chapter 6 final quiz: Fractions</h2>
+  <p class="lede">Final-exam style questions on Chapter 6. Answer, check, then open the detailed solution. For more, use the Self-Study Quiz and Practice Lab in the Chapter 6 outline.</p>
+  <div id="w-q6"></div>
+</section>
+<section class="page" id="pg-q7" hidden aria-labelledby="h-q7">
+  <h2 id="h-q7">Chapter 7 final quiz: Decimals, Ratio, Proportion, and Percent</h2>
+  <p class="lede">Final-exam style questions on Chapter 7. Answer, check, then open the detailed solution. For more, use the Self-Study Quiz and Practice Lab in the Chapter 7 outline.</p>
+  <div id="w-q7"></div>
+</section>
+<section class="page" id="pg-q8" hidden aria-labelledby="h-q8">
+  <h2 id="h-q8">Chapter 8 final quiz: Integers</h2>
+  <p class="lede">Final-exam style questions on Chapter 8. Answer, check, then open the detailed solution. For more, use the Self-Study Quiz and Practice Lab in the Chapter 8 outline.</p>
+  <div id="w-q8"></div>
+</section>
+<section class="page" id="pg-q9" hidden aria-labelledby="h-q9">
+  <h2 id="h-q9">Chapter 9 final quiz: Rational Numbers, Real Numbers, and Algebra</h2>
+  <p class="lede">Final-exam style questions on Chapter 9. Answer, check, then open the detailed solution. For more, use the Self-Study Quiz and Practice Lab in the Chapter 9 outline.</p>
+  <div id="w-q9"></div>
+</section>
+<section class="page" id="pg-q10" hidden aria-labelledby="h-q10">
+  <h2 id="h-q10">Chapter 10 final quiz: Statistics</h2>
+  <p class="lede">Final-exam style questions on Chapter 10. Answer, check, then open the detailed solution. For more, use the Self-Study Quiz and Practice Lab in the Chapter 10 outline.</p>
+  <div id="w-q10"></div>
+</section>
+<section class="page" id="pg-q11" hidden aria-labelledby="h-q11">
+  <h2 id="h-q11">Chapter 11 final quiz: Probability</h2>
+  <p class="lede">Final-exam style questions on Chapter 11. Answer, check, then open the detailed solution. For more, use the Self-Study Quiz and Practice Lab in the Chapter 11 outline.</p>
+  <div id="w-q11"></div>
+</section>
+
+<section class="page" id="pg-practice" hidden aria-labelledby="h-practice">
+  <h2 id="h-practice">Final Practice Lab</h2>
+  <p class="lede">New problems every time, from every chapter. Choose a topic or mix them all for a random review.</p>
+  <div id="w-practice"></div>
+</section>
+    <!--cn:pager--><nav class="cn-pager" id="cn-pager" aria-label="Previous and next"></nav><!--/cn-->
+</main>
+  </div>
+
+  <footer class="osu-foot"><span><b>Oregon State University</b> · Department of Mathematics · MTH 212 Foundations of Elementary Mathematics</span><span>MTH 212 Final Exam Review · © 2026 Dr. Murat Kol</span></footer>
+</div>
+<script>
+/* MTH 212 teaching outlines: shared library (routing, fractions, quizzes, practice lab, SVG helpers). */
+const K = (() => {
+  const $ = (id) => document.getElementById(id);
+  const rand = (k) => Math.floor(Math.random() * k);
+  const rint = (a, b) => a + rand(b - a + 1);
+  const pick = (a) => a[rand(a.length)];
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
+  const lcm = (a, b) => Math.abs(a * b) / gcd(a, b);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const round = (x, d = 2) => { const p = 10 ** d; return Math.round((x + Number.EPSILON) * p) / p; };
+  const fmt = (x, d = 2) => { const r = round(x, d); return r.toLocaleString('en-US', { maximumFractionDigits: d }); };
+  function el(tag, attrs, html) { const e = document.createElement(tag); if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
+  const NS = 'http://www.w3.org/2000/svg';
+  const VARPROPS = { fill: 1, stroke: 1, 'font-family': 1, 'stop-color': 1 };
+  function S(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag); let st = '';
+    if (attrs) for (const k in attrs) {
+      const v = attrs[k];
+      if (k === 'text') e.textContent = v;
+      else if (VARPROPS[k] && String(v).includes('var(')) st += `${k}:${v};`;
+      else e.setAttribute(k, v);
+    }
+    if (st) e.setAttribute('style', st + (e.getAttribute('style') || ''));
+    if (parent) parent.appendChild(e); return e;
+  }
+  function svg(w, h, label) { const s = S('svg', { viewBox: `0 0 ${w} ${h}`, role: 'img', 'aria-label': label || 'diagram' }); return s; }
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, reduceMotion ? 0 : ms));
+
+  /* ---------- fractions (exact rational arithmetic) ---------- */
+  function F(n, d = 1) { if (d === 0) throw new Error('zero denominator'); if (d < 0) { n = -n; d = -d; } const g = gcd(n, d); return { n: n / g, d: d / g }; }
+  const add = (a, b) => F(a.n * b.d + b.n * a.d, a.d * b.d);
+  const sub = (a, b) => F(a.n * b.d - b.n * a.d, a.d * b.d);
+  const mul = (a, b) => F(a.n * b.n, a.d * b.d);
+  const div = (a, b) => F(a.n * b.d, a.d * b.n);
+  const val = (a) => a.n / a.d;
+  const eq = (a, b) => a.n * b.d === b.n * a.d;
+  /* parse "3/4", "2 1/3", "-1 1/2", "5", "0.25" */
+  function parse(s) {
+    s = String(s).trim().replace(/−/g, '-').replace(/\s+/g, ' ');
+    let m;
+    if ((m = s.match(/^(-?)(\d+) (\d+)\/(\d+)$/))) { const w = +m[2], n = +m[3], d = +m[4]; if (!d) return null; const f = F(w * d + n, d); return m[1] ? F(-f.n, f.d) : f; }
+    if ((m = s.match(/^(-?\d+)\/(-?\d+)$/))) { if (+m[2] === 0) return null; return F(+m[1], +m[2]); }
+    if ((m = s.match(/^-?\d+$/))) return F(+s, 1);
+    if ((m = s.match(/^(-?)(\d*)\.(\d+)$/))) { const d = 10 ** m[3].length; const f = F(+(m[2] || 0) * d + +m[3], d); return m[1] ? F(-f.n, f.d) : f; }
+    return null;
+  }
+  function html(f, mixed = true) {
+    if (f.d === 1) return `${f.n < 0 ? '−' : ''}${Math.abs(f.n)}`;
+    const neg = f.n < 0, n = Math.abs(f.n);
+    if (mixed && n > f.d) { const w = Math.floor(n / f.d), r = n % f.d; return `<span class="mx">${neg ? '−' : ''}${w}<span class="fr"><b>${r}</b><b>${f.d}</b></span></span>`; }
+    return `${neg ? '−' : ''}<span class="fr"><b>${n}</b><b>${f.d}</b></span>`;
+  }
+  const fr = (n, d) => `<span class="fr"><b>${n}</b><b>${d}</b></span>`;
+  function txt(f, mixed = true) {
+    if (f.d === 1) return String(f.n);
+    const neg = f.n < 0, n = Math.abs(f.n);
+    if (mixed && n > f.d) return `${neg ? '-' : ''}${Math.floor(n / f.d)} ${n % f.d}/${f.d}`;
+    return `${neg ? '-' : ''}${n}/${f.d}`;
+  }
+
+  /* ---------- instance registry: activity buttons set up tools ---------- */
+  const inst = {};
+  function reg(id, api) { inst[id] = api; return api; }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-w]'); if (!b) return;
+    const id = b.dataset.w, api = inst[id]; if (!api) return;
+    let args = {}; try { args = JSON.parse(b.dataset.set || '{}'); } catch (err) {}
+    if (api.set) api.set(args);
+    const host = $(id); if (!host) return;
+    const box = host.closest('.card') || host;
+    box.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash');
+  });
+  /* reveal-answer buttons: <button class="ans-btn" data-reveal="id"> */
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-reveal]'); if (!b) return;
+    const t = $(b.dataset.reveal); if (!t) return;
+    t.hidden = !t.hidden; b.setAttribute('aria-expanded', String(!t.hidden));
+    b.textContent = t.hidden ? (b.dataset.show || 'Show answer') : (b.dataset.hide || 'Hide answer');
+  });
+
+  /* ---------- segmented control ---------- */
+  function seg(host, opts, cur, onchange) {
+    host.classList.add('seg'); host.setAttribute('role', 'group'); host.innerHTML = '';
+    opts.forEach(([v, label]) => { const b = el('button', { type: 'button', 'data-v': v, 'aria-pressed': String(v === cur) }, label); host.appendChild(b); });
+    host.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; set(b.dataset.v); onchange(b.dataset.v); };
+    function set(v) { host.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.v === v))); }
+    return { set };
+  }
+
+  /* ---------- tabs inside a widget ---------- */
+  function tabs(host, list, onchange) {
+    const bar = el('div', { class: 'tabs', role: 'tablist' });
+    list.forEach(([v, label], i) => bar.appendChild(el('button', { type: 'button', role: 'tab', 'data-v': v, 'aria-selected': String(i === 0) }, label)));
+    host.prepend(bar);
+    bar.onclick = (e) => { const b = e.target.closest('[role=tab]'); if (b) { set(b.dataset.v); onchange(b.dataset.v); } };
+    function set(v) { bar.querySelectorAll('[role=tab]').forEach((x) => x.setAttribute('aria-selected', String(x.dataset.v === v))); }
+    return { set };
+  }
+
+  /* ---------- classifier (choose from select boxes, then check) ---------- */
+  function classifier(id, items, fields) {
+    const host = $(id); if (!host) return; host.innerHTML = ''; host.classList.add('tf');
+    items.forEach((it, i) => {
+      const box = el('div', { class: 'cls-item' });
+      box.appendChild(el('p', null, `<b>${i + 1}.</b> ${it.q}`));
+      const row = el('div', { class: 'row' });
+      const sels = fields.map((f) => {
+        const lab = el('label', { style: 'display:flex;gap:6px;align-items:center;font-size:.9rem' });
+        if (f.name) lab.appendChild(document.createTextNode(f.name));
+        const sel = el('select'); sel.appendChild(el('option', { value: '' }, 'choose'));
+        f.opts.forEach((o) => sel.appendChild(el('option', { value: o }, o)));
+        lab.appendChild(sel); row.appendChild(lab); return sel;
+      });
+      const btn = el('button', { type: 'button', class: 'go' }, 'Check'); row.appendChild(btn);
+      const fb = el('p', { class: 'fb', 'aria-live': 'polite' });
+      box.appendChild(row); box.appendChild(fb);
+      btn.onclick = () => {
+        if (sels.some((s) => !s.value)) { fb.className = 'fb warn'; fb.textContent = 'Choose an answer for each box first.'; return; }
+        const ok = sels.every((s, j) => s.value === it.a[j]);
+        fb.className = 'fb ' + (ok ? 'good' : 'warn'); fb.innerHTML = (ok ? 'Correct. ' : 'Not quite. ') + it.why;
+      };
+      sels.forEach((s) => { s.onchange = () => { fb.textContent = ''; }; });
+      host.appendChild(box);
+    });
+  }
+
+  /* ---------- practice lab: generators return {text, ans, check?(s), opts?, show()} ---------- */
+  function practice(id, topics) {
+    const host = $(id); if (!host) return;
+    host.innerHTML = `<div class="card"><div class="row"><label for="${id}-t" class="label">Topic</label><select id="${id}-t"><option value="mix">Mix of all topics</option>${Object.entries(topics).map(([k, t]) => `<option value="${k}">${t.name}</option>`).join('')}</select><button type="button" class="primary" id="${id}-n">New problem</button><span class="pill" id="${id}-sc">0 correct out of 0</span></div>
+      <div class="prob"><div id="${id}-q" class="prose" style="font-size:1.05rem"></div><div id="${id}-a"></div><p class="fb" id="${id}-fb" aria-live="polite"></p><div id="${id}-x" class="out"></div></div></div>`;
+    let Q = null, n = 0, ok = 0;
+    const T = $(id + '-t');
+    function make() {
+      let t = T.value; if (t === 'mix') t = pick(Object.keys(topics));
+      Q = topics[t].gen(); Q.done = false;
+      $(id + '-q').innerHTML = `<div>${Q.text}</div>`; $(id + '-fb').textContent = ''; $(id + '-x').innerHTML = '';
+      $(id + '-a').innerHTML = Q.opts
+        ? `<div class="pick" role="group" aria-label="Answer choices">${Q.opts.map((o) => `<button type="button" data-o="${esc(o)}">${o}</button>`).join('')}</div>`
+        : `<form class="row" id="${id}-f"><label for="${id}-in">Answer</label><input type="text" id="${id}-in" class="mono" style="width:12em" autocomplete="off"><button type="submit" class="primary">Check</button><button type="button" data-showsol="1">Show the solution</button></form>`;
+    }
+    function fin(r) {
+      if (!Q.done) { n++; if (r) ok++; Q.done = true; }
+      $(id + '-sc').textContent = `${ok} correct out of ${n}`;
+      const fb = $(id + '-fb'); fb.className = 'fb ' + (r ? 'good' : 'warn');
+      fb.innerHTML = r ? 'Correct!' : `The answer is <b>${Q.ansHTML || Q.ans}</b>.`;
+      $(id + '-x').innerHTML = Q.show ? Q.show() : '';
+    }
+    $(id + '-a').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-o]'); if (b) { $(id + '-a').querySelectorAll('[data-o]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); fin(b.dataset.o === String(Q.ans)); }
+      if (e.target.closest('[data-showsol]')) fin(false);
+    });
+    $(id + '-a').addEventListener('submit', (e) => { e.preventDefault(); const s = $(id + '-in').value.trim(); if (!s) return; fin(Q.check ? Q.check(s) : s.replace(/\s+/g, '') === String(Q.ans).replace(/\s+/g, '')); });
+    $(id + '-n').onclick = make; T.onchange = make; make();
+  }
+  /* ---------- self-study quiz: fixed questions with detailed solutions ----------
+     item: {q, opts?:[...], ans (string; for opts the exact option text), check?(s)->bool, sol (HTML), topic?} */
+  function quiz(id, items) {
+    const host = $(id); if (!host) return;
+    const done = new Array(items.length).fill(null);
+    host.innerHTML = `<div class="card quiz-top"><div class="row"><span class="pill" id="${id}-sc">Score: 0 / ${items.length}</span><span class="help" id="${id}-pr">0 of ${items.length} answered</span><button type="button" id="${id}-all">Show all solutions</button><button type="button" id="${id}-rs">Reset quiz</button></div></div><ol class="quizlist" id="${id}-l"></ol>`;
+    const list = $(id + '-l');
+    items.forEach((it, i) => {
+      const li = el('li', { class: 'card qz' });
+      const inp = it.opts
+        ? `<div class="pick" role="group" aria-label="Answer choices for question ${i + 1}">${it.opts.map((o) => `<button type="button" data-o="${esc(o)}">${o}</button>`).join('')}</div>`
+        : `<form class="row" data-f="${i}"><label class="sr" for="${id}-i${i}">Your answer</label><input type="text" id="${id}-i${i}" class="mono" style="width:13em" autocomplete="off" placeholder="your answer"><button type="submit" class="primary">Check</button></form>`;
+      li.innerHTML = `<div class="qz-h"><span class="prob-num">Q${i + 1}</span>${it.topic ? `<span class="pill">${it.topic}</span>` : ''}<span class="qz-st" id="${id}-s${i}"></span></div><div class="prose"><div>${it.q}</div></div>${inp}<p class="fb" id="${id}-fb${i}" aria-live="polite"></p><div><button type="button" class="ans-btn" data-reveal="${id}-sol${i}" data-show="Show detailed solution" data-hide="Hide solution" aria-expanded="false">Show detailed solution</button></div><div class="reveal-a prose" id="${id}-sol${i}" hidden><div><b>Answer:</b> ${it.ansHTML || it.ans}</div>${it.sol}</div>`;
+      list.appendChild(li);
+      const fin = (ok) => {
+        if (done[i] === null) done[i] = ok;
+        const fb = $(`${id}-fb${i}`); fb.className = 'fb ' + (ok ? 'good' : 'warn');
+        fb.innerHTML = ok ? 'Correct! Read the solution to compare your reasoning.' : 'Not quite. Try again, or open the detailed solution.';
+        $(`${id}-s${i}`).innerHTML = done[i] ? '<span class="pill ok">✓ first try</span>' : '<span class="pill no">review</span>';
+        const n = done.filter((x) => x !== null).length, c = done.filter((x) => x).length;
+        $(id + '-sc').textContent = `Score: ${c} / ${items.length}`; $(id + '-pr').textContent = `${n} of ${items.length} answered` + (n === items.length ? ' · finished!' : '');
+      };
+      li.addEventListener('click', (e) => { const b = e.target.closest('[data-o]'); if (!b) return; li.querySelectorAll('[data-o]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); fin(b.dataset.o === it.ans); });
+      li.addEventListener('submit', (e) => { e.preventDefault(); const s = $(`${id}-i${i}`).value.trim(); if (!s) return; fin(it.check ? it.check(s) : s.replace(/\s+/g, '').toLowerCase() === String(it.ans).replace(/\s+/g, '').toLowerCase()); });
+    });
+    $(id + '-all').onclick = () => { const show = list.querySelector('.reveal-a[hidden]') !== null; list.querySelectorAll('.reveal-a').forEach((x) => { x.hidden = !show; }); list.querySelectorAll('[data-reveal]').forEach((b) => { b.textContent = show ? 'Hide solution' : 'Show detailed solution'; }); $(id + '-all').textContent = show ? 'Hide all solutions' : 'Show all solutions'; };
+    $(id + '-rs').onclick = () => quiz(id, items);
+  }
+
+  /* answer checkers */
+  const chkFrac = (target) => (s) => { const f = parse(s.replace(/,/g, '')); return !!f && eq(f, target); };
+  const chkNum = (target, tol = 0.011) => (s) => { const x = parseFloat(s.replace(/[$,%\s]/g, '')); return isFinite(x) && Math.abs(x - target) <= tol; };
+
+  /* ---------- page routing ---------- */
+  function route(key) {
+    const pages = [...document.querySelectorAll('section.page')].map((s) => s.id.slice(3));
+    const shown = {};
+    function go(focus) {
+      let id = location.hash.slice(1); if (!pages.includes(id)) id = 'overview';
+      pages.forEach((p) => { $('pg-' + p).hidden = p !== id; });
+      document.querySelectorAll('.pnav a').forEach((a) => { if (a.dataset.page === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      if (!shown[id]) { shown[id] = true; document.dispatchEvent(new CustomEvent('pageshown', { detail: id })); }
+      Object.values(inst).forEach((x) => x.redraw && x.redraw());
+      try { localStorage.setItem(key, id); } catch (e) {}
+      if (focus) { const h = $('h-' + id); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); window.scrollTo({ top: Math.max(0, $('main').offsetTop - 12) }); }
+    }
+    window.addEventListener('hashchange', () => go(true));
+    if (!location.hash) { try { const s = localStorage.getItem(key); if (s && pages.includes(s)) history.replaceState(null, '', '#' + s); } catch (e) {} }
+    go(false);
+    /* theme toggle */
+    const tt = $('themeT');
+    if (tt) {
+      const cur = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      try { const s = localStorage.getItem('mth212-theme'); if (s) document.documentElement.dataset.theme = s; } catch (e) {}
+      const lab = () => { tt.textContent = cur() === 'dark' ? 'Light mode' : 'Dark mode'; };
+      lab();
+      tt.onclick = () => { const t = cur() === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('mth212-theme', t); } catch (e) {} lab(); };
+    }
+  }
+
+  /* ---------- small SVG helpers ---------- */
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  function text(p, x, y, s, attrs = {}) { return S('text', Object.assign({ x, y, 'text-anchor': 'middle', 'font-size': 14, fill: 'var(--ink)', 'font-family': 'var(--body)', text: s }, attrs), p); }
+  /* stacked fraction inside SVG */
+  function svgFrac(p, x, y, f, size = 13, color = 'var(--ink)') {
+    if (f.d === 1) return text(p, x, y + size * 0.35, String(f.n), { 'font-size': size + 2, fill: color, 'font-weight': 700 });
+    const g = S('g', null, p); const neg = f.n < 0; let n = Math.abs(f.n), w = 0;
+    if (n > f.d) { w = Math.floor(n / f.d); n = n % f.d; }
+    let cx = x;
+    if (w) { text(g, x - size * 0.55, y + size * 0.4, (neg ? '−' : '') + w, { 'font-size': size + 2, fill: color, 'font-weight': 700 }); cx = x + size * 0.35; }
+    else if (neg) text(g, x - size * 0.8, y + size * 0.4, '−', { 'font-size': size + 2, fill: color, 'font-weight': 700 });
+    text(g, cx, y - 2, String(n), { 'font-size': size, fill: color, 'font-weight': 700 });
+    S('line', { x1: cx - size * 0.6, x2: cx + size * 0.6, y1: y + 1, y2: y + 1, stroke: color, 'stroke-width': 1.4 }, g);
+    text(g, cx, y + size + 1, String(f.d), { 'font-size': size, fill: color, 'font-weight': 700 });
+    return g;
+  }
+
+  return { $, el, S, svg, rand, rint, pick, shuffle, gcd, lcm, esc, round, fmt, sleep, reduceMotion,
+    F, add, sub, mul, div, val, eq, parse, html, fr, txt, reg, inst, seg, tabs, classifier, practice, quiz, chkFrac, chkNum, route, css, text, svgFrac };
+})();
+
+</script>
+<script>
+/* ===== MTH 212 Final Exam Review: quiz items by chapter + mixed practice generators ===== */
+(() => {
+const { F, add, sub, mul, div, val, eq, html, fr, txt, gcd, lcm, rint, pick, shuffle, fmt, chkFrac, chkNum, parse } = K;
+const n = (v, t = 0.001) => chkNum(v, t);
+const nchk = (v) => (s) => Math.abs(+s.replace(/−/g, '-').replace(/[,\s$%]/g, '') - v) < 1e-9;
+const Q = {
+6: [
+  { topic: 'Like Activity 6.1 · Pattern blocks', q: 'If the trapezoid represents ¾, what does the hexagon represent?', ans: '1 1/2', ansHTML: `1${fr(1, 2)}`, check: chkFrac(F(3, 2)), sol: `<p>A trapezoid is 3 triangles, so each triangle is ${fr(1, 4)}. A hexagon is 6 triangles: 6 × ${fr(1, 4)} = ${fr(6, 4)} = 1${fr(1, 2)}.</p>` },
+  { topic: 'Like Activity 6.1 · Student thinking', q: 'A student says, “7/8 is bigger than 11/13 because 7/8 is just 1 away from 8/8, but 11/13 is 2 away from 13/13.” Is the reasoning correct?', opts: ['No: the conclusion is right, but the missing parts must be compared by size', 'Yes: fewer missing pieces means larger', 'No: 11/13 is larger'], ans: 'No: the conclusion is right, but the missing parts must be compared by size', sol: `<p>“1 away” and “2 away” count pieces of different sizes. Compare the missing parts: ${fr(1, 8)} = 0.125 and ${fr(2, 13)} ≈ 0.154. 7/8 is missing less, so it is larger. The conclusion is correct only by luck: with 5/6 and 13/15 the same reasoning gives the wrong answer.</p>` },
+  { topic: 'Like Activity 6.2 · Juice bottle', q: 'A bottle is ⅔ apple juice and ¼ cherry juice; the rest is water. What fraction of the bottle is juice? Model it, as with an egg carton.', ans: '11/12', ansHTML: fr(11, 12), check: chkFrac(F(11, 12)), sol: `<p>Egg carton (12 cups = 1 bottle): ⅔ is 8 cups and ¼ is 3 cups, so juice fills 11 of 12 cups: ${fr(11, 12)}. Symbolically ${fr(8, 12)} + ${fr(3, 12)} = ${fr(11, 12)}.</p>` },
+  { topic: 'Like Activity 6.2 #7 · Exchange', q: `Compute 32${fr(3, 10)} − 17${fr(7, 10)} without changing the minuend to an improper fraction.`, ans: '14 3/5', ansHTML: `14${fr(6, 10)} = 14${fr(3, 5)}`, check: chkFrac(F(73, 5)), sol: `<p>${fr(3, 10)} is less than ${fr(7, 10)}, so exchange one whole for ${fr(10, 10)}: 31${fr(13, 10)} − 17${fr(7, 10)} = 14${fr(6, 10)} = 14${fr(3, 5)}.</p>` },
+  { topic: 'Like Activity 6.3 · Brownie pan', q: 'Danica brought ¾ of a pan of brownies to school and the class ate ⅔ of what she brought. What fraction of the whole pan did the class eat?', ans: '1/2', ansHTML: `${fr(6, 12)} of the pan`, check: chkFrac(F(1, 2)), sol: `<p>Cut the pan into 4 columns and shade 3 (what she brought). Cut the other way into 3 rows and double-shade 2 of them. The double-shaded part is 6 of 12 equal pieces: ${fr(6, 12)}. The class ate ⅔ <i>of</i> ¾: ⅔ × ¾ = ${fr(6, 12)}.</p>` },
+  { topic: 'Like Activity 6.5 #1 · Wire', q: `Tom has 3${fr(1, 2)} feet of wire to cut into ¾-foot pieces. How many pieces, including the fractional part of a piece?`, ans: '4 2/3', ansHTML: `4${fr(2, 3)}`, check: chkFrac(F(14, 3)), sol: `<p>How many ¾’s are in 3${fr(1, 2)}? On a number line marked in fourths, 3${fr(1, 2)} = ${fr(14, 4)}. Jumps of 3 fourths: 4 full jumps reach 3, leaving ${fr(2, 4)}, which is 2 of the 3 fourths in a jump: ${fr(2, 3)} of a piece. 3${fr(1, 2)} ÷ ¾ = 4${fr(2, 3)}; 4 full pieces with ½ ft left.</p>` },
+  { topic: 'Like Activity 6.4 #15 · Find the whole', q: '⅓ can of paint covers ⅖ of a bookcase. How much paint is needed for the whole bookcase?', ans: '5/6', ansHTML: `${fr(5, 6)} can`, check: chkFrac(F(5, 6)), sol: `<p>⅖ of the bookcase is 2 of 5 equal parts and uses ⅓ can, so 1 part uses ${fr(1, 6)} can. The whole is 5 parts: ${fr(5, 6)} can. As a division: ⅓ ÷ ⅖ = ${fr(5, 6)}.</p>` },
+],
+7: [
+  { topic: 'Like Activity 7.1 · Comparing decimals', q: 'Which is greater: 3.4 or 3.399?', opts: ['3.4', '3.399', 'They are equal'], ans: '3.4', sol: '<p>With base pieces (block = 1): 3.4 is 3 blocks and 4 flats; 3.399 is 3 blocks, 3 flats, 9 longs and 9 cubes, which is one small cube short of 3.4. Annex zeros: 3.400 &gt; 3.399.</p>' },
+  { topic: 'Like Activity 7.2 · Sol’s conjecture', q: 'Without dividing, how many decimal places does 9/160 have?', ans: '5', check: n(5), sol: '<p>160 = 2⁵ · 5, only 2s and 5s, so it terminates after max(5, 1) = 5 places: 9/160 = (9 · 5⁴)/(2⁵ · 5⁵) = 5625/100000 = 0.05625.</p>' },
+  { topic: 'Like Activity 7.4 · Multiplication', q: 'Find 3.25 × 1.6 by changing to fractions.', ans: '5.2', check: n(5.2, 1e-9), sol: '<p>325/100 × 16/10 = 5200/1000 = 5.200 = 5.2. Hundredths times tenths are thousandths: 2 + 1 = 3 decimal places.</p>' },
+  { topic: 'Like Activity 7.6 · Lemonade', q: 'Mixture #1 is 4 cans of concentrate and 3 of water; mixture #2 is 6 of concentrate and 5 of water. Which tastes more lemony?', opts: ['Mixture #1', 'Mixture #2', 'Same'], ans: 'Mixture #1', sol: '<p>Concentrate as part of the whole: 4/7 ≈ 0.571 and 6/11 ≈ 0.545. Mixture #1 is more lemony. “Adding 2 concentrate and 2 water keeps the taste” is the additive error from the handout.</p>' },
+  { topic: 'Like Activity 7.6 · Footsteps', q: 'A model is 4 of Alicia’s footsteps and 6 of Carlos’. A second model is 10 of Alicia’s footsteps. How many of Carlos’?', ans: '15', check: n(15), sol: '<p>4 : 6 = 2 : 3: every 2 of Alicia’s steps match 3 of Carlos’. 10 = 5 × 2, so 5 × 3 = 15. Sandy-style additive reasoning (10 is 6 more than 4, so 12) is wrong.</p>' },
+  { topic: 'Like Activity 7.7 · Grid', q: '270 is 45% of what number?', ans: '600', check: n(600), sol: '<p>Shade 45 squares; together they are worth 270, so one square is 270 ÷ 45 = 6. The whole grid (100 squares) is 600.</p>' },
+  { topic: 'Like Activity 7.8 · Katina’s coupon', q: 'An item is 40% off, then an extra 10% off the sale price. What is the total discount, as a percent?', ans: '46', check: n(46), sol: '<p>She pays 60% of the price, then 90% of that: 0.9 × 0.6 = 0.54 = 54% of the original. Total discount 100% − 54% = 46%, not 50%.</p>' },
+  { topic: 'Like Activity 7.11 · Working backward', q: 'A thief meets four guards and gives each one half of his apples plus 1 more. He leaves with 2 apples. How many did he steal?', ans: '62', check: n(62), sol: '<p>Undo each guard: add 1, then double. 2 → 6 → 14 → 30 → 62. Check forward: 62 → gives 32, 30 left → gives 16, 14 left → gives 8, 6 left → gives 4, 2 left ✓.</p>' },
+],
+8: [
+  { topic: 'Like Activity 8.1 · Take-away', q: 'Model 4 − 9 with chips using take-away. How many zero pairs must you put in?', ans: '5', check: n(5), sol: '<p>Start with 4 black chips. To take away 9 black chips we need 5 more, so put in 5 zero pairs (value still 4). Take away 9 black: 5 red remain, so 4 − 9 = −5.</p>' },
+  { topic: 'Like Activity 8.1 · Missing addend', q: '−6 − (−2) = c if and only if −6 = −2 + c. Find c.', ans: '-4', ansHTML: '−4', check: nchk(-4), sol: '<p>Start with −2 (2 red chips). To make a set worth −6, put in 4 more red chips: c = −4.</p>' },
+  { topic: 'Like Activity 8.2 · Multiplication', q: 'To model (−3) × (−4), how many zero pairs do you start with?', ans: '12', check: n(12), sol: '<p>(−3) × (−4) means take out 3 groups of 4 red chips: 12 red chips are needed, so show 0 with 12 zero pairs. After taking out the red chips, 12 black remain: (−3) × (−4) = 12.</p>' },
+  { topic: 'Like Activity 8.4 · Division', q: 'Which approach models −15 ÷ (−3) with chips?', opts: ['measurement', 'sharing', 'only missing factor'], ans: 'measurement', sol: '<p>Make groups of 3 red chips from 15 red chips: 5 groups, so −15 ÷ (−3) = 5. Sharing would need −3 groups, which is impossible.</p>' },
+  { topic: 'Like Activity 8.4 Part 2 · Missing factor', q: 'Use the missing-factor approach: 14 ÷ (−7) = ?', ans: '-2', ansHTML: '−2', check: nchk(-2), sol: '<p>(−7) × ? = 14: take out 7 groups from 14 zero pairs so that 14 black chips remain. Each group must hold 2 red chips (−2), so 14 ÷ (−7) = −2.</p>' },
+  { topic: 'Like Activity 8.3 · Discussion', q: 'A student says, “−x is always negative.” Is the student correct?', opts: ['No: −x is the opposite of x, positive when x is negative', 'Yes', 'Only when x is 0'], ans: 'No: −x is the opposite of x, positive when x is negative', sol: '<p>“−” here means opposite. If x = −5, then −x = 5. The same idea answers the handout question about (−x)(−y)(−z) = −xyz.</p>' },
+],
+9: [
+  { topic: 'Like Activity 9.1 · Equal forms', q: 'Which equals −3/4?', opts: ['3/(−4)', '(−3)/(−4)', '−((−3)/4)', '−(3/(−4))'], ans: '3/(−4)', sol: '<p>3 ÷ (−4) = −3/4. (−3)/(−4) = 3/4, and the opposite of −3/4 is 3/4, so the other choices all equal 3/4.</p>' },
+  { topic: 'Like Activity 9.6 · Sorting', q: 'What is the smallest set containing 5/√25?', opts: ['counting numbers', 'fractions, not integers', 'irrational numbers', 'integers, not whole'], ans: 'counting numbers', sol: '<p>√25 = 5, so 5/√25 = 1, a counting number. Always simplify before classifying.</p>' },
+  { topic: 'Like Activity 9.4 · Geoboard', q: 'A geoboard band goes 4 units right and 2 units up. What is its length (simplest form)?', ans: '2√5', check: (s) => ['2√5', '2sqrt5', '2sqrt(5)', '√20', 'sqrt20', 'sqrt(20)'].includes(s.replace(/\s|\*/g, '')), sol: '<p>c² = 4² + 2² = 20, so c = √20 = 2√5 ≈ 4.47, an irrational length.</p>' },
+  { topic: 'Like Activity 9.2 · Balance', q: 'Use the balance model: 5x + 2 = 2x + 17.', ans: '5', check: nchk(5), sol: '<p>Remove 2 boxes from each side: 3x + 2 = 17. Remove 2 chips from each side: 3x = 15. Share into 3 piles: x = 5. Check: 27 = 27.</p>' },
+  { topic: 'Like Activity 9.2 · Work backward', q: 'Use the work-backward diagram: ⅔x + 7 = 19.', ans: '18', check: nchk(18), sol: '<p>Forward: x → × ⅔ → + 7 → 19. Backward: 19 − 7 = 12, then 12 ÷ ⅔ = 18. Check: ⅔ · 18 + 7 = 12 + 7 = 19.</p>' },
+  { topic: 'Like Activity 9.3 · Carnival', q: 'Ana has $25. Entrance is $4 and each ride costs $3. What is the greatest number of rides she can take?', ans: '7', check: n(7), sol: '<p>4 + 3x ≤ 25. Remove 4 from each side: 3x ≤ 21; share into 3 piles: x ≤ 7. A table of totals (4, 7, 10, …, 25) shows the same.</p>' },
+],
+10: [
+  { topic: 'Like Activity 10.1 · Leveling', q: 'Quiz scores so far: 7, 9, 6, 8. What score on the fifth quiz gives a mean of 8?', ans: '10', check: n(10), sol: '<p>Leveling to 8: the stacks are −1, +1, −2, 0 from 8, a net 2 short, so the new stack must be 8 + 2 = 10. Total method: 5 × 8 = 40, and 40 − 30 = 10.</p>' },
+  { topic: 'Like Activity 10.1 · Sharing stickers', q: 'Three friends have 6, 11 and 13 stickers and share them equally. How many does each get?', ans: '10', check: n(10), sol: '<p>Combine and redistribute: 30 stickers dealt into 3 stacks gives 10 each. Leveling: move 1 from 11 and 3 from 13 to the 6.</p>' },
+  { topic: 'Like Activity 10.2 · Bar graph', q: 'A frequency bar graph shows scores 1 (2 students), 2 (3), 3 (5), 4 (2). What is the median score?', ans: '3', check: n(3), sol: '<p>12 students; the median is the mean of the 6th and 7th scores in order. Cumulative counts: score 1 → 2, score 2 → 5, score 3 → 10. Both the 6th and 7th scores are 3.</p>' },
+  { topic: 'Like Activity 10.3 · Variance table', q: 'Find the variance of {2, 2, 5, 7} (divide by n).', ans: '4.5', check: n(4.5), sol: '<p>Mean 16/4 = 4. Differences −2, −2, 1, 3; squares 4, 4, 1, 9; sum 18. Variance 18 ÷ 4 = 4.5; standard deviation ≈ 2.12.</p>' },
+  { topic: 'Like Activity 10.2 #3 · Changing one value', q: 'Changing one value of a data set to a different number always changes the…', opts: ['mean', 'median', 'mode', 'range'], ans: 'mean', sol: '<p>The mean depends on the total, which changes. The median, mode and range can stay the same if the change is away from the middle, the most frequent value or the extremes.</p>' },
+  { topic: 'Like Activity 10.6 · Curving', q: 'A test has mean 72. The teacher adds 4 points to every score. What is the new mean?', ans: '76', check: n(76), sol: '<p>The total grows by 4n, so the mean grows by 4: 76. The variance and standard deviation do not change.</p>' },
+],
+11: [
+  { topic: 'Like Activity 11.1 · Cup of blocks', q: 'A cup holds 4 red, 3 blue and 1 yellow block. P(blue)?', ans: '3/8', ansHTML: fr(3, 8), check: chkFrac(F(3, 8)), sol: '<p>8 equally likely blocks, 3 blue: 3/8. After many draws the experimental probability should approach 3/8 (law of large numbers).</p>' },
+  { topic: 'Like Activity 11.1 Part 3 · Penny drop', q: 'A coin of diameter ½ inch is dropped on paper ruled with lines 1 inch apart. P(it touches no line)?', ans: '1/2', ansHTML: fr(1, 2), check: chkFrac(F(1, 2)), sol: '<p>The center must be at least ¼ in. from each line, leaving a strip 1 − ½ = ½ in. wide in each 1-inch band: P = ½. On a 1-inch grid it would be (½)² = ¼.</p>' },
+  { topic: 'Like Activity 11.2 · Coin trees', q: 'A coin is tossed 4 times. P(exactly 3 heads)?', ans: '1/4', ansHTML: `${fr(4, 16)} = ${fr(1, 4)}`, check: chkFrac(F(1, 4)), sol: '<p>The tree has 2⁴ = 16 equally likely outcomes. Exactly three heads: HHHT, HHTH, HTHH, THHH: 4/16 = 1/4.</p>' },
+  { topic: 'Like Activity 11.3 #1 · Keys', q: 'Two of your six keys open the door. Trying keys without repeating, P(open on the first or second try)?', ans: '3/5', ansHTML: fr(3, 5), check: chkFrac(F(3, 5)), sol: `<p>First try opens: ${fr(2, 6)}. First fails, second opens: ${fr(4, 6)} × ${fr(2, 5)} = ${fr(8, 30)}. Total ${fr(10, 30)} + ${fr(8, 30)} = ${fr(18, 30)} = ${fr(3, 5)}.</p>` },
+  { topic: 'Like Activity 11.3 #3 · Two boxes', q: 'Box 1: 3 white, 2 black. Box 2: 4 white, 4 black. A ball moves from box 1 to box 2, then a ball is drawn from box 2. P(white)?', ans: '23/45', ansHTML: fr(23, 45), check: chkFrac(F(23, 45)), sol: `<p>White moved: ${fr(3, 5)} × ${fr(5, 9)} = ${fr(15, 45)}. Black moved: ${fr(2, 5)} × ${fr(4, 9)} = ${fr(8, 45)}. Total ${fr(23, 45)}.</p>` },
+  { topic: 'Like Activity 11.4 #4 · Overlap', q: 'One die is rolled. P(odd or prime)?', ans: '2/3', ansHTML: fr(2, 3), check: chkFrac(F(2, 3)), sol: '<p>{1, 3, 5} ∪ {2, 3, 5} = {1, 2, 3, 5}: 4/6 = 2/3. Adding 3/6 + 3/6 = 1 double-counts 3 and 5.</p>' },
+  { topic: 'Like Activity 11.7 #5b · Expected value', q: 'Two dice: win $2 if the sum is 10 or more, otherwise lose $1. Expected value per play (dollars)?', ans: '-0.50', ansHTML: '−$0.50', check: nchk(-0.5), sol: '<p>Sums 10, 11, 12 come from 3 + 2 + 1 = 6 of 36 outcomes. E = 2 · 6/36 + (−1) · 30/36 = (12 − 30)/36 = −0.50: not a fair game.</p>' },
+],
+};
+
+/* ---------- mixed generators for every chapter ---------- */
+const rf = (d) => { const den = rint(2, d); return F(rint(1, den - 1), den); };
+const sgn = (x) => (x < 0 ? `−${-x}` : `${x}`), par = (x) => (x < 0 ? `(−${-x})` : `${x}`);
+const ri = () => { let v = 0; while (!v) v = rint(-9, 9); return v; };
+const data = (k) => Array.from({ length: k }, () => rint(1, 20));
+const mean = (a) => a.reduce((s, x) => s + x, 0) / a.length;
+const GENS = {
+  f1: { name: 'Ch 6 · Add and subtract fractions', gen() { let a = rf(10), b = rf(10); if (a.d === b.d) b = rf(12); const o = pick(['+', '−']); const [x, y] = o === '−' && val(a) < val(b) ? [b, a] : [a, b]; const r = o === '+' ? add(x, y) : sub(x, y); const L = lcm(x.d, y.d); return { text: `${html(x)} ${o} ${html(y)} = ?`, ans: txt(r), ansHTML: html(r), check: chkFrac(r), show: () => `Common denominator ${L}: ${fr(x.n * L / x.d, L)} ${o} ${fr(y.n * L / y.d, L)} = ${html(r)}.` }; } },
+  f2: { name: 'Ch 6 · Multiply and divide fractions', gen() { const a = rf(8), b = rf(8), o = pick(['×', '÷']); const r = o === '×' ? mul(a, b) : div(a, b); return { text: `${html(a)} ${o} ${html(b)} = ?`, ans: txt(r), ansHTML: html(r), check: chkFrac(r), show: () => o === '×' ? `Area model: ${a.n} × ${b.n} of ${a.d * b.d} pieces = ${html(r)}.` : `${val(a) >= val(b) ? 'How many' : 'How much of'} ${html(b)}${val(a) >= val(b) ? '’s are in' : ' is'} ${html(a)}? ${html(a)} × ${html(F(b.d, b.n), false)} = ${html(r)}.` }; } },
+  d1: { name: 'Ch 7 · Percent (all three types)', gen() { const t = pick(['part', 'pct', 'whole']); const p = pick([5, 12.5, 15, 20, 25, 40, 60, 75, 120]), w = pick([40, 60, 80, 120, 200, 360]); const part = p * w / 100; if (t === 'part') return { text: `What is ${p}% of ${w}?`, ans: String(part), check: n(part, 0.01), show: () => `One square = ${w / 100}; ${p} squares = ${part}.` }; if (t === 'pct') return { text: `${part} is what percent of ${w}?`, ans: String(p), check: n(p, 0.01), show: () => `${part}/${w} = p/100, so p = ${p}.` }; return { text: `${part} is ${p}% of what number?`, ans: String(w), check: n(w, 0.01), show: () => `${p} squares are worth ${part}, so one square is ${part / p} and 100 squares are ${w}.` }; } },
+  d2: { name: 'Ch 7 · Decimals and repeating decimals', gen() { if (rint(0, 1)) { const r = rint(1, 98), f = F(r, 99); return { text: `Write 0.<span class="ov">${String(r).padStart(2, '0')}</span> as a fraction in simplest form.`, ans: txt(f, false), check: chkFrac(f), show: () => `100x − x = ${r}, so x = ${fr(r, 99)} = ${html(f, false)}.` }; } const a = rint(11, 99) / 10, b = rint(1, 99) / 100, p = +(a * b).toFixed(3); return { text: `${a} × ${b} = ?`, ans: String(p), check: n(p, 1e-9), show: () => `${Math.round(a * 10)} × ${Math.round(b * 100)} = ${Math.round(a * 10) * Math.round(b * 100)}; 1 + 2 = 3 decimal places: ${p}.` }; } },
+  d3: { name: 'Ch 7 · Proportions', gen() { const a = rint(2, 9), b = rint(2, 9), k = rint(2, 7); return { text: `${a} notebooks cost $${b * 3}. At the same rate, how much do ${a * k} notebooks cost?`, ans: String(b * 3 * k), check: n(b * 3 * k, 0.01), show: () => `${a * k} is ${k} times ${a}, so the cost is ${k} × $${b * 3} = $${b * 3 * k}.` }; } },
+  i1: { name: 'Ch 8 · Integer operations', gen() { const a = ri(), b = ri(), o = pick(['+', '−', '×', '÷']); const A = o === '÷' ? a * b : a; const r = o === '+' ? A + b : o === '−' ? A - b : o === '×' ? A * b : a; return { text: `${o === '×' || o === '÷' ? par(A) : sgn(A)} ${o} ${par(b)} = ?`, ans: String(r), ansHTML: sgn(r), check: nchk(r), show: () => o === '−' ? `Add the opposite: ${sgn(A)} + ${par(-b)} = ${sgn(r)}.` : o === '÷' ? `${par(b)} × ${par(r)} = ${sgn(A)}.` : `${sgn(r)}.` }; } },
+  r1: { name: 'Ch 9 · Equations', gen() { const x = rint(-5, 9), a = rint(2, 6), c = rint(0, a - 1), b = rint(-10, 10), d = (a - c) * x + b; return { text: `Solve ${a}x ${b < 0 ? '− ' + -b : '+ ' + b} = ${c ? c + 'x + ' : ''}${d}.`.replace('+ -', '− '), ans: String(x), ansHTML: sgn(x), check: (s) => +s.replace('x=', '').replace('−', '-') === x, show: () => `${c ? `Remove ${c}x from each side; ` : ''}${b < 0 ? 'add ' + -b : 'subtract ' + b} on each side: ${a - c}x = ${d - b}; x = ${sgn(x)}.` }; } },
+  r2: { name: 'Ch 9 · Classify numbers', gen() { const P = [['√64', 'Counting'], ['−√25', 'Integer, not whole'], ['0', 'Whole, not counting'], ['√15', 'Irrational'], ['7/8', 'Fraction, not integer'], ['−0.6', 'Rational only'], ['√−4', 'Not real'], ['∛−27', 'Integer, not whole'], ['π', 'Irrational'], ['0.<span class="ov">7</span>', 'Fraction, not integer']]; const [x, a] = pick(P); return { text: `Smallest set containing ${x}?`, opts: ['Counting', 'Whole, not counting', 'Integer, not whole', 'Fraction, not integer', 'Rational only', 'Irrational', 'Not real'], ans: a, show: () => `${x}: ${a}. Simplify roots first.` }; } },
+  s1: { name: 'Ch 10 · Mean, median, variance', gen() { const d = data(rint(5, 7)); const t = pick(['mean', 'median', 'variance']); const s = d.slice().sort((x, y) => x - y), m = mean(d); const med = s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2; const v = mean(d.map((x) => (x - m) ** 2)); const ans = t === 'mean' ? m : t === 'median' ? med : v; return { text: `Find the ${t} of ${d.join(', ')}${t === 'variance' ? ' (divide by n; 2 decimals)' : ''}.`, ans: fmt(ans, 2), check: n(ans, 0.011), show: () => `Ordered: ${s.join(', ')}. Mean ${fmt(m, 3)}, median ${med}, variance ${fmt(v, 3)}.` }; } },
+  p1: { name: 'Ch 11 · Probability', gen() { const t = rint(0, 2); if (t === 0) { const k = rint(2, 12); const c = 6 - Math.abs(7 - k); return { text: `Two dice: P(sum is ${k})?`, ans: txt(F(c, 36), false), check: chkFrac(F(c, 36)), show: () => `${c} of 36 ordered pairs.` }; } if (t === 1) { const r = rint(2, 6), b = rint(2, 6), N = r + b; const p = F(r * (r - 1), N * (N - 1)); return { text: `${r} red and ${b} blue; draw two without replacement. P(both red)?`, ans: txt(p, false), check: chkFrac(p), show: () => `${fr(r, N)} × ${fr(r - 1, N - 1)} = ${html(p, false)}.` }; } const w = rint(2, 12), l = rint(1, 4), d = rint(3, 8); const E = (w - l * (d - 1)) / d; return { text: `Win $${w} with probability ${fr(1, d)}; otherwise lose $${l}. Expected value?`, ans: fmt(E, 2), check: n(E, 0.011), show: () => `E = ${w}·${fr(1, d)} − ${l}·${fr(d - 1, d)} ≈ ${fmt(E, 3)}.` }; } },
+};
+
+[6, 7, 8, 9, 10, 11].forEach((c) => K.quiz('w-q' + c, Q[c]));
+K.quiz('w-qall', [6, 7, 8, 9, 10, 11].flatMap((c) => Q[c]));
+K.practice('w-practice', GENS);
+})();
+
+K.route('mth212-final-page');
+</script>
+<!--cn:js--><script id="cn-js">
+(() => {
+  const NAV = {"prev": {"href": "Chapter11-Probability.html", "label": "Chapter 11: Probability"}, "next": null};
+  const host = document.getElementById('cn-pager'); if (!host) return;
+  const links = []; const seen = new Set();
+  document.querySelectorAll('.pnav a[href^="#"]').forEach((a) => {
+    const h = a.getAttribute('href'); if (h.length < 2 || seen.has(h)) return; seen.add(h);
+    const c = a.cloneNode(true); c.querySelectorAll('small').forEach((x) => x.remove());
+    links.push({ h, t: c.textContent.replace(/\s+/g, ' ').trim() });
+  });
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const card = (cls, href, small, label) => `<a class="${cls}" href="${href}"><small>${small}</small><b>${esc(label)}</b></a>`;
+  const draw = () => {
+    const cur = document.querySelector('.pnav a[aria-current="page"]');
+    let i = cur ? links.findIndex((l) => l.h === cur.getAttribute('href')) : links.findIndex((l) => l.h === location.hash);
+    if (i < 0) i = 0;
+    let out = '';
+    if (i > 0) out += card('prev', links[i - 1].h, '← Previous', links[i - 1].t);
+    else if (NAV.prev) out += card('prev', NAV.prev.href, '← Previous chapter', NAV.prev.label);
+    if (i < links.length - 1) out += card('next', links[i + 1].h, 'Next →', links[i + 1].t);
+    else if (NAV.next) out += card('next', NAV.next.href, 'Next chapter →', NAV.next.label);
+    host.innerHTML = out;
+  };
+  window.addEventListener('hashchange', () => setTimeout(draw, 0));
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"], .pnav a, button.go')) setTimeout(draw, 30); });
+  setTimeout(draw, 50);
+})();
+</script><!--/cn-->
+</body>
+</html>

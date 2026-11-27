@@ -1,0 +1,1286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MTH 212 Chapter 11: Probability | Oregon State University</title>
+<meta name="author" content="Dr. Murat Kol">
+<meta name="description" content="MTH 212 Foundations of Elementary Mathematics, Oregon State University. Chapter 11 teaching outline with virtual manipulatives.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Barlow+Semi+Condensed:wght@600;700;800&display=swap">
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>
+
+/* Layout: a two-tab lab. Each tab is a big Venn diagram with its tools beside it (stacked on phones). */
+:root {
+  --bg: #f3f4f8;
+  --panel: #ffffff;
+  --paper: #ffffff;
+  --fg: #1f2433;
+  --muted: #5d6478;
+  --line: #d3d7e2;
+  --ink: #1f2433;
+  --accent: #3949ab;
+  --accent-ink: #ffffff;
+  --good: #2e7d4f; --good-bg: #e2f3e8;
+  --warn: #b3401a; --warn-bg: #fbe8e0;
+  --pen1: #c8372d; --pen2: #2160a8; --pen3: #2e8540; --pen4: #8a3fb0;
+  --answer: #c58b00;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "Atkinson Hyperlegible Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12141b; --panel: #1b1e28; --paper: #1f2330; --fg: #e8eaf2; --muted: #a0a6b8; --line: #343a4c; --ink: #e8eaf2;
+    --accent: #8c9cff; --accent-ink: #10131c; --good: #7fd19a; --good-bg: #1b3324; --warn: #f29a78; --warn-bg: #3a2219;
+    --pen1: #ff7b6e; --pen2: #6aa8ff; --pen3: #6fd08a; --pen4: #c88cf0; --answer: #f2c14e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12141b; --panel: #1b1e28; --paper: #1f2330; --fg: #e8eaf2; --muted: #a0a6b8; --line: #343a4c; --ink: #e8eaf2;
+  --accent: #8c9cff; --accent-ink: #10131c; --good: #7fd19a; --good-bg: #1b3324; --warn: #f29a78; --warn-bg: #3a2219;
+  --pen1: #ff7b6e; --pen2: #6aa8ff; --pen3: #6fd08a; --pen4: #c88cf0; --answer: #f2c14e;
+  color-scheme: dark;
+}
+html, body { background: var(--bg); color: var(--fg); }
+body { font-family: var(--body); font-size: 15px; line-height: 1.45; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 20px 32px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 14px; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(1.6rem, 3.6vw, 2.3rem); letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.1rem; margin: 0; }
+.byline { margin: 4px 0 0; font-size: 0.9rem; color: var(--muted); }
+.byline strong { color: var(--fg); }
+.lede { margin: 2px 0 0; color: var(--muted); max-width: 72ch; }
+.credit { text-align: center; font-size: 0.85rem; color: var(--muted); margin: 6px 0 0; }
+.label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 7px 12px; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+select, input[type="text"] { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 7px 10px; min-width: 0; }
+
+.topbar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
+.seg button { border: 0; border-radius: 0; padding: 7px 14px; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.field { display: grid; gap: 4px; }
+
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.tabs [role="tab"] { border: 1px solid transparent; border-bottom: 0; border-radius: 10px 10px 0 0; padding: 9px 16px; background: transparent; color: var(--muted); font-weight: 700; margin-bottom: -1px; }
+.tabs [role="tab"][aria-selected="true"] { background: var(--panel); border-color: var(--line); color: var(--fg); }
+
+.lab { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .lab { grid-template-columns: 1fr; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.diagram { position: relative; width: 100%; touch-action: manipulation; }
+.diagram canvas { display: block; width: 100%; border-radius: 10px; cursor: pointer; }
+.chip-layer { position: absolute; inset: 0; pointer-events: none; }
+.chip-layer .chip { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; }
+
+.sets { display: grid; gap: 4px; font-family: var(--mono); font-size: 0.98rem; overflow-wrap: anywhere; }
+.sets div b { font-family: var(--body); }
+.tray { display: flex; flex-wrap: wrap; gap: 6px; min-height: 44px; padding: 8px; border: 2px dashed var(--line); border-radius: 12px; }
+.tray:empty::before { content: "All elements are on the diagram."; color: var(--muted); font-size: 0.9rem; }
+.chip { min-width: 32px; height: 32px; padding: 0 8px; border-radius: 999px; font-family: var(--mono); font-weight: 600; font-size: 0.95rem; background: var(--panel); border: 2px solid var(--ink); touch-action: none; user-select: none; line-height: 1; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.chip.ok { border-color: var(--good); box-shadow: 0 0 0 3px var(--good-bg); }
+.chip.bad { border-color: var(--warn); box-shadow: 0 0 0 3px var(--warn-bg); }
+.chip.dragging { position: fixed !important; transform: translate(-50%, -50%); z-index: 50; pointer-events: none; box-shadow: 0 6px 14px rgba(0,0,0,.25); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.note { font-size: 0.92rem; border-radius: 10px; padding: 8px 10px; }
+.note.good { background: var(--good-bg); color: var(--good); }
+.note.warn { background: var(--warn-bg); color: var(--warn); }
+.note:empty { display: none; }
+.help { font-size: 0.88rem; color: var(--muted); margin: 0; }
+
+.qs { display: grid; gap: 10px; }
+.q { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; }
+.q .expr { font-family: var(--mono); font-weight: 600; font-size: 1.05rem; }
+.q .row input { flex: 1 1 140px; font-family: var(--mono); }
+.q .fb { font-size: 0.9rem; }
+.q .fb.good { color: var(--good); } .q .fb.warn { color: var(--warn); }
+
+.target { font-family: var(--mono); font-size: 1.35rem; font-weight: 600; overflow-wrap: anywhere; }
+.tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; }
+.tool { display: flex; align-items: center; gap: 8px; text-align: left; padding: 6px 8px; }
+.tool svg { flex: none; border-radius: 4px; border: 1px solid var(--line); }
+.tool[aria-pressed="true"] { border: 2px solid var(--accent); padding: 5px 7px; font-weight: 700; }
+.regions { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.regions button { text-align: left; font-size: 0.85rem; padding: 6px 8px; }
+.regions button small { display: block; color: var(--muted); font-size: 0.75rem; }
+.symbols { display: flex; flex-wrap: wrap; gap: 4px; }
+.symbols button { font-family: var(--mono); min-width: 38px; padding: 5px 8px; }
+details summary { cursor: pointer; font-weight: 700; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ===== Chapter 2 outline shell ===== */
+:root { --hl: #f2b632; --pv: #6d4aa8; --good: #23633a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hl: #f2c14e; --pv: #c4a4f0; } }
+:root[data-theme="dark"] { --hl: #f2c14e; --pv: #c4a4f0; }
+.shell { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .shell { grid-template-columns: 1fr; } }
+.pnav { position: sticky; top: 12px; display: grid; gap: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
+@media (max-width: 860px) { .pnav { position: static; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } .pnav .nav-h { grid-column: 1 / -1; } }
+.pnav .nav-h { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; margin: 8px 6px 2px; }
+.pnav .nav-h:first-child { margin-top: 2px; }
+.pnav a { display: block; text-decoration: none; color: var(--fg); padding: 7px 10px; border-radius: 9px; line-height: 1.25; }
+.pnav a small { display: block; color: var(--muted); font-size: 0.76rem; }
+.pnav a:hover { background: var(--bg); }
+.pnav a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.pnav a[aria-current="page"] small { color: var(--accent-ink); opacity: .85; }
+.page { display: grid; gap: 16px; min-width: 0; }
+.page > h2 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 800; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 0.8rem; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 3px 10px; }
+.tag b { color: var(--accent); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.card > h3, .card h3 { font-family: var(--display); font-weight: 600; font-size: 1.12rem; margin: 0; }
+.card h4 { margin: 0; font-size: 1rem; }
+.card p { margin: 0; }
+.prose { max-width: 78ch; display: grid; gap: 10px; }
+.prose ul, .prose ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.defn { border-left: 4px solid var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--panel)); padding: 10px 12px; border-radius: 0 10px 10px 0; }
+.defn b:first-child { color: var(--accent); }
+.ex { border-left: 4px solid var(--pen3); background: color-mix(in srgb, var(--pen3) 7%, var(--panel)); padding: 10px 12px; border-radius: 0 10px 10px 0; }
+.mono { font-family: var(--mono); }
+.ov { text-decoration: overline; text-decoration-thickness: 1.5px; }
+.teach { border: 1px dashed var(--pv); border-radius: 12px; padding: 0; }
+.teach > summary { padding: 10px 12px; color: var(--pv); }
+.teach > div { padding: 0 14px 12px; display: grid; gap: 8px; }
+.teach ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 14px; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+.tbl { overflow-x: auto; }
+.tbl table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+.tbl th, .tbl td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
+.tbl th { background: var(--bg); font-size: 0.8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.tbl tr.here td { background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+.tbl a { color: var(--accent); }
+a { color: var(--accent); }
+
+/* Venn widget */
+.vbox { position: relative; width: 100%; max-width: 520px; }
+.vbox svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.vbox svg.clickable { cursor: pointer; }
+.vbox .vlayer { position: absolute; inset: 0; pointer-events: none; }
+.vbox .vlayer > * { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; }
+.vin { width: 3.4em; text-align: center; font-family: var(--mono); font-weight: 600; padding: 3px 2px !important; border-radius: 8px !important; border: 1.5px solid var(--line); background: var(--panel); font-size: 0.95rem; }
+.vin.given { border-color: var(--accent); }
+.vin.okv { border-color: var(--good); box-shadow: 0 0 0 2px var(--good-bg); }
+.vnum { font-family: var(--mono); font-weight: 700; font-size: 1.05rem; pointer-events: none !important; }
+.vstroke { fill: none; stroke: var(--ink); stroke-width: 2; }
+.vlabel { fill: var(--ink); font-family: var(--body); font-weight: 700; }
+.reg-hl { fill: var(--hl); fill-opacity: .45; }
+.reg-ans { fill: var(--answer); fill-opacity: .55; }
+
+/* Tool rows */
+.tools2 { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tools2 button[aria-pressed="true"] { border: 2px solid var(--accent); padding: 6px 11px; font-weight: 700; }
+.tools2 svg { vertical-align: middle; margin-right: 4px; border-radius: 3px; border: 1px solid var(--line); }
+.prob { display: grid; gap: 10px; }
+.prob-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.prob-num { font-family: var(--display); font-weight: 800; font-size: 1.25rem; color: var(--accent); }
+.prob-expr { font-family: var(--mono); font-size: 1.35rem; font-weight: 600; }
+.steps-out { display: grid; gap: 6px; }
+.steps-out ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.qline { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; }
+.qline .row input[type="text"] { flex: 1 1 120px; }
+.fb { font-size: 0.9rem; }
+.fb.good { color: var(--good); } .fb.warn { color: var(--warn); }
+.clues { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.clues li { display: flex; gap: 8px; align-items: baseline; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line); font-size: 0.93rem; }
+.clues li .st { flex: none; width: 1.4em; text-align: center; font-weight: 700; }
+.clues li.met { border-color: var(--good); background: var(--good-bg); color: var(--good); }
+.clues li.off .st { color: var(--warn); }
+.clues li .have { margin-left: auto; font-family: var(--mono); font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
+.clues li.met .have { color: var(--good); }
+.tok { min-width: 34px; height: 34px; padding: 0 10px; border-radius: 999px; font-family: var(--body); font-weight: 700; font-size: 0.9rem; background: var(--panel); border: 2px solid var(--ink); touch-action: none; user-select: none; line-height: 1; }
+.tok[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.tok.ok { border-color: var(--good); box-shadow: 0 0 0 3px var(--good-bg); }
+.tok.bad { border-color: var(--warn); box-shadow: 0 0 0 3px var(--warn-bg); }
+.tok.dragging { position: fixed !important; z-index: 60; pointer-events: none; transform: translate(-50%, -50%); }
+.tok.mono { font-family: var(--mono); }
+.ttray { display: flex; flex-wrap: wrap; gap: 6px; min-height: 46px; padding: 8px; border: 2px dashed var(--line); border-radius: 12px; }
+.ttray:empty::before { content: attr(data-empty); color: var(--muted); font-size: 0.9rem; align-self: center; }
+.pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.pick button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+.tf { display: grid; gap: 8px; }
+.tf .item { display: grid; gap: 6px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.tf .stmt { font-family: var(--mono); font-size: 1.05rem; }
+.match { display: grid; gap: 8px; }
+.match svg { width: 100%; height: auto; display: block; }
+.mtok { cursor: pointer; }
+.mtok circle { fill: var(--panel); stroke: var(--ink); stroke-width: 2; }
+.mtok.sel circle { fill: var(--accent); stroke: var(--accent); }
+.mtok.sel text { fill: var(--accent-ink); }
+.mtok.done circle { stroke: var(--good); stroke-width: 3; }
+.mtok text { fill: var(--ink); font-family: var(--mono); font-weight: 600; font-size: 15px; pointer-events: none; }
+.mtok:focus { outline: none; }
+.mtok:focus-visible circle { stroke: var(--accent); stroke-width: 4; }
+.mline { stroke: var(--pen2); stroke-width: 2.5; }
+.mleft circle { stroke: var(--warn); stroke-dasharray: 4 3; stroke-width: 3; }
+.subsets { display: flex; flex-wrap: wrap; gap: 6px; }
+.subsets span { font-family: var(--mono); border: 1px solid var(--line); border-radius: 8px; padding: 3px 8px; background: var(--bg); }
+.subsets span.proper { border-color: var(--accent); }
+.subsets span.cur { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.prod { border-collapse: collapse; }
+.prod th, .prod td { border: 1px solid var(--line); padding: 6px 9px; text-align: center; font-family: var(--mono); font-size: 0.88rem; }
+.prod th { background: var(--bg); font-family: var(--body); }
+.prod td.on { background: var(--accent); color: var(--accent-ink); }
+.big2 { font-family: var(--display); font-weight: 800; font-size: 1.5rem; }
+.dots { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-height: 34px; }
+.dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--ink); display: inline-grid; place-items: center; font-size: .7rem; font-weight: 700; }
+.dot.a { background: color-mix(in srgb, var(--pen1) 30%, var(--panel)); }
+.dot.b { background: color-mix(in srgb, var(--pen2) 30%, var(--panel)); }
+.dot.left { border-color: var(--warn); border-style: dashed; }
+.slider { display: grid; grid-template-columns: 9em 1fr 3ch; gap: 8px; align-items: center; }
+.slider input { width: 100%; accent-color: var(--accent); }
+.slider output { font-family: var(--mono); font-weight: 700; }
+.kbd-regions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.kbd-regions button { font-size: 0.8rem; padding: 4px 8px; }
+.lab-wrap { display: grid; gap: 14px; }
+.lab-wrap .topbar { margin-top: 2px; }
+@media print { .pnav, .teach > summary::marker { display: none; } .shell { grid-template-columns: 1fr; } }
+
+.page > h2:focus { outline: none; }
+.card, .page, .prob { grid-template-columns: minmax(0, 1fr); }
+
+.embed { min-height: 60px; border-radius: 12px; background: var(--bg); }
+.go { font-size: 0.85rem; padding: 3px 10px; border-radius: 999px; }
+.pilebox { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-end; min-height: 120px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.pone { display: inline-block; line-height: 0; }
+.pone.left { outline: 2px dashed var(--warn); outline-offset: 2px; border-radius: 3px; }
+.pgrp { display: inline-flex; gap: 2px; align-items: flex-end; padding: 4px; border: 2px dashed var(--accent); border-radius: 10px; line-height: 0; }
+.cncol { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-width: 2.2em; min-height: 2.2em; padding: 6px; border: 1.5px solid var(--line); border-radius: 10px; font-size: 1.5rem; line-height: 1.1; background: var(--paper); }
+.cnrow { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; margin-top: 8px; }
+.cnfig { margin: 0; display: grid; justify-items: center; gap: 6px; }
+.cnfig figcaption { font-size: .85rem; color: var(--muted); }
+.cnbtn { font-size: 1.15rem; padding: 4px 9px; }
+td.cn { font-size: 1.3rem; }
+.embed { min-height: 60px; border-radius: 12px; background: var(--bg); }
+.go { font-size: 0.85rem; padding: 3px 10px; border-radius: 999px; margin-left: 4px; }
+.quick { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.dgroups { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.dgroup { border: 1.5px solid var(--line); border-radius: 10px; padding: 6px 8px; display: grid; gap: 4px; max-width: 220px; }
+.dgroup.left { border-style: dashed; border-color: var(--warn); }
+.dgroup .dot { width: 18px; height: 18px; }
+.prod td.on { background: var(--accent); color: var(--accent-ink); }
+.stmt { font-family: var(--mono); }
+.go2 { font-size: 0.85rem; padding: 3px 10px; border-radius: 999px; }
+.ppath { margin: 6px 0 0; padding-left: 1.4em; display: grid; gap: 4px; }
+.ppath li { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+.ppath .why { font-size: 0.85rem; color: var(--pv); font-style: italic; }
+table.alg { border-collapse: collapse; font-family: var(--mono); font-size: 1.15rem; margin: 6px 0; }
+table.alg td { padding: 2px 6px; text-align: right; min-width: 1.2em; }
+table.alg tr.carry td { font-size: 0.8rem; color: var(--pen1); }
+table.alg tr.under td { border-bottom: 2px solid var(--ink); }
+table.alg tr.over td { border-top: 2px solid var(--ink); }
+table.alg s { color: var(--muted); }
+table.alg.inter td:nth-child(2) { text-align: left; font-family: var(--body); }
+table.alg.scaf td { text-align: left; padding: 3px 10px; }
+.muted { color: var(--muted); }
+.rects { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin-top: 8px; }
+.rect { margin: 0; display: grid; gap: 4px; justify-items: center; }
+.rect figcaption { font-family: var(--mono); font-size: .85rem; color: var(--muted); }
+.arr { display: grid; gap: 2px; }
+.arr span { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in srgb, var(--pen2) 55%, var(--panel)); border: 1px solid var(--ink); }
+.sieve { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; max-width: 460px; margin: 8px 0; }
+.sv { display: grid; place-items: center; font-family: var(--mono); font-size: .85rem; padding: 6px 0; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.sv.x { background: color-mix(in srgb, var(--c) 18%, var(--panel)); color: var(--muted); text-decoration: line-through; text-decoration-color: var(--c); text-decoration-thickness: 2px; }
+.sv.p { background: var(--good-bg); color: var(--good); font-weight: 700; border-color: var(--good); }
+.sv.one { color: var(--muted); border-style: dashed; }
+.ftree { font-family: var(--mono); overflow-x: auto; padding: 4px 0; }
+.tnode { display: inline-flex; flex-direction: column; align-items: center; margin: 0 4px; }
+.tval { padding: 2px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.tkids { display: flex; gap: 6px; align-items: flex-start; margin-top: 10px; position: relative; padding-top: 4px; border-top: 1.5px solid var(--muted); }
+.tleaf { display: inline-block; padding: 2px 8px; border: 2px solid var(--good); border-radius: 999px; color: var(--good); font-weight: 700; margin: 0 4px; }
+.pchip { fill: color-mix(in srgb, var(--answer) 35%, var(--panel)); stroke: var(--ink); stroke-width: 1.5; }
+.cupview { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
+.chipn { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--ink); font-family: var(--mono); font-weight: 700; background: var(--paper); }
+b.yes { color: var(--good); } b.no { color: var(--warn); }
+
+.fig{margin:4px 0;display:grid;gap:6px}
+.fig figcaption{font-size:.86rem;color:var(--muted);text-align:center}
+.figrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-items:end}
+.worked{border-left:4px solid var(--pen3);background:color-mix(in srgb,var(--pen3) 7%,var(--panel));padding:10px 12px;border-radius:0 10px 10px 0}
+.worked>div,.worked>.tbl{margin-top:6px}
+.worked .steps{font-family:var(--mono);font-size:.95rem;display:grid;grid-template-columns:auto 1fr;gap:2px 16px}
+.worked .steps span:nth-child(2n){color:var(--muted);font-family:var(--body);font-size:.85rem;align-self:center}
+.newtag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.02em;border-radius:999px;padding:1px 8px;margin-left:6px;background:color-mix(in srgb,var(--pen4) 16%,var(--panel));color:var(--pen4);vertical-align:middle}
+.ft-grid{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:2px;max-width:460px;font-family:var(--mono);font-size:.8rem}
+.ft-grid div{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:3px;background:var(--panel);min-width:0}
+.ft-grid .hd{background:color-mix(in srgb,var(--fg) 8%,var(--panel));font-weight:700}
+.ft-grid .sh{background:color-mix(in srgb,var(--fg) 14%,var(--panel));color:transparent}
+.ft-status{font-size:.95rem}
+.ft-status b{font-family:var(--mono)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.84rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line)}
+.cls-item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px}
+.cls-item p{margin:0}
+.cls-item .fb{font-size:.9rem}
+.cls-item .fb.bad{color:var(--warn)}
+.cls-item .fb.ok{color:var(--good)}
+.grid22{table-layout:fixed;width:100%}.grid22 th:first-child{width:22%}
+.scaffold{font-family:var(--mono);font-size:.95rem;line-height:1.35;display:inline-grid;grid-template-columns:auto auto;column-gap:14px}
+.scaffold .r{text-align:right}
+
+.cls-item{min-width:0}.cls-item label{flex-wrap:wrap;max-width:100%}.cls-item select{max-width:100%;min-width:0}
+.card .figrow{align-items:start}
+.fgrid td,.fgrid th{text-align:center;font-family:var(--mono)}
+
+/* ===== Oregon State University theme for the MTH 212 teaching outlines =====
+   Primary: Beaver Orange #D73F09 and Black. Secondary accents from the OSU palette:
+   Stratosphere #006A8E, Pine Stand #4A773C, Luminance #FFB500, High Tide #0D5257, Seafoam #B8DDE1. */
+:root {
+  --osu-orange: #D73F09; --osu-black: #000000; --osu-strat: #006A8E; --osu-pine: #4A773C; --osu-lum: #FFB500; --osu-tide: #0D5257;
+  --bg: #f6f4f1; --panel: #ffffff; --paper: #ffffff; --fg: #1b1b1b; --muted: #5a5753; --line: #ddd8d1; --ink: #1b1b1b;
+  --accent: #D73F09; --accent-ink: #ffffff; --accent-text: #A8370A;
+  --good: #2f6b2a; --good-bg: #e5f0df; --warn: #b3261e; --warn-bg: #fbe6e3;
+  --pen1: #D73F09; --pen2: #006A8E; --pen3: #4A773C; --pen4: #7a4f9a; --answer: #FFB500;
+  --hl: #FFB500; --pv: #0D5257;
+  --chip-red: #c62828; --chip-black: #1b1b1b;
+  --display: "Barlow Semi Condensed", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "Atkinson Hyperlegible Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111111; --panel: #1b1b1b; --paper: #202020; --fg: #f1eeea; --muted: #b0aaa3; --line: #3a3632; --ink: #f1eeea;
+    --accent: #ff6a2b; --accent-ink: #140800; --accent-text: #ff8a55;
+    --good: #8fd18a; --good-bg: #1d3320; --warn: #ff8f84; --warn-bg: #3d1f1c;
+    --pen1: #ff6a2b; --pen2: #4fb3d9; --pen3: #8cc97f; --pen4: #c59be6; --answer: #FFB500; --hl: #FFB500; --pv: #7fd0c8;
+    --chip-red: #ff6b6b; --chip-black: #e9e9e9;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111111; --panel: #1b1b1b; --paper: #202020; --fg: #f1eeea; --muted: #b0aaa3; --line: #3a3632; --ink: #f1eeea;
+  --accent: #ff6a2b; --accent-ink: #140800; --accent-text: #ff8a55;
+  --good: #8fd18a; --good-bg: #1d3320; --warn: #ff8f84; --warn-bg: #3d1f1c;
+  --pen1: #ff6a2b; --pen2: #4fb3d9; --pen3: #8cc97f; --pen4: #c59be6; --answer: #FFB500; --hl: #FFB500; --pv: #7fd0c8;
+  --chip-red: #ff6b6b; --chip-black: #e9e9e9;
+  color-scheme: dark;
+}
+a, .tbl a { color: var(--accent-text); }
+.tag b { color: var(--accent-text); }
+.defn b:first-child { color: var(--accent-text); }
+.prob-num { color: var(--accent-text); }
+h1, h2, .card h3, .page > h2 { font-family: var(--display); }
+.page > h2 { font-weight: 700; letter-spacing: .005em; }
+
+/* --- Brand bar --- */
+.osu-bar { background: #000; color: #fff; border-radius: 14px; overflow: hidden; display: grid; }
+.osu-bar .top { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; justify-content: space-between; padding: 12px 18px; }
+.osu-word { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+.osu-mark { width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--osu-orange); display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 1.05rem; color: #fff; letter-spacing: .02em; }
+.osu-name { display: grid; line-height: 1.05; }
+.osu-name b { font-family: var(--display); font-weight: 800; font-size: 1.15rem; letter-spacing: .09em; text-transform: uppercase; }
+.osu-name span { font-size: .8rem; color: #d9d4ce; letter-spacing: .03em; }
+.osu-course { text-align: right; font-size: .85rem; color: #e8e3dc; line-height: 1.25; }
+.osu-course b { color: var(--osu-lum); font-family: var(--display); font-size: 1.05rem; letter-spacing: .03em; }
+.osu-bar .stripe { height: 6px; background: var(--osu-orange); }
+.hero { display: grid; gap: 6px; padding: 18px 18px 16px; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 14px 14px; background: var(--panel); margin-top: -14px; padding-top: 28px; }
+.hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem, 3.8vw, 2.5rem); letter-spacing: .005em; }
+.hero .kicker { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: .82rem; color: var(--accent-text); }
+.hero .byline { margin: 0; }
+.hero .lede { margin: 0; }
+.osu-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: center; font-size: .83rem; color: var(--muted); border-top: 4px solid var(--osu-orange); padding-top: 10px; margin-top: 8px; }
+.osu-foot b { color: var(--fg); font-family: var(--display); letter-spacing: .06em; text-transform: uppercase; }
+@media (max-width: 640px) { .osu-course { text-align: left; } }
+
+/* --- Navigation and cards in OSU style --- */
+.pnav { border-top: 4px solid var(--osu-orange); }
+.pnav a[aria-current="page"] { background: var(--osu-black); color: #fff; box-shadow: inset 4px 0 0 var(--osu-orange); }
+:root[data-theme="dark"] .pnav a[aria-current="page"] { background: #2c2c2c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pnav a[aria-current="page"] { background: #2c2c2c; } }
+.pnav .nav-h { color: var(--accent-text); }
+.card > h3, .card h3 { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.wk { display: inline-block; font-family: var(--display); font-weight: 700; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; background: var(--osu-black); color: #fff; border-radius: 999px; padding: 2px 9px; }
+.wk.o { background: var(--osu-orange); }
+.manip-h { font-family: var(--display); font-weight: 700; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-text); }
+.teach { border-color: var(--pv); background: color-mix(in srgb, var(--pv) 5%, var(--panel)); }
+.teach > summary { color: var(--pv); }
+button.primary { background: var(--osu-orange); border-color: var(--osu-orange); color: #fff; }
+.seg button[aria-pressed="true"], .pick button[aria-pressed="true"] { background: var(--osu-black); color: #fff; border-color: var(--osu-black); box-shadow: inset 0 -3px 0 var(--osu-orange); }
+:root[data-theme="dark"] .seg button[aria-pressed="true"], :root[data-theme="dark"] .pick button[aria-pressed="true"] { background: #333; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .seg button[aria-pressed="true"], :root:not([data-theme="light"]) .pick button[aria-pressed="true"] { background: #333; } }
+.go { border-color: var(--osu-orange); color: var(--accent-text); font-weight: 700; background: color-mix(in srgb, var(--osu-orange) 6%, var(--panel)); }
+.go:hover { background: var(--osu-orange); color: #fff; }
+.tabs [role="tab"][aria-selected="true"] { box-shadow: inset 0 3px 0 var(--osu-orange); }
+.theme-t { margin-left: auto; font-size: .8rem; padding: 4px 10px; border-radius: 999px; background: #1f1f1f; color: #fff; border-color: #444; }
+
+/* --- Stacked fractions --- */
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .82em; line-height: 1.05; margin: 0 .08em; }
+.fr > b { font-weight: inherit; display: block; padding: 0 .12em; }
+.fr > b:first-child { border-bottom: 1.4px solid currentColor; }
+.mx { white-space: nowrap; }
+
+/* --- Widgets shared by all chapters --- */
+.wbox { display: grid; gap: 10px; min-width: 0; }
+.wbox svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.wbox .ctrl { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.wbox .ctrl label { display: inline-flex; gap: 6px; align-items: center; font-size: .92rem; }
+.wbox input[type="text"], .wbox input[type="number"] { width: 6.5em; font-family: var(--mono); border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 6px 8px; }
+.wbox input[type="number"] { width: 5em; }
+.wbox input[type="range"] { accent-color: var(--osu-orange); }
+.out { font-size: .95rem; border-radius: 10px; padding: 9px 12px; background: var(--bg); border: 1px solid var(--line); display: block; }
+.out > * + * { margin-top: 5px; }
+.out:empty { display: none; }
+.out .big { font-family: var(--mono); font-weight: 700; font-size: 1.15rem; }
+.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.steps li.now { font-weight: 700; }
+.steps li.later { color: var(--muted); }
+.stage { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); padding: 8px; min-width: 0; overflow-x: auto; }
+.legend2 { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .84rem; color: var(--muted); }
+.legend2 i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 5px; vertical-align: -2px; border: 1px solid var(--ink); }
+.reveal-a { border-left: 4px solid var(--osu-lum); background: color-mix(in srgb, var(--osu-lum) 10%, var(--panel)); padding: 8px 12px; border-radius: 0 10px 10px 0; }
+.ans-btn { font-size: .82rem; padding: 3px 10px; border-radius: 999px; }
+.qlist { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; }
+.qlist > li > .go { margin-left: 6px; }
+.flash { animation: flash 1.2s ease-out; }
+@keyframes flash { from { box-shadow: 0 0 0 4px var(--osu-orange); } to { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .flash { animation: none; } }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; font-size: .93rem; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; font-family: var(--mono); font-weight: 700; }
+.chipc { cursor: pointer; }
+.sel-ring { stroke: var(--osu-orange) !important; stroke-width: 3.5 !important; }
+.pill { display: inline-block; font-size: .78rem; border-radius: 999px; padding: 1px 8px; border: 1px solid var(--line); background: var(--bg); }
+.pill.ok { border-color: var(--good); color: var(--good); background: var(--good-bg); }
+.pill.no { border-color: var(--warn); color: var(--warn); background: var(--warn-bg); }
+.calrow td:first-child { white-space: nowrap; font-weight: 700; }
+.ext { font-size: .85rem; }
+.ext a { font-weight: 700; }
+@media print { .osu-bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .go, .theme-t { display: none; } }
+
+/* --- Self-study quiz --- */
+.quizlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.qz { border-left: 5px solid var(--osu-orange); }
+.qz-h { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.qz-st { margin-left: auto; }
+.quiz-top { position: sticky; top: 8px; z-index: 5; border-top: 4px solid var(--osu-orange); }
+.reveal-a .tbl { margin-top: 6px; }
+
+</style>
+<!--cn:css--><style id="cn-css">
+.cnav { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px 12px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: .88rem; }
+.cnav a { text-decoration: none; color: var(--fg); }
+.cnav .cn-side { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.cnav .cn-side.r { justify-content: flex-end; text-align: right; }
+.cnav .cn-side a { display: inline-flex; gap: 6px; align-items: center; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); max-width: 100%; }
+.cnav .cn-side a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cnav .cn-side a:hover, .cnav .cn-pills a:hover { border-color: var(--osu-orange, #D73F09); color: var(--accent-text); }
+.cnav .cn-pills { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+.cnav .cn-pills a { min-width: 30px; height: 30px; padding: 0 8px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--line); font-family: var(--display); font-weight: 700; }
+.cnav .cn-pills a.home { padding: 0 12px; }
+.cnav .cn-pills a[aria-current="page"] { background: #000; color: #fff; border-color: #000; box-shadow: inset 0 -3px 0 var(--osu-orange, #D73F09); }
+.cn-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
+.cn-pager a { display: grid; gap: 2px; text-decoration: none; color: var(--fg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--panel); }
+.cn-pager a:hover { border-color: var(--osu-orange, #D73F09); }
+.cn-pager a.next { text-align: right; grid-column: 2; }
+.cn-pager small { font-family: var(--display); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .72rem; color: var(--accent-text); }
+.cn-pager b { font-weight: 700; }
+@media (max-width: 720px) { .cnav { grid-template-columns: 1fr 1fr; } .cnav .cn-pills { grid-column: 1 / -1; order: -1; } .cn-pager { grid-template-columns: 1fr; } .cn-pager a.next { grid-column: 1; } }
+</style><!--/cn-->
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="osu-bar">
+      <div class="top">
+        <div class="osu-word"><span class="osu-mark" aria-hidden="true">212</span><span class="osu-name"><b>Oregon State University</b><span>College of Science · Department of Mathematics</span></span></div>
+        <div class="osu-course"><b>MTH 212</b> · Foundations of Elementary Mathematics<br><button type="button" class="theme-t" id="themeT">Dark mode</button></div>
+      </div>
+      <div class="stripe"></div>
+    </div>
+    <div class="hero">
+      <div class="kicker">Chapter 11 · Teaching outline with virtual manipulatives</div>
+      <h1>Chapter 11: Probability</h1>
+      <p class="byline">By <strong>Dr. Murat Kol</strong> · Department of Mathematics, Oregon State University</p>
+      <p class="lede">A teaching outline for Chapter 11 (simple and complex experiments; counting; conditional probability and expected value). Chapter notes, the MTH 212 activities in a suggested order, built-in virtual manipulatives, and a practice lab.</p>
+    </div>
+  </header>
+<!--cn:bar--><nav class="cnav" aria-label="Course chapters"><div class="cn-side"><a href="Chapter10-Statistics.html" title="Chapter 10: Statistics">←<span>Chapter 10: Statistics</span></a></div><div class="cn-pills"><a class="home" href="index.html">⌂ All chapters</a><a href="Chapter6-Fractions.html" title="Chapter 6: Fractions">6</a><a href="Chapter7-Decimals%2C%20Ratio%2C%20Proportion%2C%20and%20Percent.html" title="Chapter 7: Decimals, Ratio, Proportion, and Percent">7</a><a href="Chapter8-Integers.html" title="Chapter 8: Integers">8</a><a href="Chapter9-Rational%20Numbers%2C%20Real%20Numbers%2C%20and%20Algebra.html" title="Chapter 9: Rational Numbers, Real Numbers, and Algebra">9</a><a href="Chapter10-Statistics.html" title="Chapter 10: Statistics">10</a><a href="Chapter11-Probability.html" title="Chapter 11: Probability" aria-current="page">11</a><a href="MTH212-Final-Exam-Review.html" title="Final Exam Review">★</a></div><div class="cn-side r"><a href="MTH212-Final-Exam-Review.html" title="Final Exam Review"><span>Final Exam Review</span>→</a></div></nav><!--/cn-->
+
+  <div class="shell">
+    <nav class="pnav" aria-label="Pages">
+      <div class="nav-h">Start here</div>
+      <a href="#overview" data-page="overview">Chapter 11 overview<small>Sequence, big idea, tools</small></a>
+      <div class="nav-h">Chapter notes</div>
+      <a href="#n1" data-page="n1">Notes (1) Introducing Probability</a>
+      <a href="#n2" data-page="n2">Notes (2) Multistage Experiments</a>
+      <a href="#n3" data-page="n3">Notes (3) Conditional Probability and Expected Value</a>
+      <div class="nav-h">Activities</div>
+      <a href="#a110" data-page="a110">11.0 Common Probability Scenarios</a>
+      <a href="#a111" data-page="a111">11.1 Introducing Probability</a>
+      <a href="#a112" data-page="a112">11.2 Outcome and Probability Trees</a>
+      <a href="#a113" data-page="a113">11.3 More Fun with Trees</a>
+      <a href="#a114" data-page="a114">11.4 Probability Misconceptions</a>
+      <a href="#a117" data-page="a117">11.7 Extra Fun Probability Review</a>
+      <div class="nav-h">Practice for self-study</div>
+      <a href="#quiz" data-page="quiz">Chapter 11 Self-Study Quiz<small>Questions with detailed solutions</small></a>
+      <a href="#practice" data-page="practice">Chapter 11 Practice Lab<small>New problems every time</small></a>
+    </nav>
+    <main id="main">
+
+<section class="page" id="pg-overview" aria-labelledby="h-overview">
+  <h2 id="h-overview">Chapter 11 overview</h2>
+  <div class="meta"><span class="tag"><b>Chapter</b> 11</span><span class="tag"><b>Topics</b> Simple experiments · Multistage experiments · Counting · Conditional probability and expected value</span></div>
+  <div class="card prose">
+    <p><b>Big idea.</b> Probability measures how likely an event is, from 0 (impossible) to 1 (certain). Experimental probability comes from trials; theoretical probability comes from a sample space of equally likely outcomes, and the law of large numbers connects the two. Trees organize multistage experiments: multiply along branches, add across disjoint outcomes.</p>
+    <p><b>Why it matters for teachers.</b> Probability is full of intuitive traps: “the coin is due for tails,” “three outcomes means each is ⅓,” “more red blocks means a better chance.” Simulations let students test their intuition against many trials before reasoning theoretically.</p>
+    <p><b>How to use this file.</b> Orange buttons open each tool already set up. For self-study: the <a href="#quiz">Self-Study Quiz</a> and the <a href="#practice">Practice Lab</a>.</p>
+  </div>
+  <div class="card">
+    <h3>Suggested sequence for Chapter 11</h3>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">Step</th><th scope="col">Activities and discussions</th><th scope="col">In this file</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Activity 11.0 Common Probability Scenarios · Activity 11.1 Introducing Probability (experiments)</td><td><a href="#a110">11.0</a> · <a href="#n1">Notes (1)</a> · <a href="#a111">11.1</a></td></tr>
+        <tr><td>2</td><td>Activity 11.2 Outcome Trees and Probability Trees · Activity 11.3 More Fun with Trees</td><td><a href="#n2">Notes (2)</a> · <a href="#a112">11.2</a> · <a href="#a113">11.3</a></td></tr>
+        <tr><td>3</td><td>Activity 11.4 Probability Misconceptions · Activity 11.7 Extra Fun Probability Review</td><td><a href="#n3">Notes (3)</a> · <a href="#a114">11.4</a> · <a href="#a117">11.7</a></td></tr>
+        <tr><td>4</td><td>Perusall discussion: Racing to Understand Probability</td><td><a href="#n2">Notes (2): horse race</a></td></tr>
+        <tr><td>5</td><td>Canvas discussion: Probability: Misconceptions, Sample Spaces, and Fair Games</td><td><a href="#a114">11.4</a> · <a href="#n3">Notes (3)</a></td></tr>
+        <tr><td>6</td><td>Review: Activities 11.3 and 11.7</td><td><a href="#a113">11.3</a> · <a href="#a117">11.7</a> · <a href="#quiz">Self-Study Quiz</a></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="card">
+    <h3>Virtual manipulatives in this file</h3>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Where</th></tr></thead>
+      <tbody>
+        <tr><td>Cup of blocks</td><td>Draw with replacement 1 to 10,000 times; experimental against theoretical probabilities.</td><td><a href="#n1">Notes (1)</a> · <a href="#a111">11.1</a></td></tr>
+        <tr><td>Two dice</td><td>The 36-outcome sample space, events, conditional events and the distribution of sums.</td><td><a href="#a111">11.1</a> · <a href="#a117">11.7</a></td></tr>
+        <tr><td>Geometric probability</td><td>Drop a cube on the two class grids; drop a penny on lined and gridded paper.</td><td><a href="#a111">11.1</a></td></tr>
+        <tr><td>Probability tree builder</td><td>Every tree from Activities 11.2, 11.3 and 11.7: probabilities on branches, products along paths, events by click.</td><td><a href="#n2">Notes (2)</a> · <a href="#a112">11.2</a> · <a href="#a113">11.3</a> · <a href="#a117">11.7</a></td></tr>
+        <tr><td>Card deck explorer</td><td>Events, unions, intersections and conditional probabilities with a standard deck.</td><td><a href="#n3">Notes (3)</a> · <a href="#a117">11.7</a></td></tr>
+        <tr><td>Spinner game</td><td>Expected value and fair games, with simulated play.</td><td><a href="#n3">Notes (3)</a> · <a href="#a117">11.7</a></td></tr>
+        <tr><td>Misconception simulators</td><td>Streaks, two-child families, comparing bags, overlapping events.</td><td><a href="#a114">11.4</a></td></tr>
+        <tr><td>Horse race</td><td>Twelve horses move on sums of two dice: why #7 wins and #1 never moves.</td><td><a href="#n2">Notes (2)</a></td></tr>
+      </tbody>
+    </table></div>
+    <p class="ext">Also explore: <a href="https://polypad.amplify.com/p#probability" target="_blank" rel="noopener">Polypad probability</a> · <a href="https://phet.colorado.edu/en/simulations/plinko-probability/about" target="_blank" rel="noopener">PhET Plinko Probability</a> · <a href="http://nlvm.usu.edu/en/nav/frames_asid_305_g_3_t_5.html" target="_blank" rel="noopener">NLVM spinners</a></p>
+  </div>
+</section>
+
+<section class="page" id="pg-n1" hidden aria-labelledby="h-n1">
+  <h2 id="h-n1">Chapter 11 Notes (1): Introducing Probability</h2>
+  <div class="meta"><span class="tag"><b>Topic</b> Probability and simple experiments</span><span class="tag"><b>Leads to</b> Activity 11.1</span></div>
+  <div class="card prose">
+    <p>Probability is the branch of mathematics that lets us predict the likelihood of uncertain occurrences.</p>
+    <ul>
+      <li>An <b>experiment</b> is an activity with observable results; an <b>outcome</b> is one result; the <b>sample space</b> S is the set of all outcomes; an <b>event</b> is a subset of S.</li>
+      <li>Example: from a box of 5 green and 7 blue marbles, draw one, replace it, draw again. S = {GG, GB, BG, BB}. Events: “both the same color” = {GG, BB}; “at least one green” = {GG, GB, BG}.</li>
+      <li><b>Experimental probability</b> = (number of times the event occurred) ÷ (number of trials). <b>Theoretical probability</b> comes from analyzing the sample space.</li>
+      <li><b>Law of large numbers (Bernoulli):</b> if an experiment is performed many times, the experimental probability approaches the theoretical probability.</li>
+    </ul>
+    <p><b>Equally likely outcomes.</b> With 5 green and 7 blue marbles, the outcomes “green” and “blue” are <i>not</i> equally likely (5/12 and 7/12); with 5 and 5 they are. If S has n equally likely outcomes, each has probability 1/n, and</p>
+    <div class="defn"><b>P(E)</b> = (number of outcomes in E) ÷ (number of outcomes in S), when the outcomes are equally likely.</div>
+    <div class="ex">5 green, 5 blue, 5 red marbles: P(blue) = 5/15 = 1/3.</div>
+    <h3>Properties of probability</h3>
+    <ul><li>0 ≤ P(E) ≤ 1; P(impossible event) = 0; P(certain event) = 1.</li><li>If A and B are disjoint, P(A ∪ B) = P(A) + P(B). If not, P(A ∪ B) = P(A) + P(B) − P(A ∩ B).</li><li>For the complement Ā: P(Ā) = 1 − P(A).</li></ul>
+  </div>
+  <div class="card"><h3>Cup of blocks <span class="wk o">manipulative</span></h3><div id="w-cup"></div><div class="row"><button type="button" class="go" data-w="w-cup" data-set='{"red":0,"blue":7,"yellow":0,"green":5}'>5 green, 7 blue</button><button type="button" class="go" data-w="w-cup" data-set='{"red":5,"blue":5,"yellow":0,"green":5}'>5 green, 5 blue, 5 red</button></div></div>
+</section>
+
+<section class="page" id="pg-n2" hidden aria-labelledby="h-n2">
+  <h2 id="h-n2">Chapter 11 Notes (2): Probability and Multistage Experiments</h2>
+  <div class="meta"><span class="tag"><b>Topic</b> Probability and complex experiments</span><span class="tag"><b>Leads to</b> Activities 11.2, 11.3</span></div>
+  <div class="card prose">
+    <p>A <b>multistage experiment</b> happens in two or more steps (toss a coin then roll a die; draw two cards). We represent it with <b>outcome trees</b> (one branch per outcome) and <b>probability trees</b> (one branch per kind of outcome, labeled with its probability).</p>
+    <div class="defn"><b>Fundamental counting property.</b> If A can occur in r ways and B in s ways, then A followed by B can occur in r · s ways. Die then coin: 6 · 2 = 12; two dice: 36; a card then a coin: 52 · 2 = 104.</div>
+    <div class="defn"><b>Multiplicative property of probability.</b> The probability of an outcome of a multistage experiment is the product of the probabilities along its branch.</div>
+    <div class="defn"><b>Additive property of probability.</b> If E is the union of pairwise disjoint events E₁, …, Eₙ, then P(E) = P(E₁) + … + P(Eₙ).</div>
+  </div>
+  <div class="card"><h3>Probability tree builder <span class="wk o">manipulative</span></h3><div id="w-tree"></div></div>
+  <div class="card"><h3>Racing to understand probability (Perusall discussion) <span class="wk o">manipulative</span></h3><p class="help">Twelve horses race; roll two dice and the horse whose number is the sum moves one step. Before running it, predict which horse will win.</p><div id="w-race"></div></div>
+</section>
+
+<section class="page" id="pg-n3" hidden aria-labelledby="h-n3">
+  <h2 id="h-n3">Chapter 11 Notes (3): Conditional Probability and Expected Value</h2>
+  <div class="meta"><span class="tag"><b>Topic</b> Conditional probability and expected value</span><span class="tag"><b>Leads to</b> Activities 11.4, 11.7</span></div>
+  <div class="card prose">
+    <p><b>General idea.</b> A box has 3 red and 5 blue balls; one is drawn and set aside, then a second is drawn. P(second is red) = 3/8 · 2/7 + 5/8 · 3/7 = 21/56 = 3/8. But P(second is red <i>given</i> the first was blue) = 3/7: knowing what happened changes the sample space.</p>
+    <div class="defn"><b>Conditional probability.</b> If P(B) ≠ 0, P(A | B) = P(A ∩ B) ÷ P(B).</div>
+    <p><b>Expected value</b> is the long-run average value per trial.</p>
+    <div class="defn"><b>Definition.</b> If the outcomes have values v₁, v₂, …, vₙ with probabilities p₁, p₂, …, pₙ, then E = v₁p₁ + v₂p₂ + … + vₙpₙ. A game is <b>fair</b> if its expected value is 0.</div>
+    <div class="ex">A carnival spinner has 8 equal sectors: 5 lose the $3 fee, 2 win $4 and 1 wins $7 (net). E = (−3)(5/8) + 4(2/8) + 7(1/8) = (−15 + 8 + 7)/8 = 0: a fair game.</div>
+  </div>
+  <div class="card"><h3>Spinner game <span class="wk o">manipulative</span></h3><div id="w-spin"></div></div>
+  <div class="card"><h3>Card deck explorer <span class="wk o">manipulative</span></h3><div id="w-cards"></div><div class="row"><button type="button" class="go" data-w="w-cards" data-set='{"a":"A: ace","b":"C: red","op":"given"}'>P(ace | red)</button><button type="button" class="go" data-w="w-cards" data-set='{"a":"C: red","b":"A: ace","op":"given"}'>P(red | ace)</button></div></div>
+</section>
+
+<section class="page" id="pg-a110" hidden aria-labelledby="h-a110">
+  <h2 id="h-a110">Activity 11.0: Common Probability Scenarios</h2>
+  <div class="meta"><span class="tag"><b>Purpose</b> equity: shared background before problem solving</span></div>
+  <div class="card prose">
+    <p>Many probability problems assume familiarity with cards and dice. Because of increasing diversity and generational differences, not every student (or teacher) knows these conventions. Introduce them before probability problem solving.</p>
+    <ul>
+      <li><b>Playing cards:</b> a standard deck has 52 cards in four suits of 13: clubs ♣ and spades ♠ (black), diamonds ♦ and hearts ♥ (red). Ranks: A, 2–10, J, Q, K. The jack, queen and king are “face cards” or “picture cards” (12 in all).</li>
+      <li><b>Dice:</b> a standard die has six faces numbered 1 to 6 with dots. One “die,” two or more “dice.” A fair die is equally likely to land on any face.</li>
+    </ul>
+  </div>
+  <div class="card"><h3>The deck <span class="wk o">manipulative</span></h3><div id="w-cards2"></div></div>
+</section>
+
+<section class="page" id="pg-a111" hidden aria-labelledby="h-a111">
+  <h2 id="h-a111">Activity 11.1: Introducing Probability</h2>
+  <div class="meta"><span class="tag"><b>Notes</b> Notes (1)</span><span class="tag"><b>Manipulatives</b> cup of blocks, two dice, geometric probability</span></div>
+  <div class="card prose">
+    <p><b>Part 1</b></p>
+    <ol class="qlist">
+      <li>Place 3 red, 2 blue and 1 yellow block in a cup. a. Draw (with replacement) 25 times and find experimental probabilities. b. Compare with another group. c. Theoretical probabilities? d. Close? e. Combine to 50 draws. f. Closer? What about 100 or 1000 draws? <button type="button" class="go" data-w="w-cup2" data-set='{"red":3,"blue":2,"yellow":1,"green":0}'>Set up the cup</button></li>
+      <li>Toss a pair of dice 30 times, recording ordered pairs. Find experimental P(sum is 5), P(sum is 3), P(sum is 12), P(sum &gt; 6), P(sum &lt; 5). Do all sums seem equally likely? <button type="button" class="go" data-w="w-dice" data-set='{"e":"sum is 5"}'>Two dice</button></li>
+      <li>The 36 ordered pairs: a. why equally likely? b. possible sums? c. count outcomes for each sum. d. are the sums equally likely? e. theoretical probabilities. <span class="quick"><button type="button" class="go" data-w="w-dice" data-set='{"e":"sum is 3"}'>sum 3</button><button type="button" class="go" data-w="w-dice" data-set='{"e":"sum is 12"}'>sum 12</button><button type="button" class="go" data-w="w-dice" data-set='{"e":"sum greater than 6"}'>sum &gt; 6</button><button type="button" class="go" data-w="w-dice" data-set='{"e":"sum less than 5"}'>sum &lt; 5</button></span></li>
+    </ol>
+    <p><b>Part 2: Geometric probability.</b></p>
+    <ol class="qlist">
+      <li>Drop a centimeter cube 50 times over Grid Handout #1; record regions A–D; find experimental and theoretical probabilities. <button type="button" class="go" data-w="w-geo" data-set='{"mode":"g1"}'>Grid #1</button></li>
+      <li>Repeat with Grid Handout #2 (regions E, F, G). <button type="button" class="go" data-w="w-geo" data-set='{"mode":"g2"}'>Grid #2</button></li>
+      <li>Is the cube equally likely to land in each region of Grid #1? Of Grid #2? <button type="button" class="go" data-w="w-geo" data-set='{"mode":"g2","shade":true}'>Show the areas</button></li>
+    </ol>
+    <p><b>Part 3: Extension.</b> A penny (diameter ¾ in.) is dropped on paper ruled 1 inch apart. a. Guess P(no line touched). b. Drop 50 times. c. Shade where the center must land; find the theoretical probability. d. Repeat on a 1-inch grid. <button type="button" class="go" data-w="w-geo" data-set='{"mode":"lines"}'>Lined paper</button> <button type="button" class="go" data-w="w-geo" data-set='{"mode":"grid","shade":true}'>1-inch grid</button></p>
+  </div>
+  <div class="card"><h3>Cup of blocks <span class="wk o">manipulative</span></h3><div id="w-cup2"></div></div>
+  <div class="card"><h3>Two dice <span class="wk o">manipulative</span></h3><div id="w-dice"></div></div>
+  <div class="card"><h3>Geometric probability <span class="wk o">manipulative</span></h3><div id="w-geo"></div></div>
+  <details class="teach"><summary>Answers: Activity 11.1</summary><div><ul><li>Part 1: P(red) = ½, P(blue) = ⅓, P(yellow) = ⅙. Dice: P(5) = 4/36 = 1/9, P(3) = 2/36 = 1/18, P(12) = 1/36, P(&gt; 6) = 21/36 = 7/12, P(&lt; 5) = 6/36 = 1/6. Sums 2–12 have 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1 outcomes.</li><li>Part 2: Grid #1: each region ¼ (20 of 80 squares). Grid #2: E = 18/80 = 9/40, F = 50/80 = 5/8, G = 12/80 = 3/20. Part 3: lined paper ¼; grid 1/16.</li></ul></div></details>
+</section>
+
+<section class="page" id="pg-a112" hidden aria-labelledby="h-a112">
+  <h2 id="h-a112">Activity 11.2: Outcome Trees and Probability Trees</h2>
+  <div class="meta"><span class="tag"><b>Notes</b> Notes (2)</span><span class="tag"><b>Manipulative</b> probability tree builder</span></div>
+  <div class="card prose">
+    <p><b>Part one.</b></p>
+    <ol class="qlist">
+      <li>Toss a coin twice. a. Sample space? b. How does the tree list the outcomes? c. P(heads on both), P(tails on at least one). <button type="button" class="go" data-w="w-tree2" data-set='{"t":"c2","ev":"heads on both"}'>Tree</button></li>
+      <li>Toss a coin three times. a. Draw the tree. b. How many outcomes, without counting? c. Find P(i) heads on all three, (ii) exactly two heads, (iii) two heads in a row, (iv) exactly two heads in a row, (v) at least two heads. <span class="quick"><button type="button" class="go" data-w="w-tree2" data-set='{"t":"c3","ev":"heads on all three"}'>i</button><button type="button" class="go" data-w="w-tree2" data-set='{"t":"c3","ev":"exactly two heads"}'>ii</button><button type="button" class="go" data-w="w-tree2" data-set='{"t":"c3","ev":"two heads in a row"}'>iii</button><button type="button" class="go" data-w="w-tree2" data-set='{"t":"c3","ev":"exactly two heads in a row"}'>iv</button><button type="button" class="go" data-w="w-tree2" data-set='{"t":"c3","ev":"at least two heads"}'>v</button></span></li>
+    </ol>
+    <p><b>Part two.</b></p>
+    <ol class="qlist">
+      <li>A cup has 2 blue, 1 red, 1 yellow; draw, replace, draw. a. How many ordered pairs? b. List them. c. Equally likely?</li>
+      <li>a. Draw an outcome tree with extra “blue” branches. b. P(at least one blue)? <button type="button" class="go" data-w="w-tree2" data-set='{"t":"b4","ev":"at least one blue"}'>Tree</button></li>
+      <li>a. Draw a probability tree. b. P(yellow then blue)? c. P(one yellow and one blue): which properties? <button type="button" class="go" data-w="w-tree2" data-set='{"t":"b4","ev":"yellow then blue"}'>b</button> <button type="button" class="go" data-w="w-tree2" data-set='{"t":"b4","ev":"one yellow and one blue"}'>c</button></li>
+      <li>A cup has 52 blue, 108 red and 40 yellow; with replacement. a. Number of ordered pairs? b. Equally likely? c. Branches needed in an outcome tree?</li>
+      <li>Probability tree for #4: a. P(blue then red) b. P(at least one yellow). <button type="button" class="go" data-w="w-tree2" data-set='{"t":"b200","ev":"blue then red"}'>a</button> <button type="button" class="go" data-w="w-tree2" data-set='{"t":"b200","ev":"at least one yellow"}'>b</button></li>
+      <li>3 green, 1 white, 2 orange; draw two <b>without</b> replacement. Find (i) exactly two green, (ii) no green, (iii) different colors, (iv) another way for (iii). <span class="quick"><button type="button" class="go" data-w="w-tree2" data-set='{"t":"g6","ev":"exactly two green"}'>i</button><button type="button" class="go" data-w="w-tree2" data-set='{"t":"g6","ev":"no green"}'>ii</button><button type="button" class="go" data-w="w-tree2" data-set='{"t":"g6","ev":"different colors"}'>iii</button></span></li>
+    </ol>
+  </div>
+  <div class="card"><h3>Probability tree builder <span class="wk o">manipulative</span></h3><div id="w-tree2"></div></div>
+  <details class="teach"><summary>Answers: Activity 11.2</summary><div><ul><li>Part one: #1 {HH, HT, TH, TT}; ¼; ¾. #2: 2 · 2 · 2 = 8 outcomes; i ⅛, ii ⅜, iii ⅜, iv ¼, v ½.</li><li>Part two: #1 nine ordered pairs, not equally likely. #2b ¾. #3b ⅛; c ¼ (multiplicative and additive properties). #4: 9 pairs, not equally likely, 200 branches at each stage (or 50 after dividing by 4). #5a 0.26 × 0.54 = 0.1404; b 1 − 0.8² = 0.36. #6 i ⅕, ii ⅕, iii 11/15 (1 − P(same) = 1 − 4/15).</li></ul></div></details>
+</section>
+
+<section class="page" id="pg-a113" hidden aria-labelledby="h-a113">
+  <h2 id="h-a113">Activity 11.3: More Fun with Trees</h2>
+  <div class="meta"><span class="tag"><b>Notes</b> Notes (2), (3)</span><span class="tag"><b>Manipulative</b> probability tree builder</span></div>
+  <div class="card prose">
+    <p>Draw a tree for each, label every branch with its probability and answer the questions.</p>
+    <ol class="qlist">
+      <li>Five keys, two open the door. P(open on the first or second try)? <button type="button" class="go" data-w="w-tree3" data-set='{"t":"keys","ev":"open on 1st or 2nd try"}'>Tree</button></li>
+      <li>2 red, 3 white, 4 blue tickets; two without replacement. a. red and blue b. a red c. a blue d. red or blue e. find d from a, b, c f. use the complement. <span class="quick"><button type="button" class="go" data-w="w-tree3" data-set='{"t":"t9","ev":"a red and a blue"}'>a</button><button type="button" class="go" data-w="w-tree3" data-set='{"t":"t9","ev":"a red"}'>b</button><button type="button" class="go" data-w="w-tree3" data-set='{"t":"t9","ev":"a blue"}'>c</button><button type="button" class="go" data-w="w-tree3" data-set='{"t":"t9","ev":"a red or a blue"}'>d</button><button type="button" class="go" data-w="w-tree3" data-set='{"t":"t9","ev":"no red and no blue (complement)"}'>f</button></span></li>
+      <li>Box 1: 4 white, 6 black. Box 2: 7 white, 3 black. Move one ball from box 1 to box 2, then draw from box 2. P(white)? <button type="button" class="go" data-w="w-tree3" data-set='{"t":"box","ev":"second ball white"}'>Tree</button></li>
+      <li>Toss until heads or five tosses. a. P(tossed just once, twice, three times, four times) b. P(five tosses, no head). <span class="quick"><button type="button" class="go" data-w="w-tree3" data-set='{"t":"untilH","ev":"tossed just twice"}'>a</button><button type="button" class="go" data-w="w-tree3" data-set='{"t":"untilH","ev":"five tosses, no head"}'>b</button></span></li>
+      <li>Guessing on three true/false questions: P(all correct)? <button type="button" class="go" data-w="w-tree3" data-set='{"t":"tf3","ev":"all correct"}'>Tree</button></li>
+      <li>Best two of three; Houston wins a game with probability ⅓. a. two straight (each team) b. three games c. Houston wins after losing game 1 d. San Antonio wins. <span class="quick"><button type="button" class="go" data-w="w-tree3" data-set='{"t":"series","ev":"Houston in two straight"}'>a</button><button type="button" class="go" data-w="w-tree3" data-set='{"t":"series","ev":"series goes to three games"}'>b</button><button type="button" class="go" data-w="w-tree3" data-set='{"t":"series","ev":"Houston wins after losing game 1"}'>c</button><button type="button" class="go" data-w="w-tree3" data-set='{"t":"series","ev":"San Antonio wins the series"}'>d</button></span></li>
+      <li>D A D and A D D: move one letter, then draw. a. P(a D and an A) b. P(second letter D) c. P(second D if the first was A)? <span class="quick"><button type="button" class="go" data-w="w-tree3" data-set='{"t":"dad","ev":"a D and an A"}'>a</button><button type="button" class="go" data-w="w-tree3" data-set='{"t":"dad","ev":"second letter D"}'>b</button></span></li>
+      <li>4 white, 8 black. Left hand, then right hand. a. P(left white) b. Left is black: P(right white)? <button type="button" class="go" data-w="w-tree3" data-set='{"t":"hands","ev":"left hand white"}'>Tree</button></li>
+      <li>Babe Ruth (.343), three at-bats: a. three hits b. no hits c. at least one hit d. exactly one hit. <span class="quick"><button type="button" class="go" data-w="w-tree3" data-set='{"t":"ruth","ev":"three hits"}'>a</button><button type="button" class="go" data-w="w-tree3" data-set='{"t":"ruth","ev":"no hits"}'>b</button><button type="button" class="go" data-w="w-tree3" data-set='{"t":"ruth","ev":"at least one hit"}'>c</button><button type="button" class="go" data-w="w-tree3" data-set='{"t":"ruth","ev":"exactly one hit"}'>d</button></span></li>
+    </ol>
+  </div>
+  <div class="card"><h3>Probability tree builder <span class="wk o">manipulative</span></h3><div id="w-tree3"></div></div>
+  <details class="teach"><summary>Answers: Activity 11.3</summary><div><ul><li>1. 7/10. 2. a 2/9 b 5/12 c 13/18 d 11/12; e P(R ∪ B) = P(R) + P(B) − P(R ∩ B) = 30/72 + 52/72 − 16/72; f P(two white) = 1/12, so 1 − 1/12. 3. 37/55.</li><li>4. a ½, ¼, ⅛, 1/16; b 1/32. 5. ⅛. 6. a 1/9 and 4/9; b 4/9; c 2/27; d 20/27. 7. a ⅓; b ⅔; c ½. 8. a ⅓; b 4/11. 9. a ≈ 0.0404; b ≈ 0.2836; c ≈ 0.7164; d ≈ 0.4442.</li></ul></div></details>
+</section>
+
+<section class="page" id="pg-a114" hidden aria-labelledby="h-a114">
+  <h2 id="h-a114">Activity 11.4: Probability Misconceptions</h2>
+  <div class="meta"><span class="tag"><b>Notes</b> Notes (1)–(3)</span><span class="tag"><b>Manipulative</b> misconception simulators</span></div>
+  <div class="card prose">
+    <p>Discuss each misconception with your group; be ready to share.</p>
+    <ol class="qlist">
+      <li>Simone has flipped 20 heads in a row and says a head is more likely next; Max says a tail is more likely. What is each thinking? What are the theoretical probabilities? <button type="button" class="go" data-w="w-myth" data-set='{"mode":"streak"}'>Simulate</button></li>
+      <li>Jamie says a two-child family has two girls, two boys or one of each, so each has probability ⅓. Agree? <button type="button" class="go" data-w="w-myth" data-set='{"mode":"kids"}'>Simulate</button></li>
+      <li>Bag 1: 1 red, 3 yellow. Bag 2: 3 red, 12 yellow. Tom says bag 2 is better for red because it has more red blocks. Correct? <button type="button" class="go" data-w="w-myth" data-set='{"mode":"bags"}'>Simulate</button></li>
+      <li>One die: P(even or a divisor of 6)? A student says 3/6 + 4/6 = 7/6. Correct? <button type="button" class="go" data-w="w-myth" data-set='{"mode":"die"}'>Show the faces</button></li>
+    </ol>
+  </div>
+  <div class="card"><h3>Misconception simulators <span class="wk o">manipulative</span></h3><div id="w-myth"></div></div>
+</section>
+
+<section class="page" id="pg-a117" hidden aria-labelledby="h-a117">
+  <h2 id="h-a117">Activity 11.7: Extra Fun Probability Review</h2>
+  <div class="meta"><span class="tag"><b>Review</b> all of Chapter 11</span><span class="tag"><b>Manipulatives</b> cards, trees, dice, spinner</span></div>
+  <div class="card prose">
+    <ol class="qlist">
+      <li>“P(I get a 4.0) is 0.2 and P(I get below a 4.0) is 0.9.” What is wrong? <button type="button" class="ans-btn" data-reveal="s1171">Show answer</button><div class="reveal-a" id="s1171" hidden>The events are complements, so their probabilities must add to 1; 0.2 + 0.9 = 1.1. If P(below 4.0) = 0.9, then P(4.0) = 0.1.</div></li>
+      <li>One card. A: ace, B: club, C: red. a. Describe A ∪ B, A ∩ B, A ∩ C, B̄, C̄, Ā. b. List A ∩ B, B ∩ C, A ∩ C. c. Find P(A), P(B), P(C), P(A ∪ B), P(A ∩ B), P(Ā). d. Find P(A | C) and P(C | A). <span class="quick"><button type="button" class="go" data-w="w-cards3" data-set='{"a":"A: ace","b":"B: club","op":"or"}'>A ∪ B</button><button type="button" class="go" data-w="w-cards3" data-set='{"a":"A: ace","b":"B: club","op":"and"}'>A ∩ B</button><button type="button" class="go" data-w="w-cards3" data-set='{"a":"B: club","b":"C: red","op":"and"}'>B ∩ C</button><button type="button" class="go" data-w="w-cards3" data-set='{"a":"A: ace","b":"C: red","op":"and"}'>A ∩ C</button><button type="button" class="go" data-w="w-cards3" data-set='{"a":"A: ace","b":"C: red","op":"given"}'>P(A | C)</button><button type="button" class="go" data-w="w-cards3" data-set='{"a":"C: red","b":"A: ace","op":"given"}'>P(C | A)</button></span></li>
+      <li>Box 1 (4 W, 6 B) → one ball to box 2 (7 W, 3 B) → draw. i. P(second white) ii. P(second white | first black) iii. P(first white) iv. P(at least one white) v. P(white then black) vi. P(one white and one black). <span class="quick"><button type="button" class="go" data-w="w-tree4" data-set='{"t":"box","ev":"second ball white"}'>i</button><button type="button" class="go" data-w="w-tree4" data-set='{"t":"box","ev":"first ball white"}'>iii</button><button type="button" class="go" data-w="w-tree4" data-set='{"t":"box","ev":"at least one white"}'>iv</button><button type="button" class="go" data-w="w-tree4" data-set='{"t":"box","ev":"white then black"}'>v</button><button type="button" class="go" data-w="w-tree4" data-set='{"t":"box","ev":"one white and one black"}'>vi</button></span></li>
+      <li>Two dice, ordered pairs. a. P(doubles) b. P(doubles | sum &lt; 8) c. P(sum &lt; 8 | doubles). <span class="quick"><button type="button" class="go" data-w="w-dice2" data-set='{"e":"doubles"}'>a</button><button type="button" class="go" data-w="w-dice2" data-set='{"e":"doubles","g":"sum less than 8"}'>b</button><button type="button" class="go" data-w="w-dice2" data-set='{"e":"sum less than 8","g":"doubles"}'>c</button></span></li>
+      <li>Two dice, sums. E: sum &lt; 8; F: multiple of 3; G: even. a. P(E), P(E ∩ G), P(E ∪ G), P(E | F), P(F | E), P(E | G). b. Lose $2 if the sum is prime, win $1 if composite: expected value? <span class="quick"><button type="button" class="go" data-w="w-dice2" data-set='{"e":"sum less than 8","g":"sum is a multiple of 3"}'>P(E | F)</button><button type="button" class="go" data-w="w-dice2" data-set='{"e":"sum is a multiple of 3","g":"sum less than 8"}'>P(F | E)</button><button type="button" class="go" data-w="w-dice2" data-set='{"e":"sum less than 8","g":"sum is even"}'>P(E | G)</button><button type="button" class="go" data-w="w-spin2" data-set='{"v":"-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1"}'>b: expected value</button></span></li>
+      <li>Venn diagram of equally likely dart landings (handout): find P(A), P(A | C), P(A ∩ C), P(A ∪ B), P(B̄) by counting dots in each region.</li>
+    </ol>
+  </div>
+  <div class="card"><h3>Card deck explorer <span class="wk o">manipulative</span></h3><div id="w-cards3"></div></div>
+  <div class="card"><h3>Probability tree builder <span class="wk o">manipulative</span></h3><div id="w-tree4"></div></div>
+  <div class="card"><h3>Two dice <span class="wk o">manipulative</span></h3><div id="w-dice2"></div></div>
+  <div class="card"><h3>Spinner (36 equal sectors = 36 dice outcomes) <span class="wk o">manipulative</span></h3><div id="w-spin2"></div></div>
+  <details class="teach"><summary>Answers: Activity 11.7</summary><div><ul><li>2a: ace or club; ace of clubs; red ace; not a club; black card; not an ace. b: {A♣}; ∅; {A♦, A♥}. c: 1/13, 1/4, 1/2, 16/52 = 4/13, 1/52, 12/13. d: 2/26 = 1/13; 2/4 = 1/2.</li><li>3: i 37/55; ii 7/11; iii 2/5; iv 43/55; v 6/55; vi 27/55. 4: 1/6; 3/21 = 1/7; 3/6 = 1/2.</li><li>5a: 7/12; 9/36 = 1/4; 30/36 = 5/6; 7/12; 7/21 = 1/3; 9/18 = 1/2. 5b: −$0.25 per play.</li></ul></div></details>
+</section>
+
+<section class="page" id="pg-quiz" hidden aria-labelledby="h-quiz">
+  <h2 id="h-quiz">Chapter 11 Self-Study Quiz</h2>
+  <p class="lede">Answer each question, check it, then open the detailed solution. Type fractions as 7/12.</p>
+  <div id="w-quiz"></div>
+</section>
+
+<section class="page" id="pg-practice" hidden aria-labelledby="h-practice">
+  <h2 id="h-practice">Chapter 11 Practice Lab</h2>
+  <p class="lede">New problems every time: single and repeated draws, dice, complements, conditional probability, unions and expected value.</p>
+  <div id="w-practice"></div>
+</section>
+    <!--cn:pager--><nav class="cn-pager" id="cn-pager" aria-label="Previous and next"></nav><!--/cn-->
+</main>
+  </div>
+
+  <footer class="osu-foot"><span><b>Oregon State University</b> · Department of Mathematics · MTH 212 Foundations of Elementary Mathematics</span><span>Chapter 11 Teaching Outline · © 2026 Dr. Murat Kol</span></footer>
+</div>
+<script>
+/* MTH 212 teaching outlines: shared library (routing, fractions, quizzes, practice lab, SVG helpers). */
+const K = (() => {
+  const $ = (id) => document.getElementById(id);
+  const rand = (k) => Math.floor(Math.random() * k);
+  const rint = (a, b) => a + rand(b - a + 1);
+  const pick = (a) => a[rand(a.length)];
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
+  const lcm = (a, b) => Math.abs(a * b) / gcd(a, b);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const round = (x, d = 2) => { const p = 10 ** d; return Math.round((x + Number.EPSILON) * p) / p; };
+  const fmt = (x, d = 2) => { const r = round(x, d); return r.toLocaleString('en-US', { maximumFractionDigits: d }); };
+  function el(tag, attrs, html) { const e = document.createElement(tag); if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
+  const NS = 'http://www.w3.org/2000/svg';
+  const VARPROPS = { fill: 1, stroke: 1, 'font-family': 1, 'stop-color': 1 };
+  function S(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag); let st = '';
+    if (attrs) for (const k in attrs) {
+      const v = attrs[k];
+      if (k === 'text') e.textContent = v;
+      else if (VARPROPS[k] && String(v).includes('var(')) st += `${k}:${v};`;
+      else e.setAttribute(k, v);
+    }
+    if (st) e.setAttribute('style', st + (e.getAttribute('style') || ''));
+    if (parent) parent.appendChild(e); return e;
+  }
+  function svg(w, h, label) { const s = S('svg', { viewBox: `0 0 ${w} ${h}`, role: 'img', 'aria-label': label || 'diagram' }); return s; }
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, reduceMotion ? 0 : ms));
+
+  /* ---------- fractions (exact rational arithmetic) ---------- */
+  function F(n, d = 1) { if (d === 0) throw new Error('zero denominator'); if (d < 0) { n = -n; d = -d; } const g = gcd(n, d); return { n: n / g, d: d / g }; }
+  const add = (a, b) => F(a.n * b.d + b.n * a.d, a.d * b.d);
+  const sub = (a, b) => F(a.n * b.d - b.n * a.d, a.d * b.d);
+  const mul = (a, b) => F(a.n * b.n, a.d * b.d);
+  const div = (a, b) => F(a.n * b.d, a.d * b.n);
+  const val = (a) => a.n / a.d;
+  const eq = (a, b) => a.n * b.d === b.n * a.d;
+  /* parse "3/4", "2 1/3", "-1 1/2", "5", "0.25" */
+  function parse(s) {
+    s = String(s).trim().replace(/−/g, '-').replace(/\s+/g, ' ');
+    let m;
+    if ((m = s.match(/^(-?)(\d+) (\d+)\/(\d+)$/))) { const w = +m[2], n = +m[3], d = +m[4]; if (!d) return null; const f = F(w * d + n, d); return m[1] ? F(-f.n, f.d) : f; }
+    if ((m = s.match(/^(-?\d+)\/(-?\d+)$/))) { if (+m[2] === 0) return null; return F(+m[1], +m[2]); }
+    if ((m = s.match(/^-?\d+$/))) return F(+s, 1);
+    if ((m = s.match(/^(-?)(\d*)\.(\d+)$/))) { const d = 10 ** m[3].length; const f = F(+(m[2] || 0) * d + +m[3], d); return m[1] ? F(-f.n, f.d) : f; }
+    return null;
+  }
+  function html(f, mixed = true) {
+    if (f.d === 1) return `${f.n < 0 ? '−' : ''}${Math.abs(f.n)}`;
+    const neg = f.n < 0, n = Math.abs(f.n);
+    if (mixed && n > f.d) { const w = Math.floor(n / f.d), r = n % f.d; return `<span class="mx">${neg ? '−' : ''}${w}<span class="fr"><b>${r}</b><b>${f.d}</b></span></span>`; }
+    return `${neg ? '−' : ''}<span class="fr"><b>${n}</b><b>${f.d}</b></span>`;
+  }
+  const fr = (n, d) => `<span class="fr"><b>${n}</b><b>${d}</b></span>`;
+  function txt(f, mixed = true) {
+    if (f.d === 1) return String(f.n);
+    const neg = f.n < 0, n = Math.abs(f.n);
+    if (mixed && n > f.d) return `${neg ? '-' : ''}${Math.floor(n / f.d)} ${n % f.d}/${f.d}`;
+    return `${neg ? '-' : ''}${n}/${f.d}`;
+  }
+
+  /* ---------- instance registry: activity buttons set up tools ---------- */
+  const inst = {};
+  function reg(id, api) { inst[id] = api; return api; }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-w]'); if (!b) return;
+    const id = b.dataset.w, api = inst[id]; if (!api) return;
+    let args = {}; try { args = JSON.parse(b.dataset.set || '{}'); } catch (err) {}
+    if (api.set) api.set(args);
+    const host = $(id); if (!host) return;
+    const box = host.closest('.card') || host;
+    box.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash');
+  });
+  /* reveal-answer buttons: <button class="ans-btn" data-reveal="id"> */
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-reveal]'); if (!b) return;
+    const t = $(b.dataset.reveal); if (!t) return;
+    t.hidden = !t.hidden; b.setAttribute('aria-expanded', String(!t.hidden));
+    b.textContent = t.hidden ? (b.dataset.show || 'Show answer') : (b.dataset.hide || 'Hide answer');
+  });
+
+  /* ---------- segmented control ---------- */
+  function seg(host, opts, cur, onchange) {
+    host.classList.add('seg'); host.setAttribute('role', 'group'); host.innerHTML = '';
+    opts.forEach(([v, label]) => { const b = el('button', { type: 'button', 'data-v': v, 'aria-pressed': String(v === cur) }, label); host.appendChild(b); });
+    host.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; set(b.dataset.v); onchange(b.dataset.v); };
+    function set(v) { host.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.v === v))); }
+    return { set };
+  }
+
+  /* ---------- tabs inside a widget ---------- */
+  function tabs(host, list, onchange) {
+    const bar = el('div', { class: 'tabs', role: 'tablist' });
+    list.forEach(([v, label], i) => bar.appendChild(el('button', { type: 'button', role: 'tab', 'data-v': v, 'aria-selected': String(i === 0) }, label)));
+    host.prepend(bar);
+    bar.onclick = (e) => { const b = e.target.closest('[role=tab]'); if (b) { set(b.dataset.v); onchange(b.dataset.v); } };
+    function set(v) { bar.querySelectorAll('[role=tab]').forEach((x) => x.setAttribute('aria-selected', String(x.dataset.v === v))); }
+    return { set };
+  }
+
+  /* ---------- classifier (choose from select boxes, then check) ---------- */
+  function classifier(id, items, fields) {
+    const host = $(id); if (!host) return; host.innerHTML = ''; host.classList.add('tf');
+    items.forEach((it, i) => {
+      const box = el('div', { class: 'cls-item' });
+      box.appendChild(el('p', null, `<b>${i + 1}.</b> ${it.q}`));
+      const row = el('div', { class: 'row' });
+      const sels = fields.map((f) => {
+        const lab = el('label', { style: 'display:flex;gap:6px;align-items:center;font-size:.9rem' });
+        if (f.name) lab.appendChild(document.createTextNode(f.name));
+        const sel = el('select'); sel.appendChild(el('option', { value: '' }, 'choose'));
+        f.opts.forEach((o) => sel.appendChild(el('option', { value: o }, o)));
+        lab.appendChild(sel); row.appendChild(lab); return sel;
+      });
+      const btn = el('button', { type: 'button', class: 'go' }, 'Check'); row.appendChild(btn);
+      const fb = el('p', { class: 'fb', 'aria-live': 'polite' });
+      box.appendChild(row); box.appendChild(fb);
+      btn.onclick = () => {
+        if (sels.some((s) => !s.value)) { fb.className = 'fb warn'; fb.textContent = 'Choose an answer for each box first.'; return; }
+        const ok = sels.every((s, j) => s.value === it.a[j]);
+        fb.className = 'fb ' + (ok ? 'good' : 'warn'); fb.innerHTML = (ok ? 'Correct. ' : 'Not quite. ') + it.why;
+      };
+      sels.forEach((s) => { s.onchange = () => { fb.textContent = ''; }; });
+      host.appendChild(box);
+    });
+  }
+
+  /* ---------- practice lab: generators return {text, ans, check?(s), opts?, show()} ---------- */
+  function practice(id, topics) {
+    const host = $(id); if (!host) return;
+    host.innerHTML = `<div class="card"><div class="row"><label for="${id}-t" class="label">Topic</label><select id="${id}-t"><option value="mix">Mix of all topics</option>${Object.entries(topics).map(([k, t]) => `<option value="${k}">${t.name}</option>`).join('')}</select><button type="button" class="primary" id="${id}-n">New problem</button><span class="pill" id="${id}-sc">0 correct out of 0</span></div>
+      <div class="prob"><div id="${id}-q" class="prose" style="font-size:1.05rem"></div><div id="${id}-a"></div><p class="fb" id="${id}-fb" aria-live="polite"></p><div id="${id}-x" class="out"></div></div></div>`;
+    let Q = null, n = 0, ok = 0;
+    const T = $(id + '-t');
+    function make() {
+      let t = T.value; if (t === 'mix') t = pick(Object.keys(topics));
+      Q = topics[t].gen(); Q.done = false;
+      $(id + '-q').innerHTML = `<div>${Q.text}</div>`; $(id + '-fb').textContent = ''; $(id + '-x').innerHTML = '';
+      $(id + '-a').innerHTML = Q.opts
+        ? `<div class="pick" role="group" aria-label="Answer choices">${Q.opts.map((o) => `<button type="button" data-o="${esc(o)}">${o}</button>`).join('')}</div>`
+        : `<form class="row" id="${id}-f"><label for="${id}-in">Answer</label><input type="text" id="${id}-in" class="mono" style="width:12em" autocomplete="off"><button type="submit" class="primary">Check</button><button type="button" data-showsol="1">Show the solution</button></form>`;
+    }
+    function fin(r) {
+      if (!Q.done) { n++; if (r) ok++; Q.done = true; }
+      $(id + '-sc').textContent = `${ok} correct out of ${n}`;
+      const fb = $(id + '-fb'); fb.className = 'fb ' + (r ? 'good' : 'warn');
+      fb.innerHTML = r ? 'Correct!' : `The answer is <b>${Q.ansHTML || Q.ans}</b>.`;
+      $(id + '-x').innerHTML = Q.show ? Q.show() : '';
+    }
+    $(id + '-a').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-o]'); if (b) { $(id + '-a').querySelectorAll('[data-o]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); fin(b.dataset.o === String(Q.ans)); }
+      if (e.target.closest('[data-showsol]')) fin(false);
+    });
+    $(id + '-a').addEventListener('submit', (e) => { e.preventDefault(); const s = $(id + '-in').value.trim(); if (!s) return; fin(Q.check ? Q.check(s) : s.replace(/\s+/g, '') === String(Q.ans).replace(/\s+/g, '')); });
+    $(id + '-n').onclick = make; T.onchange = make; make();
+  }
+  /* ---------- self-study quiz: fixed questions with detailed solutions ----------
+     item: {q, opts?:[...], ans (string; for opts the exact option text), check?(s)->bool, sol (HTML), topic?} */
+  function quiz(id, items) {
+    const host = $(id); if (!host) return;
+    const done = new Array(items.length).fill(null);
+    host.innerHTML = `<div class="card quiz-top"><div class="row"><span class="pill" id="${id}-sc">Score: 0 / ${items.length}</span><span class="help" id="${id}-pr">0 of ${items.length} answered</span><button type="button" id="${id}-all">Show all solutions</button><button type="button" id="${id}-rs">Reset quiz</button></div></div><ol class="quizlist" id="${id}-l"></ol>`;
+    const list = $(id + '-l');
+    items.forEach((it, i) => {
+      const li = el('li', { class: 'card qz' });
+      const inp = it.opts
+        ? `<div class="pick" role="group" aria-label="Answer choices for question ${i + 1}">${it.opts.map((o) => `<button type="button" data-o="${esc(o)}">${o}</button>`).join('')}</div>`
+        : `<form class="row" data-f="${i}"><label class="sr" for="${id}-i${i}">Your answer</label><input type="text" id="${id}-i${i}" class="mono" style="width:13em" autocomplete="off" placeholder="your answer"><button type="submit" class="primary">Check</button></form>`;
+      li.innerHTML = `<div class="qz-h"><span class="prob-num">Q${i + 1}</span>${it.topic ? `<span class="pill">${it.topic}</span>` : ''}<span class="qz-st" id="${id}-s${i}"></span></div><div class="prose"><div>${it.q}</div></div>${inp}<p class="fb" id="${id}-fb${i}" aria-live="polite"></p><div><button type="button" class="ans-btn" data-reveal="${id}-sol${i}" data-show="Show detailed solution" data-hide="Hide solution" aria-expanded="false">Show detailed solution</button></div><div class="reveal-a prose" id="${id}-sol${i}" hidden><div><b>Answer:</b> ${it.ansHTML || it.ans}</div>${it.sol}</div>`;
+      list.appendChild(li);
+      const fin = (ok) => {
+        if (done[i] === null) done[i] = ok;
+        const fb = $(`${id}-fb${i}`); fb.className = 'fb ' + (ok ? 'good' : 'warn');
+        fb.innerHTML = ok ? 'Correct! Read the solution to compare your reasoning.' : 'Not quite. Try again, or open the detailed solution.';
+        $(`${id}-s${i}`).innerHTML = done[i] ? '<span class="pill ok">✓ first try</span>' : '<span class="pill no">review</span>';
+        const n = done.filter((x) => x !== null).length, c = done.filter((x) => x).length;
+        $(id + '-sc').textContent = `Score: ${c} / ${items.length}`; $(id + '-pr').textContent = `${n} of ${items.length} answered` + (n === items.length ? ' · finished!' : '');
+      };
+      li.addEventListener('click', (e) => { const b = e.target.closest('[data-o]'); if (!b) return; li.querySelectorAll('[data-o]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); fin(b.dataset.o === it.ans); });
+      li.addEventListener('submit', (e) => { e.preventDefault(); const s = $(`${id}-i${i}`).value.trim(); if (!s) return; fin(it.check ? it.check(s) : s.replace(/\s+/g, '').toLowerCase() === String(it.ans).replace(/\s+/g, '').toLowerCase()); });
+    });
+    $(id + '-all').onclick = () => { const show = list.querySelector('.reveal-a[hidden]') !== null; list.querySelectorAll('.reveal-a').forEach((x) => { x.hidden = !show; }); list.querySelectorAll('[data-reveal]').forEach((b) => { b.textContent = show ? 'Hide solution' : 'Show detailed solution'; }); $(id + '-all').textContent = show ? 'Hide all solutions' : 'Show all solutions'; };
+    $(id + '-rs').onclick = () => quiz(id, items);
+  }
+
+  /* answer checkers */
+  const chkFrac = (target) => (s) => { const f = parse(s.replace(/,/g, '')); return !!f && eq(f, target); };
+  const chkNum = (target, tol = 0.011) => (s) => { const x = parseFloat(s.replace(/[$,%\s]/g, '')); return isFinite(x) && Math.abs(x - target) <= tol; };
+
+  /* ---------- page routing ---------- */
+  function route(key) {
+    const pages = [...document.querySelectorAll('section.page')].map((s) => s.id.slice(3));
+    const shown = {};
+    function go(focus) {
+      let id = location.hash.slice(1); if (!pages.includes(id)) id = 'overview';
+      pages.forEach((p) => { $('pg-' + p).hidden = p !== id; });
+      document.querySelectorAll('.pnav a').forEach((a) => { if (a.dataset.page === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      if (!shown[id]) { shown[id] = true; document.dispatchEvent(new CustomEvent('pageshown', { detail: id })); }
+      Object.values(inst).forEach((x) => x.redraw && x.redraw());
+      try { localStorage.setItem(key, id); } catch (e) {}
+      if (focus) { const h = $('h-' + id); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); window.scrollTo({ top: Math.max(0, $('main').offsetTop - 12) }); }
+    }
+    window.addEventListener('hashchange', () => go(true));
+    if (!location.hash) { try { const s = localStorage.getItem(key); if (s && pages.includes(s)) history.replaceState(null, '', '#' + s); } catch (e) {} }
+    go(false);
+    /* theme toggle */
+    const tt = $('themeT');
+    if (tt) {
+      const cur = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      try { const s = localStorage.getItem('mth212-theme'); if (s) document.documentElement.dataset.theme = s; } catch (e) {}
+      const lab = () => { tt.textContent = cur() === 'dark' ? 'Light mode' : 'Dark mode'; };
+      lab();
+      tt.onclick = () => { const t = cur() === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('mth212-theme', t); } catch (e) {} lab(); };
+    }
+  }
+
+  /* ---------- small SVG helpers ---------- */
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  function text(p, x, y, s, attrs = {}) { return S('text', Object.assign({ x, y, 'text-anchor': 'middle', 'font-size': 14, fill: 'var(--ink)', 'font-family': 'var(--body)', text: s }, attrs), p); }
+  /* stacked fraction inside SVG */
+  function svgFrac(p, x, y, f, size = 13, color = 'var(--ink)') {
+    if (f.d === 1) return text(p, x, y + size * 0.35, String(f.n), { 'font-size': size + 2, fill: color, 'font-weight': 700 });
+    const g = S('g', null, p); const neg = f.n < 0; let n = Math.abs(f.n), w = 0;
+    if (n > f.d) { w = Math.floor(n / f.d); n = n % f.d; }
+    let cx = x;
+    if (w) { text(g, x - size * 0.55, y + size * 0.4, (neg ? '−' : '') + w, { 'font-size': size + 2, fill: color, 'font-weight': 700 }); cx = x + size * 0.35; }
+    else if (neg) text(g, x - size * 0.8, y + size * 0.4, '−', { 'font-size': size + 2, fill: color, 'font-weight': 700 });
+    text(g, cx, y - 2, String(n), { 'font-size': size, fill: color, 'font-weight': 700 });
+    S('line', { x1: cx - size * 0.6, x2: cx + size * 0.6, y1: y + 1, y2: y + 1, stroke: color, 'stroke-width': 1.4 }, g);
+    text(g, cx, y + size + 1, String(f.d), { 'font-size': size, fill: color, 'font-weight': 700 });
+    return g;
+  }
+
+  return { $, el, S, svg, rand, rint, pick, shuffle, gcd, lcm, esc, round, fmt, sleep, reduceMotion,
+    F, add, sub, mul, div, val, eq, parse, html, fr, txt, reg, inst, seg, tabs, classifier, practice, quiz, chkFrac, chkNum, route, css, text, svgFrac };
+})();
+
+</script>
+<script>
+/* ===== Chapter 11: Probability — virtual manipulatives ===== */
+(() => {
+const { $, el, S, svg, F, add, sub, mul, div, val, html, fr, txt, rint, pick, reg, seg, text, fmt } = K;
+const R = Math.random;
+const pf = (f) => `${html(f, false)}${f.d !== 1 ? ` ≈ ${fmt(val(f), 4)}` : ''}`;
+
+/* ---------- bar chart helper: experimental vs theoretical ---------- */
+function bars(labels, exp, theo, title) {
+  const n = labels.length, W = 720, H = 220, bw = Math.min(50, (W - 80) / n / 2.4); const sv = svg(W, H, title || 'Bar chart');
+  const Y = (p) => 180 - p * 160; S('line', { x1: 50, x2: W - 10, y1: 180, y2: 180, stroke: 'var(--ink)', 'stroke-width': 1.5 }, sv);
+  [0, 0.25, 0.5, 0.75, 1].forEach((p) => { S('line', { x1: 46, x2: W - 10, y1: Y(p), y2: Y(p), stroke: 'var(--line)', 'stroke-width': 1 }, sv); text(sv, 40, Y(p) + 4, String(p), { 'text-anchor': 'end', 'font-size': 11 }); });
+  labels.forEach((l, i) => { const cx = 60 + ((i + 0.5) * (W - 70)) / n; S('rect', { x: cx - bw - 1, y: Y(exp[i]), width: bw, height: 180 - Y(exp[i]), fill: 'var(--pen2)', 'fill-opacity': 0.8 }, sv); S('rect', { x: cx + 1, y: Y(theo[i]), width: bw, height: 180 - Y(theo[i]), fill: 'var(--osu-orange)', 'fill-opacity': 0.75 }, sv); text(sv, cx, 198, String(l), { 'font-size': 12 }); });
+  return sv;
+}
+const legend = '<div class="legend2"><span><i style="background:var(--pen2)"></i>experimental</span><span><i style="background:var(--osu-orange)"></i>theoretical</span></div>';
+
+/* ---------- 1. Drawing blocks from a cup ---------- */
+function cup(id) {
+  const host = $(id); if (!host) return;
+  const COL = [['red', '#c62828'], ['blue', '#1f63b4'], ['yellow', '#f2c230'], ['green', '#3c8c3c']];
+  host.innerHTML = `<div class="wbox"><div class="ctrl">${COL.map(([c]) => `<label>${c} <input type="number" min="0" max="20" id="${id}-${c}" value="${{ red: 3, blue: 2, yellow: 1, green: 0 }[c]}"></label>`).join('')}<button type="button" id="${id}-rs">Reset tally</button></div>
+  <div class="ctrl"><span class="label">Draw with replacement</span><button type="button" class="primary" data-n="1">1 draw</button><button type="button" data-n="25">25 draws</button><button type="button" data-n="100">100</button><button type="button" data-n="1000">1000</button><button type="button" data-n="10000">10,000</button></div>
+  <div class="stage" id="${id}-st"></div>${legend}<div class="out" id="${id}-o"></div></div>`;
+  let tally = [0, 0, 0, 0], last = [];
+  const counts = () => COL.map(([c]) => Math.max(0, Math.min(20, +$(id + '-' + c).value || 0)));
+  function draw() {
+    const c = counts(), tot = c.reduce((a, b) => a + b, 0), n = tally.reduce((a, b) => a + b, 0); const st = $(id + '-st'); st.innerHTML = '';
+    const cs = svg(720, 90, 'Cup of blocks'); S('path', { d: 'M20,10 L60,80 L180,80 L220,10', fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2.5 }, cs); let k = 0; c.forEach((m, i) => { for (let j = 0; j < m; j++) { S('rect', { x: 55 + (k % 8) * 16, y: 58 - Math.floor(k / 8) * 16, width: 14, height: 14, fill: COL[i][1], stroke: '#222' }, cs); k++; } });
+    last.slice(-24).forEach((i, j) => S('rect', { x: 260 + j * 18, y: 40, width: 15, height: 15, fill: COL[i][1], stroke: '#222' }, cs)); text(cs, 260, 30, last.length ? 'most recent draws →' : '', { 'text-anchor': 'start', 'font-size': 11, fill: 'var(--muted)' });
+    st.appendChild(cs);
+    const idx = c.map((m, i) => i).filter((i) => c[i] > 0 || tally[i] > 0);
+    st.appendChild(bars(idx.map((i) => COL[i][0]), idx.map((i) => (n ? tally[i] / n : 0)), idx.map((i) => (tot ? c[i] / tot : 0)), 'Experimental and theoretical probabilities'));
+    $(id + '-o').innerHTML = `<div class="tbl"><table><thead><tr><th>Color</th>${idx.map((i) => `<th>${COL[i][0]}</th>`).join('')}</tr></thead><tbody><tr><td># drawn (of ${n})</td>${idx.map((i) => `<td>${tally[i]}</td>`).join('')}</tr><tr><td>Experimental</td>${idx.map((i) => `<td>${n ? fmt(tally[i] / n, 3) : '–'}</td>`).join('')}</tr><tr><td>Theoretical</td>${idx.map((i) => `<td>${tot ? `${fr(c[i], tot)} ≈ ${fmt(c[i] / tot, 3)}` : '–'}</td>`).join('')}</tr></tbody></table></div><div class="help">Law of large numbers: as the number of draws grows, the experimental probabilities approach the theoretical ones.</div>`;
+  }
+  host.querySelectorAll('[data-n]').forEach((b) => { b.onclick = () => { const c = counts(), tot = c.reduce((a, x) => a + x, 0); if (!tot) return; for (let t = 0; t < +b.dataset.n; t++) { let r = R() * tot, i = 0; while (r >= c[i]) { r -= c[i]; i++; } tally[i]++; last.push(i); } last = last.slice(-24); draw(); }; });
+  $(id + '-rs').onclick = () => { tally = [0, 0, 0, 0]; last = []; draw(); };
+  COL.forEach(([c]) => { $(id + '-' + c).oninput = () => { tally = [0, 0, 0, 0]; last = []; draw(); }; });
+  draw();
+  return reg(id, { set(a) { COL.forEach(([c]) => { if (a[c] != null) $(id + '-' + c).value = a[c]; }); tally = [0, 0, 0, 0]; last = []; draw(); } });
+}
+
+/* ---------- 2. Two dice ---------- */
+const EV2 = { 'sum is 5': (a, b) => a + b === 5, 'sum is 3': (a, b) => a + b === 3, 'sum is 12': (a, b) => a + b === 12, 'sum greater than 6': (a, b) => a + b > 6, 'sum less than 5': (a, b) => a + b < 5, 'doubles': (a, b) => a === b, 'sum is 7': (a, b) => a + b === 7, 'sum is prime': (a, b) => [2, 3, 5, 7, 11].includes(a + b), 'sum less than 8': (a, b) => a + b < 8, 'sum is even': (a, b) => (a + b) % 2 === 0, 'sum is a multiple of 3': (a, b) => (a + b) % 3 === 0 };
+function dice(id) {
+  const host = $(id); if (!host) return;
+  host.innerHTML = `<div class="wbox"><div class="ctrl"><label>Event <select id="${id}-e">${Object.keys(EV2).map((k) => `<option>${k}</option>`).join('')}</select></label><label>given (optional) <select id="${id}-g"><option value="">—</option>${Object.keys(EV2).map((k) => `<option>${k}</option>`).join('')}</select></label></div><div class="ctrl"><span class="label">Roll two dice</span><button type="button" class="primary" data-n="1">1 roll</button><button type="button" data-n="30">30 rolls</button><button type="button" data-n="360">360</button><button type="button" data-n="3600">3600</button><button type="button" id="${id}-rs">Reset</button></div>
+  <div class="row" style="align-items:flex-start;gap:14px"><div class="stage" id="${id}-g6" style="flex:0 1 330px"></div><div class="out" id="${id}-o" style="flex:1 1 280px"></div></div><div class="stage" id="${id}-h"></div>${legend}</div>`;
+  let cnt = Array.from({ length: 7 }, () => Array(7).fill(0)), n = 0, last = null;
+  function draw() {
+    const E = EV2[$(id + '-e').value], gk = $(id + '-g').value, G = gk ? EV2[gk] : null;
+    const sv = svg(320, 320, 'Sample space of two dice'); const c = 44;
+    for (let a = 1; a <= 6; a++) { text(sv, 14, 30 + a * c - 16, String(a), { 'font-weight': 700, 'font-size': 12 }); text(sv, 30 + a * c - 22, 16, String(a), { 'font-weight': 700, 'font-size': 12 }); for (let b = 1; b <= 6; b++) { const inG = !G || G(a, b), inE = E(a, b) && inG; const x = 30 + (b - 1) * c, y = 22 + (a - 1) * c; S('rect', { x, y, width: c - 3, height: c - 3, rx: 5, fill: inE ? 'var(--osu-orange)' : inG && G ? 'var(--osu-lum)' : 'var(--paper)', 'fill-opacity': inE ? 0.55 : G && inG ? 0.35 : 1, stroke: last && last[0] === a && last[1] === b ? 'var(--pen2)' : 'var(--line)', 'stroke-width': last && last[0] === a && last[1] === b ? 3 : 1 }, sv); text(sv, x + c / 2 - 1, y + 17, `(${a},${b})`, { 'font-size': 9.5, fill: G && !inG ? 'var(--muted)' : 'var(--ink)' }); text(sv, x + c / 2 - 1, y + 32, cnt[a][b] ? String(cnt[a][b]) : '', { 'font-size': 10, fill: 'var(--pen2)', 'font-weight': 700 }); } }
+    const g6 = $(id + '-g6'); g6.innerHTML = ''; g6.appendChild(sv);
+    let fav = 0, space = 0, ef = 0, es = 0; for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) { const inG = !G || G(a, b); if (inG) { space++; es += cnt[a][b]; if (E(a, b)) { fav++; ef += cnt[a][b]; } } }
+    const sums = Array(13).fill(0); for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) sums[a + b] += cnt[a][b];
+    const theo = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((s) => (6 - Math.abs(7 - s)) / 36);
+    const h = $(id + '-h'); h.innerHTML = ''; h.appendChild(bars([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((s) => (n ? sums[s] / n : 0)), theo, 'Sums of two dice'));
+    $(id + '-o').innerHTML = `<div>${last ? `Last roll: <b>(${last[0]}, ${last[1]})</b>, sum ${last[0] + last[1]}. ` : ''}${n} rolls so far.</div><div>The 36 ordered pairs are equally likely (each die is fair and independent).</div><div><b>Theoretical</b> P(${$(id + '-e').value}${gk ? ' | ' + gk : ''}) = ${fav}/${space}${fav && space ? ' = ' + pf(F(fav, space)) : ''}</div><div><b>Experimental:</b> ${es ? `${ef}/${es} ≈ ${fmt(ef / es, 3)}` : '—'}</div>${gk ? `<div class="help">Conditional probability: only the yellow outcomes (where “${gk}” happened) form the new sample space.</div>` : ''}`;
+  }
+  host.querySelectorAll('[data-n]').forEach((b) => { b.onclick = () => { for (let t = 0; t < +b.dataset.n; t++) { const a = 1 + Math.floor(R() * 6), c2 = 1 + Math.floor(R() * 6); cnt[a][c2]++; n++; last = [a, c2]; } draw(); }; });
+  $(id + '-rs').onclick = () => { cnt = Array.from({ length: 7 }, () => Array(7).fill(0)); n = 0; last = null; draw(); };
+  $(id + '-e').onchange = draw; $(id + '-g').onchange = draw; draw();
+  return reg(id, { set(a) { if (a.e) $(id + '-e').value = a.e; $(id + '-g').value = a.g || ''; draw(); } });
+}
+
+/* ---------- 3. Geometric probability: grid drops and the penny ---------- */
+function geo(id) {
+  const host = $(id); if (!host) return;
+  host.innerHTML = `<div class="wbox"><div class="ctrl"><span id="${id}-m"></span></div><div class="ctrl"><span class="label">Drop</span><button type="button" class="primary" data-n="1">1</button><button type="button" data-n="50">50</button><button type="button" data-n="500">500</button><button type="button" id="${id}-rs">Reset</button><label><input type="checkbox" id="${id}-sh"> shade the theoretical region</label></div><div class="stage" id="${id}-st"></div><div class="out" id="${id}-o"></div></div>`;
+  let mode = 'g1', pts = [];
+  const ms = seg($(id + '-m'), [['g1', 'Grid #1'], ['g2', 'Grid #2'], ['lines', 'Penny on lined paper'], ['grid', 'Penny on 1-inch grid']], mode, (m) => { mode = m; pts = []; draw(); });
+  /* grids are 8 × 10 squares */
+  const regionG = (x, y) => mode === 'g1' ? (y < 5 ? (x < 4 ? 'A' : 'B') : (x < 4 ? 'C' : 'D')) : (x >= 5 && y < 4 ? 'G' : x < 3 && y >= 4 ? 'E' : 'F');
+  const THEO = { g1: { A: F(1, 4), B: F(1, 4), C: F(1, 4), D: F(1, 4) }, g2: { E: F(18, 80), F: F(50, 80), G: F(12, 80) } };
+  function draw() {
+    const sv = svg(720, 330, 'Geometric probability'); const st = $(id + '-st'); let msg = '';
+    if (mode === 'g1' || mode === 'g2') {
+      const u = 30, x0 = 20, y0 = 10;
+      for (let i = 0; i < 8; i++) for (let j = 0; j < 10; j++) S('rect', { x: x0 + i * u, y: y0 + j * u, width: u, height: u, fill: $(id + '-sh').checked ? ({ A: '#fde2cf', B: '#d7e9f7', C: '#e2f0d9', D: '#f5e6f7', E: '#fde2cf', F: '#d7e9f7', G: '#e2f0d9' })[regionG(i, j)] : 'var(--paper)', stroke: 'var(--line)' }, sv);
+      if (mode === 'g1') { S('line', { x1: x0 + 4 * u, x2: x0 + 4 * u, y1: y0, y2: y0 + 10 * u, stroke: 'var(--ink)', 'stroke-width': 3 }, sv); S('line', { x1: x0, x2: x0 + 8 * u, y1: y0 + 5 * u, y2: y0 + 5 * u, stroke: 'var(--ink)', 'stroke-width': 3 }, sv); [['A', 2, 2.5], ['B', 6, 2.5], ['C', 2, 7.5], ['D', 6, 7.5]].forEach(([l, a, b]) => text(sv, x0 + a * u, y0 + b * u, l, { 'font-size': 22, 'font-weight': 800, fill: 'var(--muted)' })); }
+      else { S('polyline', { points: `${x0},${y0 + 4 * u} ${x0 + 3 * u},${y0 + 4 * u} ${x0 + 3 * u},${y0 + 10 * u}`, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3 }, sv); S('polyline', { points: `${x0 + 5 * u},${y0} ${x0 + 5 * u},${y0 + 4 * u} ${x0 + 8 * u},${y0 + 4 * u}`, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3 }, sv); [['E', 1.5, 7], ['F', 4, 5], ['G', 6.5, 2]].forEach(([l, a, b]) => text(sv, x0 + a * u, y0 + b * u, l, { 'font-size': 22, 'font-weight': 800, fill: 'var(--muted)' })); }
+      pts.slice(-400).forEach(([x, y]) => S('circle', { cx: x0 + x * u, cy: y0 + y * u, r: 2.6, fill: 'var(--osu-orange)' }, sv));
+      const T = THEO[mode], keys = Object.keys(T); const c = {}; keys.forEach((k) => { c[k] = 0; }); pts.forEach(([x, y]) => { c[regionG(Math.floor(x), Math.floor(y))]++; });
+      msg = `<div class="tbl"><table><thead><tr><th></th>${keys.map((k) => `<th>${k}</th>`).join('')}</tr></thead><tbody><tr><td># landed (of ${pts.length})</td>${keys.map((k) => `<td>${c[k]}</td>`).join('')}</tr><tr><td>Experimental</td>${keys.map((k) => `<td>${pts.length ? fmt(c[k] / pts.length, 3) : '–'}</td>`).join('')}</tr><tr><td>Theoretical (area ÷ total area)</td>${keys.map((k) => `<td>${html(T[k], false)} = ${fmt(val(T[k]), 3)}</td>`).join('')}</tr></tbody></table></div><div class="help">The grid has 80 equal squares. ${mode === 'g1' ? 'Each region has 20 squares.' : 'E has 18 squares, F has 50, G has 12: the regions are not equally likely.'}</div>`;
+    } else {
+      const U = 120, x0 = 60, y0 = 20, d = 0.75; const grid = mode === 'grid';
+      for (let k = 0; k <= 2; k++) S('line', { x1: x0 - 20, x2: x0 + 3 * U + 20, y1: y0 + k * U, y2: y0 + k * U, stroke: 'var(--pen3)', 'stroke-width': 3 }, sv);
+      if (grid) for (let k = 0; k <= 3; k++) S('line', { y1: y0 - 10, y2: y0 + 2 * U + 10, x1: x0 + k * U, x2: x0 + k * U, stroke: 'var(--pen3)', 'stroke-width': 3 }, sv);
+      if ($(id + '-sh').checked) for (let a = 0; a < 3; a++) for (let b = 0; b < 2; b++) S('rect', { x: grid ? x0 + a * U + (d / 2) * U : x0 - 20, y: y0 + b * U + (d / 2) * U, width: grid ? (1 - d) * U : 3 * U + 40, height: (1 - d) * U, fill: 'var(--osu-lum)', 'fill-opacity': 0.45 }, sv);
+      let touch = 0;
+      pts.slice(-150).forEach(([x, y]) => { const fx = x % 1, fy = y % 1; const t = fy < d / 2 || fy > 1 - d / 2 || (grid && (fx < d / 2 || fx > 1 - d / 2)); S('circle', { cx: x0 + x * U, cy: y0 + y * U, r: (d / 2) * U, fill: '#b87333', 'fill-opacity': 0.25, stroke: t ? 'var(--warn)' : 'var(--good)', 'stroke-width': 1.5 }, sv); });
+      pts.forEach(([x, y]) => { const fx = x % 1, fy = y % 1; if (fy < d / 2 || fy > 1 - d / 2 || (grid && (fx < d / 2 || fx > 1 - d / 2))) touch++; });
+      text(sv, 560, 60, 'penny diameter ¾ in.', { 'font-size': 12, 'text-anchor': 'start' }); text(sv, 560, 80, 'lines 1 in. apart', { 'font-size': 12, 'text-anchor': 'start' });
+      const th = grid ? F(1, 16) : F(1, 4);
+      msg = `<div>${pts.length} drops: touching a line ${touch}, not touching ${pts.length - touch}${pts.length ? ` (experimental P(not touching) ≈ ${fmt((pts.length - touch) / pts.length, 3)})` : ''}.</div><div>The penny misses every line exactly when its <b>center</b> is at least ⅜ in. from each line. ${grid ? 'In each 1-inch square that leaves a ¼ in. by ¼ in. square in the middle: area 1/16 of the square.' : 'Between two lines that leaves a strip ¼ in. wide out of 1 in.'}</div><div class="big">Theoretical P(not touching) = ${html(th, false)} = ${fmt(val(th), 4)}</div>`;
+    }
+    st.innerHTML = ''; st.appendChild(sv); $(id + '-o').innerHTML = msg;
+  }
+  host.querySelectorAll('[data-n]').forEach((b) => { b.onclick = () => { for (let t = 0; t < +b.dataset.n; t++) pts.push(mode === 'g1' || mode === 'g2' ? [R() * 8, R() * 10] : [R() * 3, R() * 2]); draw(); }; });
+  $(id + '-rs').onclick = () => { pts = []; draw(); }; $(id + '-sh').onchange = draw; draw();
+  return reg(id, { set(a) { if (a.mode) { mode = a.mode; ms.set(mode); } pts = []; $(id + '-sh').checked = !!a.shade; draw(); } });
+}
+
+/* ---------- 4. Probability tree builder ---------- */
+const urn = (bag, draws, repl) => ({ kids(path) { if (path.length >= draws) return []; const b = Object.assign({}, bag); if (!repl) path.forEach((c) => { b[c]--; }); const tot = Object.values(b).reduce((s, x) => s + x, 0); return Object.entries(b).filter(([, n]) => n > 0).map(([c, n]) => [c, F(n, tot)]); } });
+const TREES = {
+  c2: { title: '11.2: toss a coin twice', kids: (p) => (p.length < 2 ? [['H', F(1, 2)], ['T', F(1, 2)]] : []), ev: { 'heads on both': (p) => p.every((x) => x === 'H'), 'tails on at least one': (p) => p.includes('T') } },
+  c3: { title: '11.2: toss a coin three times', kids: (p) => (p.length < 3 ? [['H', F(1, 2)], ['T', F(1, 2)]] : []), ev: { 'heads on all three': (p) => p.join('') === 'HHH', 'exactly two heads': (p) => p.filter((x) => x === 'H').length === 2, 'two heads in a row': (p) => p.join('').includes('HH'), 'exactly two heads in a row': (p) => ['HHT', 'THH'].includes(p.join('')), 'at least two heads': (p) => p.filter((x) => x === 'H').length >= 2 } },
+  b4: Object.assign({ title: '11.2: cup with 2 blue, 1 red, 1 yellow; draw twice with replacement', ev: { 'at least one blue': (p) => p.includes('blue'), 'yellow then blue': (p) => p[0] === 'yellow' && p[1] === 'blue', 'one yellow and one blue': (p) => p.includes('yellow') && p.includes('blue') } }, urn({ blue: 2, red: 1, yellow: 1 }, 2, true)),
+  b200: Object.assign({ title: '11.2: 52 blue, 108 red, 40 yellow; with replacement', ev: { 'blue then red': (p) => p[0] === 'blue' && p[1] === 'red', 'at least one yellow': (p) => p.includes('yellow') } }, urn({ blue: 52, red: 108, yellow: 40 }, 2, true)),
+  g6: Object.assign({ title: '11.2: 3 green, 1 white, 2 orange; without replacement', ev: { 'exactly two green': (p) => p.every((x) => x === 'green'), 'no green': (p) => !p.includes('green'), 'different colors': (p) => p[0] !== p[1] } }, urn({ green: 3, white: 1, orange: 2 }, 2, false)),
+  keys: { title: '11.3 #1: 5 keys, 2 open the door; try without repeating', kids: (p) => (p.length === 0 ? [['opens', F(2, 5)], ['fails', F(3, 5)]] : p.length === 1 && p[0] === 'fails' ? [['opens', F(2, 4)], ['fails', F(2, 4)]] : []), ev: { 'open on 1st or 2nd try': (p) => p.includes('opens') } },
+  t9: Object.assign({ title: '11.3 #2: 2 red, 3 white, 4 blue tickets; two without replacement', ev: { 'a red and a blue': (p) => p.includes('red') && p.includes('blue'), 'a red': (p) => p.includes('red'), 'a blue': (p) => p.includes('blue'), 'a red or a blue': (p) => p.includes('red') || p.includes('blue'), 'no red and no blue (complement)': (p) => !p.includes('red') && !p.includes('blue') } }, urn({ red: 2, white: 3, blue: 4 }, 2, false)),
+  box: { title: '11.3 #3 / 11.7 #3: box 1 (4 W, 6 B) → one ball to box 2 (7 W, 3 B) → draw', kids: (p) => (p.length === 0 ? [['W', F(4, 10)], ['B', F(6, 10)]] : p.length === 1 ? (p[0] === 'W' ? [['W', F(8, 11)], ['B', F(3, 11)]] : [['W', F(7, 11)], ['B', F(4, 11)]]) : []), ev: { 'second ball white': (p) => p[1] === 'W', 'first ball white': (p) => p[0] === 'W', 'at least one white': (p) => p.includes('W'), 'white then black': (p) => p.join('') === 'WB', 'one white and one black': (p) => p.includes('W') && p.includes('B') } },
+  untilH: { title: '11.3 #4: toss until heads, at most 5 tosses', kids: (p) => (p.length < 5 && !p.includes('H') ? [['H', F(1, 2)], ['T', F(1, 2)]] : []), ev: { 'tossed just once': (p) => p.length === 1, 'tossed just twice': (p) => p.length === 2, 'tossed just 3 times': (p) => p.length === 3, 'tossed just 4 times': (p) => p.length === 4, 'five tosses, no head': (p) => p.length === 5 && !p.includes('H') } },
+  tf3: { title: '11.3 #5: guess on 3 true/false questions', kids: (p) => (p.length < 3 ? [['right', F(1, 2)], ['wrong', F(1, 2)]] : []), ev: { 'all correct': (p) => p.every((x) => x === 'right') } },
+  series: { title: '11.3 #6: best two out of three; Houston wins a game with probability ⅓', kids: (p) => { const h = p.filter((x) => x === 'Hou').length, s = p.length - h; return h < 2 && s < 2 ? [['Hou', F(1, 3)], ['SA', F(2, 3)]] : []; }, ev: { 'Houston in two straight': (p) => p.join() === 'Hou,Hou', 'San Antonio in two straight': (p) => p.join() === 'SA,SA', 'series goes to three games': (p) => p.length === 3, 'Houston wins after losing game 1': (p) => p[0] === 'SA' && p.filter((x) => x === 'Hou').length === 2, 'San Antonio wins the series': (p) => p.filter((x) => x === 'SA').length === 2 } },
+  dad: { title: '11.3 #7: one letter from D A D moves into A D D; then draw', kids: (p) => (p.length === 0 ? [['D', F(2, 3)], ['A', F(1, 3)]] : p.length === 1 ? (p[0] === 'D' ? [['D', F(3, 4)], ['A', F(1, 4)]] : [['D', F(2, 4)], ['A', F(2, 4)]]) : []), ev: { 'a D and an A': (p) => p.includes('D') && p.includes('A'), 'second letter D': (p) => p[1] === 'D' } },
+  hands: Object.assign({ title: '11.3 #8: 4 white, 8 black; left hand, then right hand', ev: { 'left hand white': (p) => p[0] === 'white', 'right white (all cases)': (p) => p[1] === 'white' } }, urn({ white: 4, black: 8 }, 2, false)),
+  ruth: { title: '11.3 #9: Babe Ruth (.343) in 3 at bats', kids: (p) => (p.length < 3 ? [['hit', F(343, 1000)], ['out', F(657, 1000)]] : []), ev: { 'three hits': (p) => p.every((x) => x === 'hit'), 'no hits': (p) => p.every((x) => x === 'out'), 'at least one hit': (p) => p.includes('hit'), 'exactly one hit': (p) => p.filter((x) => x === 'hit').length === 1 } },
+};
+function tree(id) {
+  const host = $(id); if (!host) return;
+  host.innerHTML = `<div class="wbox"><div class="ctrl"><label>Situation <select id="${id}-s">${Object.entries(TREES).map(([k, v]) => `<option value="${k}">${v.title}</option>`).join('')}</select></label></div><div class="ctrl" id="${id}-ev"></div><div class="stage" id="${id}-st"></div><div class="out" id="${id}-o"></div></div>`;
+  let T = TREES.c2, sel = new Set(), evName = '';
+  function leaves() { const out = []; (function rec(p, pr) { const k = T.kids(p); if (!k.length) { out.push([p, pr]); return; } k.forEach(([l, q]) => rec(p.concat([l]), mul(pr, q))); })([], F(1)); return out; }
+  function draw() {
+    const L = leaves(); const depth = Math.max(...L.map(([p]) => p.length)); const gap = 32, H = L.length * gap + 30; const X = (d) => 30 + d * Math.min(170, 520 / depth);
+    const sv = svg(720, H, 'Probability tree'); let row = 0;
+    (function rec(p) { const k = T.kids(p); if (!k.length) { const y = 20 + row * gap; row++; return y; } const ys = k.map(([l, q]) => { const y = rec(p.concat([l])); return [l, q, y]; }); const my = (ys[0][2] + ys[ys.length - 1][2]) / 2; ys.forEach(([l, q, y]) => { const leafKey = p.concat([l]).join('|'); const isSel = [...sel].some((s) => s === leafKey || s.startsWith(leafKey + '|')); const xa = X(p.length) + (p.length ? 34 : 8), xb = X(p.length + 1) - 6; S('line', { x1: xa, y1: my, x2: xb, y2: y, stroke: isSel ? 'var(--osu-orange)' : 'var(--muted)', 'stroke-width': isSel ? 3 : 1.5 }, sv); text(sv, xa + (xb - xa) * 0.62, my + (y - my) * 0.62 - 5, txt(q, false), { 'font-size': 11, fill: 'var(--pen2)', 'font-weight': 700 }); text(sv, X(p.length + 1) + 2, y + 4, l, { 'font-size': 12, 'text-anchor': 'start', 'font-weight': 700 }); }); return my; })([]);
+    S('circle', { cx: X(0), cy: (20 + (L.length - 1) * gap + 20) / 2, r: 5, fill: 'var(--ink)' }, sv);
+    const st = $(id + '-st'); st.innerHTML = ''; st.appendChild(sv);
+    let tot = F(0); const rows = L.map(([p, pr]) => { const key = p.join('|'); const on = sel.has(key); if (on) tot = add(tot, pr); return `<tr class="${on ? 'here' : ''}"><td><label><input type="checkbox" data-k="${key}" ${on ? 'checked' : ''}> ${p.join(', ')}</label></td><td>${p.length > 1 ? p.map((_, i) => txt(T.kids(p.slice(0, i)).find(([l]) => l === p[i])[1], false)).join(' × ') + ' = ' : ''}${html(pr, false)}</td><td>${fmt(val(pr), 4)}</td></tr>`; }).join('');
+    $(id + '-o').innerHTML = `<div class="tbl"><table><thead><tr><th>Outcome (path)</th><th>Multiply along the branch</th><th>Decimal</th></tr></thead><tbody>${rows}</tbody></table></div><div class="big">P(${evName || 'selected outcomes'}) = ${sel.size ? `${[...sel].length > 1 ? 'sum = ' : ''}${pf(tot)}` : '0 (select outcomes)'}</div><div class="help">Multiplicative property: multiply along a path. Additive property: add the probabilities of the disjoint outcomes in the event.</div>`;
+    $(id + '-o').querySelectorAll('[data-k]').forEach((c) => { c.onchange = () => { if (c.checked) sel.add(c.dataset.k); else sel.delete(c.dataset.k); evName = ''; draw(); }; });
+  }
+  function evButtons() { const h = $(id + '-ev'); h.innerHTML = '<span class="label">Select an event</span>'; Object.entries(T.ev || {}).forEach(([nm, f]) => { const b = el('button', { type: 'button' }, nm); b.onclick = () => { sel = new Set(leaves().filter(([p]) => f(p)).map(([p]) => p.join('|'))); evName = nm; draw(); }; h.appendChild(b); }); const c = el('button', { type: 'button' }, 'clear'); c.onclick = () => { sel.clear(); evName = ''; draw(); }; h.appendChild(c); }
+  $(id + '-s').onchange = () => { T = TREES[$(id + '-s').value]; sel.clear(); evName = ''; evButtons(); draw(); };
+  evButtons(); draw();
+  return reg(id, { set(a) { if (a.t) { $(id + '-s').value = a.t; T = TREES[a.t]; } sel.clear(); evName = ''; evButtons(); if (a.ev && T.ev[a.ev]) { sel = new Set(leaves().filter(([p]) => T.ev[a.ev](p)).map(([p]) => p.join('|'))); evName = a.ev; } draw(); } });
+}
+
+/* ---------- 5. Card deck: events, unions, intersections, conditional ---------- */
+const SUITS = [['♣', 'clubs', 'black'], ['♦', 'diamonds', 'red'], ['♥', 'hearts', 'red'], ['♠', 'spades', 'black']], RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+const CEV = { 'A: ace': (r) => r === 'A', 'B: club': (r, s) => s === 'clubs', 'C: red': (r, s, c) => c === 'red', 'not A (not an ace)': (r) => r !== 'A', 'not B (not a club)': (r, s) => s !== 'clubs', 'not C (black)': (r, s, c) => c === 'black', 'face card': (r) => 'JQK'.includes(r) && r.length === 1, 'heart': (r, s) => s === 'hearts', 'even number': (r) => ['2', '4', '6', '8', '10'].includes(r) };
+function cards(id) {
+  const host = $(id); if (!host) return;
+  host.innerHTML = `<div class="wbox"><form class="ctrl" id="${id}-f"><label>Event 1 <select id="${id}-a">${Object.keys(CEV).map((k) => `<option>${k}</option>`).join('')}</select></label><select id="${id}-op"><option value="only">alone</option><option value="or">∪ (or)</option><option value="and">∩ (and)</option><option value="given">| (given)</option></select><label>Event 2 <select id="${id}-b">${Object.keys(CEV).map((k, i) => `<option ${i === 1 ? 'selected' : ''}>${k}</option>`).join('')}</select></label></form><div class="stage" id="${id}-st"></div><div class="out" id="${id}-o"></div></div>`;
+  function draw() {
+    const A = CEV[$(id + '-a').value], B = CEV[$(id + '-b').value], op = $(id + '-op').value; const sv = svg(720, 250, 'Standard deck'); let fav = 0, space = 0; const list = [];
+    SUITS.forEach(([sym, s, c], i) => RANKS.forEach((r, j) => { const a = A(r, s, c), b = B(r, s, c); const inSpace = op === 'given' ? b : true; const inE = op === 'only' ? a : op === 'or' ? a || b : op === 'and' ? a && b : a && b; if (inSpace) space++; if (inE && inSpace) { fav++; list.push(r + sym); } const x = 12 + j * 54, y = 10 + i * 60; S('rect', { x, y, width: 48, height: 54, rx: 6, fill: inE && inSpace ? 'var(--osu-orange)' : inSpace && op === 'given' ? 'var(--osu-lum)' : 'var(--paper)', 'fill-opacity': inE && inSpace ? 0.45 : op === 'given' && inSpace ? 0.35 : 1, stroke: 'var(--line)', 'stroke-width': 1.2, opacity: inSpace ? 1 : 0.35 }, sv); text(sv, x + 24, y + 33, r + sym, { 'font-size': 15, 'font-weight': 700, fill: c === 'red' ? '#c62828' : 'var(--ink)' }); }));
+    const st = $(id + '-st'); st.innerHTML = ''; st.appendChild(sv);
+    const nm = (k) => $(id + '-' + k).value; const expr = op === 'only' ? `P(${nm('a')})` : op === 'or' ? `P(${nm('a')} ∪ ${nm('b')})` : op === 'and' ? `P(${nm('a')} ∩ ${nm('b')})` : `P(${nm('a')} | ${nm('b')})`;
+    $(id + '-o').innerHTML = `<div class="big">${expr} = ${fav}/${space}${fav ? ' = ' + pf(F(fav, space)) : ''}</div><div>${fav <= 16 ? 'Outcomes: {' + list.join(', ') + '}' : fav + ' outcomes'}${fav === 0 ? ' (the empty set: the events are disjoint)' : ''}</div>${op === 'given' ? '<div class="help">Given means the sample space shrinks to the yellow cards.</div>' : op === 'or' ? '<div class="help">P(E ∪ F) = P(E) + P(F) − P(E ∩ F): cards in both events are counted once.</div>' : ''}`;
+  }
+  host.querySelectorAll('select').forEach((s) => { s.onchange = draw; }); draw();
+  return reg(id, { set(a) { if (a.a) $(id + '-a').value = a.a; if (a.b) $(id + '-b').value = a.b; $(id + '-op').value = a.op || 'only'; draw(); } });
+}
+
+/* ---------- 6. Expected value spinner ---------- */
+function spinner(id) {
+  const host = $(id); if (!host) return;
+  host.innerHTML = `<div class="wbox"><form class="ctrl" id="${id}-f"><label>Net payoff of each equal sector (dollars) <input type="text" id="${id}-v" value="-3, -3, -3, -3, -3, 4, 4, 7" style="width:18em"></label><button type="submit" class="primary">Set</button></form><div class="ctrl"><span class="label">Play</span><button type="button" data-n="1">1 spin</button><button type="button" data-n="100">100</button><button type="button" data-n="10000">10,000</button><button type="button" id="${id}-rs">Reset</button></div><div class="row" style="align-items:flex-start;gap:16px"><div class="stage" id="${id}-st" style="flex:0 1 300px"></div><div class="out" id="${id}-o" style="flex:1 1 300px"></div></div></div>`;
+  let v = [], n = 0, total = 0, lastI = -1;
+  const COLS = ['#f6c79b', '#b9d7ee', '#c9e3b5', '#f3d27a', '#e3c5ef', '#f0b5ad', '#bfe5df', '#e9dcc4'];
+  function parseV() { v = $(id + '-v').value.split(/[,\s]+/).map(Number).filter(Number.isFinite).slice(0, 16); if (!v.length) v = [0]; n = 0; total = 0; lastI = -1; }
+  function draw() {
+    const sv = svg(300, 300, 'Spinner'); const cx = 150, cy = 150, r = 130, k = v.length;
+    v.forEach((x, i) => { const a0 = (i / k) * 2 * Math.PI - Math.PI / 2, a1 = ((i + 1) / k) * 2 * Math.PI - Math.PI / 2; S('path', { d: `M${cx},${cy} L${cx + r * Math.cos(a0)},${cy + r * Math.sin(a0)} A${r},${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${cx + r * Math.cos(a1)},${cy + r * Math.sin(a1)} Z`, fill: COLS[i % 8], stroke: i === lastI ? 'var(--osu-orange)' : '#555', 'stroke-width': i === lastI ? 4 : 1 }, sv); const am = (a0 + a1) / 2; text(sv, cx + r * 0.65 * Math.cos(am), cy + r * 0.65 * Math.sin(am) + 5, (x < 0 ? '−$' : '+$') + Math.abs(x), { 'font-size': 13, 'font-weight': 700, fill: '#222' }); });
+    if (lastI >= 0) { const am = ((lastI + 0.5) / k) * 2 * Math.PI - Math.PI / 2; S('line', { x1: cx, y1: cy, x2: cx + r * 0.9 * Math.cos(am), y2: cy + r * 0.9 * Math.sin(am), stroke: '#111', 'stroke-width': 4, 'stroke-linecap': 'round' }, sv); }
+    S('circle', { cx, cy, r: 7, fill: '#111' }, sv);
+    const st = $(id + '-st'); st.innerHTML = ''; st.appendChild(sv);
+    const groups = {}; v.forEach((x) => { groups[x] = (groups[x] || 0) + 1; }); const E = v.reduce((s, x) => s + x, 0) / v.length;
+    $(id + '-o').innerHTML = `<div>E = ${Object.entries(groups).map(([x, c]) => `(${x < 0 ? '−' + -x : x}) · ${fr(c, v.length)}`).join(' + ')}</div><div class="big">Expected value = ${E < 0 ? '−' : ''}$${fmt(Math.abs(E), 3)} per play</div><div>${Math.abs(E) < 1e-9 ? '<span class="pill ok">fair game</span> The expected value is 0.' : E < 0 ? 'The player loses money on average: not a fair game.' : 'The player wins money on average: not a fair game (for the carnival!).'}</div><div>${n ? `After ${n} plays: total ${total < 0 ? '−' : ''}$${fmt(Math.abs(total), 2)}, average ${fmt(total / n, 3)} per play.` : ''}</div>`;
+  }
+  host.querySelectorAll('[data-n]').forEach((b) => { b.onclick = () => { for (let t = 0; t < +b.dataset.n; t++) { lastI = Math.floor(R() * v.length); total += v[lastI]; n++; } draw(); }; });
+  $(id + '-f').onsubmit = (e) => { e.preventDefault(); parseV(); draw(); }; $(id + '-rs').onclick = () => { n = 0; total = 0; lastI = -1; draw(); };
+  parseV(); draw();
+  return reg(id, { set(a) { if (a.v) $(id + '-v').value = a.v; parseV(); draw(); } });
+}
+
+/* ---------- 7. Misconception simulators ---------- */
+function myths(id) {
+  const host = $(id); if (!host) return;
+  host.innerHTML = `<div class="wbox"><div class="ctrl"><span id="${id}-m"></span><button type="button" class="primary" id="${id}-go">Run 10,000 trials</button></div><div class="stage" id="${id}-st"></div><div class="out" id="${id}-o"></div></div>`;
+  let mode = 'streak';
+  const ms = seg($(id + '-m'), [['streak', '1. After a streak of heads'], ['kids', '2. Two children'], ['bags', '3. Bag 1 or bag 2?'], ['die', '4. Even or divisor of 6']], mode, (m) => { mode = m; $(id + '-st').innerHTML = ''; run(false); });
+  function run(sim) {
+    const st = $(id + '-st'); let msg = '';
+    if (mode === 'streak') { let after = 0, h = 0; if (sim) { let run5 = 0; for (let t = 0; t < 200000 && after < 10000; t++) { const c = R() < 0.5; if (run5 >= 5) { after++; if (c) h++; } run5 = c ? run5 + 1 : 0; } } msg = `<div>Simone (“hot hand”) expects heads; Max (“gambler’s fallacy”) expects tails because tails are “due.” The coin has no memory: each flip is independent, P(head) = P(tail) = ½.</div>${sim ? `<div class="big">After 5 or more heads in a row, the next flip was heads ${h} of ${after} times ≈ ${fmt(h / after, 3)}</div>` : ''}`; if (sim) st.innerHTML = ''; }
+    if (mode === 'kids') { const c = { 'two girls': 0, 'two boys': 0, 'one of each': 0 }; if (sim) for (let t = 0; t < 10000; t++) { const a = R() < 0.5, b = R() < 0.5; c[a && b ? 'two girls' : !a && !b ? 'two boys' : 'one of each']++; } st.innerHTML = ''; if (sim) st.appendChild(bars(Object.keys(c), Object.values(c).map((x) => x / 10000), [0.25, 0.25, 0.5], 'Two children')); msg = `<div>The three possibilities are not equally likely. The equally likely outcomes are the ordered pairs GG, GB, BG, BB, so P(one of each) = 2/4 = ½, not ⅓.</div>`; }
+    if (mode === 'bags') { let a = 0, b = 0; if (sim) for (let t = 0; t < 10000; t++) { if (R() < 1 / 4) a++; if (R() < 3 / 15) b++; } msg = `<div>Tom compares counts (3 red versus 1 red) instead of chances. Bag 1: P(red) = ¼ = 0.25. Bag 2: P(red) = 3/15 = ⅕ = 0.20. Bag 1 is better.</div>${sim ? `<div class="big">Simulated: bag 1 red ${fmt(a / 100, 1)}% · bag 2 red ${fmt(b / 100, 1)}%</div>` : ''}`; st.innerHTML = ''; }
+    if (mode === 'die') { const sv = svg(720, 120, 'Die faces'); [1, 2, 3, 4, 5, 6].forEach((f, i) => { const ev = f % 2 === 0, dv = 6 % f === 0; S('rect', { x: 40 + i * 110, y: 20, width: 80, height: 80, rx: 12, fill: ev && dv ? 'var(--osu-orange)' : ev ? 'var(--osu-lum)' : dv ? 'var(--pen2)' : 'var(--paper)', 'fill-opacity': 0.45, stroke: 'var(--ink)', 'stroke-width': 2 }, sv); text(sv, 80 + i * 110, 70, String(f), { 'font-size': 28, 'font-weight': 800 }); }); st.innerHTML = ''; st.appendChild(sv); msg = `<div>Even: {2, 4, 6} (yellow and orange). Divisors of 6: {1, 2, 3, 6} (blue and orange). The events overlap in {2, 6} (orange), which the student counted twice; a probability can never be 7/6.</div><div class="big">P(even or divisor of 6) = 3/6 + 4/6 − 2/6 = 5/6</div>`; }
+    $(id + '-o').innerHTML = msg;
+  }
+  $(id + '-go').onclick = () => run(true); run(false);
+  return reg(id, { set(a) { if (a.mode) { mode = a.mode; ms.set(mode); } run(false); } });
+}
+
+/* ---------- 8. Horse race with two dice (Perusall 4) ---------- */
+function race(id) {
+  const host = $(id); if (!host) return;
+  host.innerHTML = `<div class="wbox"><div class="ctrl"><label>Steps to finish <input type="number" id="${id}-L" value="8" min="3" max="20"></label><button type="button" class="primary" id="${id}-r">Roll</button><button type="button" id="${id}-a">Run the whole race</button><button type="button" id="${id}-m">Run 1000 races</button><button type="button" id="${id}-x">New race</button></div><div class="stage" id="${id}-st"></div><div class="out" id="${id}-o"></div></div>`;
+  let pos = Array(13).fill(0), wins = Array(13).fill(0), races = 0, last = null, winner = null;
+  const L = () => Math.max(3, Math.min(20, +$(id + '-L').value || 8));
+  function roll() { if (winner) return; const s = 2 + Math.floor(R() * 6) + Math.floor(R() * 6); last = s; pos[s]++; if (pos[s] >= L()) winner = s; }
+  function draw() {
+    const sv = svg(720, 12 * 26 + 20, 'Horse race'); const fin = 120 + L() * 44 > 690 ? 690 : 120 + L() * 44; const step = (fin - 120) / L();
+    for (let h = 1; h <= 12; h++) { const y = 14 + (h - 1) * 26; text(sv, 30, y + 15, `#${h}`, { 'font-weight': 700, 'font-size': 12 }); S('line', { x1: 60, x2: fin, y1: y + 20, y2: y + 20, stroke: 'var(--line)' }, sv); if (h >= 2) { S('rect', { x: 60 + pos[h] * step, y: y + 3, width: 30, height: 16, rx: 5, fill: h === winner ? 'var(--osu-orange)' : h === last ? 'var(--osu-lum)' : 'var(--pen2)', 'fill-opacity': 0.8 }, sv); text(sv, 75 + pos[h] * step, y + 15, '🐎', { 'font-size': 11 }); } else text(sv, 90, y + 15, 'horse #1 can never move: no sum of two dice is 1', { 'text-anchor': 'start', 'font-size': 11, fill: 'var(--muted)' }); }
+    S('line', { x1: fin, x2: fin, y1: 8, y2: 12 * 26 + 14, stroke: 'var(--osu-orange)', 'stroke-width': 3 }, sv);
+    const st = $(id + '-st'); st.innerHTML = ''; st.appendChild(sv);
+    $(id + '-o').innerHTML = `${last ? `<div>Last roll: sum ${last}.</div>` : ''}${winner ? `<div class="big">Horse #${winner} wins!</div>` : ''}${races ? `<div>Winners in ${races} races: ${[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((h) => `#${h}: ${wins[h]}`).join(' · ')}</div>` : ''}<div class="help">A horse moves when its number is the sum of the two dice. Sum 7 can happen 6 ways out of 36; sums 2 and 12 only 1 way, so horse #7 usually wins and #1 never moves.</div>`;
+  }
+  $(id + '-r').onclick = () => { roll(); draw(); };
+  $(id + '-a').onclick = () => { let g = 0; while (!winner && g++ < 2000) roll(); draw(); };
+  $(id + '-x').onclick = () => { pos = Array(13).fill(0); winner = null; last = null; draw(); };
+  $(id + '-m').onclick = () => { for (let t = 0; t < 1000; t++) { pos = Array(13).fill(0); winner = null; let g = 0; while (!winner && g++ < 2000) roll(); wins[winner]++; races++; } draw(); };
+  draw();
+  return reg(id, { set() { pos = Array(13).fill(0); winner = null; last = null; draw(); } });
+}
+
+/* ---------- mount ---------- */
+cup('w-cup'); cup('w-cup2'); dice('w-dice'); dice('w-dice2'); geo('w-geo'); tree('w-tree'); tree('w-tree2'); tree('w-tree3'); cards('w-cards'); cards('w-cards2'); cards('w-cards3'); tree('w-tree4'); spinner('w-spin'); spinner('w-spin2'); myths('w-myth'); race('w-race');
+
+/* ---------- practice lab ---------- */
+K.practice('w-practice', {
+  urn: { name: 'One draw', gen() { const r = rint(1, 6), b = rint(1, 6), y = rint(1, 6), t = r + b + y; const c = pick(['red', 'blue', 'yellow']); const k = { red: r, blue: b, yellow: y }[c]; return { text: `A bag holds ${r} red, ${b} blue and ${y} yellow blocks. P(${c})?`, ans: txt(F(k, t), false), check: K.chkFrac(F(k, t)), show: () => `${k} favorable outcomes out of ${t} equally likely blocks: ${fr(k, t)}.` }; } },
+  two: { name: 'Two draws', gen() { const r = rint(2, 5), b = rint(2, 5), t = r + b, rep = pick([true, false]); const p = rep ? F(r * r, t * t) : F(r * (r - 1), t * (t - 1)); return { text: `A bag holds ${r} red and ${b} blue blocks. Two are drawn ${rep ? 'with' : 'without'} replacement. P(both red)?`, ans: txt(p, false), check: K.chkFrac(p), show: () => `Multiply along the branch: ${fr(r, t)} × ${rep ? fr(r, t) : fr(r - 1, t - 1)} = ${html(p, false)}.` }; } },
+  dice: { name: 'Two dice', gen() { const k = pick(Object.keys(EV2)); let f = 0; for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) if (EV2[k](a, b)) f++; return { text: `Two fair dice are rolled. P(${k})?`, ans: txt(F(f, 36), false), check: K.chkFrac(F(f, 36)), show: () => `${f} of the 36 equally likely ordered pairs: ${fr(f, 36)}${F(f, 36).d !== 36 ? ' = ' + html(F(f, 36), false) : ''}.` }; } },
+  comp: { name: 'Complements', gen() { const n = rint(2, 5); const p = F(Math.pow(2, n) - 1, Math.pow(2, n)); return { text: `A coin is tossed ${n} times. P(at least one head)?`, ans: txt(p, false), check: K.chkFrac(p), show: () => `Complement: P(no heads) = (½)<sup>${n}</sup> = ${fr(1, Math.pow(2, n))}, so P(at least one head) = 1 − ${fr(1, Math.pow(2, n))} = ${html(p, false)}.` }; } },
+  cond: { name: 'Conditional', gen() { const pairs = [['A: ace', 'C: red'], ['face card', 'heart'], ['C: red', 'face card'], ['heart', 'C: red'], ['A: ace', 'face card']]; const [a, b] = pick(pairs); let both = 0, nb = 0; SUITS.forEach(([, s, c]) => RANKS.forEach((r) => { if (CEV[b](r, s, c)) { nb++; if (CEV[a](r, s, c)) both++; } })); const p = F(both, nb); return { text: `A card is drawn from a standard deck. P(${a} | ${b})?`, ans: txt(p, false), check: K.chkFrac(p), show: () => `Restrict to the ${nb} cards where “${b}” happens; ${both} of them also satisfy “${a}”: ${fr(both, nb)}${both && p.d !== nb ? ' = ' + html(p, false) : ''}.` }; } },
+  ev: { name: 'Expected value', gen() { const w = rint(2, 9), l = rint(1, 4), pw = rint(1, 5), d = pw + rint(2, 6); const E = (w * pw - l * (d - pw)) / d; return { text: `A game: win $${w} with probability ${fr(pw, d)}, otherwise lose $${l}. Expected value per play (dollars)?`, ans: fmt(E, 2), check: K.chkNum(E, 0.011), show: () => `E = ${w} · ${fr(pw, d)} + (−${l}) · ${fr(d - pw, d)} = ${fr(w * pw - l * (d - pw), d)} ≈ ${fmt(E, 3)}. ${Math.abs(E) < 1e-9 ? 'Fair game.' : 'Not a fair game.'}` }; } },
+  union: { name: 'Or (union)', gen() { const a = pick([[[2, 4, 6], 'even'], [[1, 3, 5], 'odd'], [[2, 3, 5], 'prime']]), b = pick([[[1, 2, 3, 6], 'a divisor of 6'], [[4, 5, 6], 'greater than 3'], [[1, 2], 'less than 3']]); const u = [...new Set(a[0].concat(b[0]))]; const p = F(u.length, 6); return { text: `One die is rolled. P(${a[1]} or ${b[1]})?`, ans: txt(p, false), check: K.chkFrac(p), show: () => `{${a[0].join(', ')}} ∪ {${b[0].join(', ')}} = {${u.sort().join(', ')}}: ${u.length}/6. Or: ${a[0].length}/6 + ${b[0].length}/6 − ${a[0].length + b[0].length - u.length}/6.` }; } },
+});
+
+/* ---------- self-study quiz ---------- */
+const { chkFrac, chkNum } = K;
+K.quiz('w-quiz', [
+  { topic: 'Theoretical', q: 'A cup has 3 red, 2 blue and 1 yellow block. P(blue)?', ans: '1/3', ansHTML: fr(1, 3), check: chkFrac(F(1, 3)), sol: '<p>6 equally likely blocks, 2 blue: 2/6 = 1/3. (P(red) = 1/2, P(yellow) = 1/6; the three add to 1.)</p>' },
+  { topic: 'Two dice', q: 'Two dice are rolled. P(sum greater than 6)?', ans: '7/12', ansHTML: fr(7, 12), check: chkFrac(F(7, 12)), sol: '<p>Count ordered pairs: sum 7 (6), 8 (5), 9 (4), 10 (3), 11 (2), 12 (1): 21 of 36 = 7/12.</p>' },
+  { topic: 'Two dice', q: 'Why are the 36 ordered pairs equally likely while the 11 sums are not?', opts: ['Each die is fair and independent; sums arise from different numbers of pairs', 'Sums are equally likely too', 'Because 36 is a perfect square', 'Because the dice are identical'], ans: 'Each die is fair and independent; sums arise from different numbers of pairs', sol: '<p>Each ordered pair has probability 1/6 · 1/6 = 1/36. The sum 7 comes from 6 pairs but 2 from only (1, 1), so sums are not equally likely.</p>' },
+  { topic: 'Geometric', q: 'A ¾-inch penny is dropped on paper ruled with lines 1 inch apart. P(the penny touches no line)?', ans: '1/4', ansHTML: fr(1, 4), check: chkFrac(F(1, 4)), sol: '<p>The penny misses the lines when its center is at least 3/8 in. from both lines. That leaves a strip 1 − 3/4 = 1/4 in. wide out of each 1-inch band, so P = 1/4. On a 1-inch grid it is (1/4)² = 1/16.</p>' },
+  { topic: 'Trees', q: 'A coin is tossed 3 times. P(exactly two heads in a row)?', ans: '1/4', ansHTML: fr(1, 4), check: chkFrac(F(1, 4)), sol: '<p>8 equally likely outcomes. “Exactly two in a row” means HHT or THH (not HHH): 2/8 = 1/4. Compare “two heads in a row” (includes HHH): 3/8, and “exactly two heads” (HHT, HTH, THH): 3/8.</p>' },
+  { topic: 'Trees', q: 'Cup: 3 green, 1 white, 2 orange. Draw two without replacement. P(the two blocks are different colors)?', ans: '11/15', ansHTML: fr(11, 15), check: chkFrac(F(11, 15)), sol: `<p>Easier with the complement. Same color: GG = ${fr(3, 6)} · ${fr(2, 5)} = ${fr(1, 5)}; OO = ${fr(2, 6)} · ${fr(1, 5)} = ${fr(1, 15)}; WW impossible. Total ${fr(4, 15)}.</p><p>P(different) = 1 − ${fr(4, 15)} = ${fr(11, 15)}.</p>` },
+  { topic: 'Trees', q: 'Two of your five keys open the door. Trying keys at random without repeating, P(open on the first or second try)?', ans: '7/10', ansHTML: fr(7, 10), check: chkFrac(F(7, 10)), sol: `<p>First try opens: ${fr(2, 5)}. First fails then second opens: ${fr(3, 5)} · ${fr(2, 4)} = ${fr(3, 10)}. Total ${fr(4, 10)} + ${fr(3, 10)} = ${fr(7, 10)}.</p>` },
+  { topic: 'Trees', q: 'Box 1 has 4 white and 6 black balls; box 2 has 7 white and 3 black. A ball moves from box 1 to box 2, then a ball is drawn from box 2. P(it is white)?', ans: '37/55', ansHTML: fr(37, 55), check: chkFrac(F(37, 55)), sol: `<p>White moved: ${fr(4, 10)} · ${fr(8, 11)} = ${fr(32, 110)}. Black moved: ${fr(6, 10)} · ${fr(7, 11)} = ${fr(42, 110)}.</p><p>Total ${fr(74, 110)} = ${fr(37, 55)} ≈ 0.673.</p>` },
+  { topic: 'Trees', q: 'Houston wins any game with probability 1/3 in a best-two-of-three series. P(San Antonio wins the series)?', ans: '20/27', ansHTML: fr(20, 27), check: chkFrac(F(20, 27)), sol: `<p>SA SA: ${fr(4, 9)}. SA Hou SA: ${fr(2, 3)} · ${fr(1, 3)} · ${fr(2, 3)} = ${fr(4, 27)}. Hou SA SA: ${fr(4, 27)}. Total ${fr(12, 27)} + ${fr(8, 27)} = ${fr(20, 27)}.</p>` },
+  { topic: 'Complement', q: 'Babe Ruth batted .343. In three at-bats, P(at least one hit)? (4 decimal places)', ans: '0.7164', check: chkNum(0.71641, 0.0002), sol: '<p>P(no hits) = 0.657³ ≈ 0.2836, so P(at least one hit) = 1 − 0.2836 ≈ 0.7164. (Exactly one hit: 3 · 0.343 · 0.657² ≈ 0.4442.)</p>' },
+  { topic: 'Misconceptions', q: 'After 20 heads in a row, the probability of a head on the next flip of a fair coin is…', opts: ['1/2', 'more than 1/2', 'less than 1/2'], ans: '1/2', sol: '<p>Flips are independent; the coin has no memory. Expecting tails because they are “due” is the gambler’s fallacy; expecting heads to continue is the “hot hand” belief.</p>' },
+  { topic: 'Misconceptions', q: 'One die: P(even or a divisor of 6)?', ans: '5/6', ansHTML: fr(5, 6), check: chkFrac(F(5, 6)), sol: '<p>{2, 4, 6} ∪ {1, 2, 3, 6} = {1, 2, 3, 4, 6}: 5/6. Adding 3/6 + 4/6 counts 2 and 6 twice: subtract P(both) = 2/6.</p>' },
+  { topic: 'Conditional', q: 'One card is drawn. P(ace | red)?', ans: '1/13', ansHTML: fr(1, 13), check: chkFrac(F(1, 13)), sol: '<p>Given red, the sample space is the 26 red cards, 2 of which are aces: 2/26 = 1/13. Compare P(red | ace) = 2/4 = 1/2.</p>' },
+  { topic: 'Conditional', q: 'Two dice. P(doubles | sum less than 8)?', ans: '1/7', ansHTML: fr(1, 7), check: chkFrac(F(1, 7)), sol: '<p>Sum &lt; 8 has 21 outcomes. Doubles among them: (1,1), (2,2), (3,3): 3/21 = 1/7.</p>' },
+  { topic: 'Expected value', q: 'Two dice: lose $2 if the sum is prime, win $1 if the sum is composite. Expected value per play (dollars)?', ans: '-0.25', ansHTML: '−$0.25', check: chkNum(-0.25, 0.001), sol: '<p>Prime sums 2, 3, 5, 7, 11: 1 + 2 + 4 + 6 + 2 = 15 outcomes. Composite sums: 21 outcomes.</p><p>E = (−2) · 15/36 + 1 · 21/36 = −9/36 = −0.25. The player loses 25 cents per play on average: not a fair game.</p>' },
+]);
+})();
+
+K.route('mth212-ch11-page');
+</script>
+<!--cn:js--><script id="cn-js">
+(() => {
+  const NAV = {"prev": {"href": "Chapter10-Statistics.html", "label": "Chapter 10: Statistics"}, "next": {"href": "MTH212-Final-Exam-Review.html", "label": "Final Exam Review"}};
+  const host = document.getElementById('cn-pager'); if (!host) return;
+  const links = []; const seen = new Set();
+  document.querySelectorAll('.pnav a[href^="#"]').forEach((a) => {
+    const h = a.getAttribute('href'); if (h.length < 2 || seen.has(h)) return; seen.add(h);
+    const c = a.cloneNode(true); c.querySelectorAll('small').forEach((x) => x.remove());
+    links.push({ h, t: c.textContent.replace(/\s+/g, ' ').trim() });
+  });
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const card = (cls, href, small, label) => `<a class="${cls}" href="${href}"><small>${small}</small><b>${esc(label)}</b></a>`;
+  const draw = () => {
+    const cur = document.querySelector('.pnav a[aria-current="page"]');
+    let i = cur ? links.findIndex((l) => l.h === cur.getAttribute('href')) : links.findIndex((l) => l.h === location.hash);
+    if (i < 0) i = 0;
+    let out = '';
+    if (i > 0) out += card('prev', links[i - 1].h, '← Previous', links[i - 1].t);
+    else if (NAV.prev) out += card('prev', NAV.prev.href, '← Previous chapter', NAV.prev.label);
+    if (i < links.length - 1) out += card('next', links[i + 1].h, 'Next →', links[i + 1].t);
+    else if (NAV.next) out += card('next', NAV.next.href, 'Next chapter →', NAV.next.label);
+    host.innerHTML = out;
+  };
+  window.addEventListener('hashchange', () => setTimeout(draw, 0));
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"], .pnav a, button.go')) setTimeout(draw, 30); });
+  setTimeout(draw, 50);
+})();
+</script><!--/cn-->
+</body>
+</html>

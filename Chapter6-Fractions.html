@@ -1,0 +1,1657 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MTH 212 Chapter 6: Fractions | Oregon State University</title>
+<meta name="author" content="Dr. Murat Kol">
+<meta name="description" content="MTH 212 Foundations of Elementary Mathematics, Oregon State University. Chapter 6 teaching outline with virtual manipulatives.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Barlow+Semi+Condensed:wght@600;700;800&display=swap">
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>
+
+/* Layout: a two-tab lab. Each tab is a big Venn diagram with its tools beside it (stacked on phones). */
+:root {
+  --bg: #f3f4f8;
+  --panel: #ffffff;
+  --paper: #ffffff;
+  --fg: #1f2433;
+  --muted: #5d6478;
+  --line: #d3d7e2;
+  --ink: #1f2433;
+  --accent: #3949ab;
+  --accent-ink: #ffffff;
+  --good: #2e7d4f; --good-bg: #e2f3e8;
+  --warn: #b3401a; --warn-bg: #fbe8e0;
+  --pen1: #c8372d; --pen2: #2160a8; --pen3: #2e8540; --pen4: #8a3fb0;
+  --answer: #c58b00;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "Atkinson Hyperlegible Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12141b; --panel: #1b1e28; --paper: #1f2330; --fg: #e8eaf2; --muted: #a0a6b8; --line: #343a4c; --ink: #e8eaf2;
+    --accent: #8c9cff; --accent-ink: #10131c; --good: #7fd19a; --good-bg: #1b3324; --warn: #f29a78; --warn-bg: #3a2219;
+    --pen1: #ff7b6e; --pen2: #6aa8ff; --pen3: #6fd08a; --pen4: #c88cf0; --answer: #f2c14e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12141b; --panel: #1b1e28; --paper: #1f2330; --fg: #e8eaf2; --muted: #a0a6b8; --line: #343a4c; --ink: #e8eaf2;
+  --accent: #8c9cff; --accent-ink: #10131c; --good: #7fd19a; --good-bg: #1b3324; --warn: #f29a78; --warn-bg: #3a2219;
+  --pen1: #ff7b6e; --pen2: #6aa8ff; --pen3: #6fd08a; --pen4: #c88cf0; --answer: #f2c14e;
+  color-scheme: dark;
+}
+html, body { background: var(--bg); color: var(--fg); }
+body { font-family: var(--body); font-size: 15px; line-height: 1.45; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 20px 32px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 14px; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(1.6rem, 3.6vw, 2.3rem); letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.1rem; margin: 0; }
+.byline { margin: 4px 0 0; font-size: 0.9rem; color: var(--muted); }
+.byline strong { color: var(--fg); }
+.lede { margin: 2px 0 0; color: var(--muted); max-width: 72ch; }
+.credit { text-align: center; font-size: 0.85rem; color: var(--muted); margin: 6px 0 0; }
+.label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 7px 12px; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+select, input[type="text"] { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 7px 10px; min-width: 0; }
+
+.topbar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
+.seg button { border: 0; border-radius: 0; padding: 7px 14px; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.field { display: grid; gap: 4px; }
+
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.tabs [role="tab"] { border: 1px solid transparent; border-bottom: 0; border-radius: 10px 10px 0 0; padding: 9px 16px; background: transparent; color: var(--muted); font-weight: 700; margin-bottom: -1px; }
+.tabs [role="tab"][aria-selected="true"] { background: var(--panel); border-color: var(--line); color: var(--fg); }
+
+.lab { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .lab { grid-template-columns: 1fr; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.diagram { position: relative; width: 100%; touch-action: manipulation; }
+.diagram canvas { display: block; width: 100%; border-radius: 10px; cursor: pointer; }
+.chip-layer { position: absolute; inset: 0; pointer-events: none; }
+.chip-layer .chip { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; }
+
+.sets { display: grid; gap: 4px; font-family: var(--mono); font-size: 0.98rem; overflow-wrap: anywhere; }
+.sets div b { font-family: var(--body); }
+.tray { display: flex; flex-wrap: wrap; gap: 6px; min-height: 44px; padding: 8px; border: 2px dashed var(--line); border-radius: 12px; }
+.tray:empty::before { content: "All elements are on the diagram."; color: var(--muted); font-size: 0.9rem; }
+.chip { min-width: 32px; height: 32px; padding: 0 8px; border-radius: 999px; font-family: var(--mono); font-weight: 600; font-size: 0.95rem; background: var(--panel); border: 2px solid var(--ink); touch-action: none; user-select: none; line-height: 1; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.chip.ok { border-color: var(--good); box-shadow: 0 0 0 3px var(--good-bg); }
+.chip.bad { border-color: var(--warn); box-shadow: 0 0 0 3px var(--warn-bg); }
+.chip.dragging { position: fixed !important; transform: translate(-50%, -50%); z-index: 50; pointer-events: none; box-shadow: 0 6px 14px rgba(0,0,0,.25); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.note { font-size: 0.92rem; border-radius: 10px; padding: 8px 10px; }
+.note.good { background: var(--good-bg); color: var(--good); }
+.note.warn { background: var(--warn-bg); color: var(--warn); }
+.note:empty { display: none; }
+.help { font-size: 0.88rem; color: var(--muted); margin: 0; }
+
+.qs { display: grid; gap: 10px; }
+.q { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; }
+.q .expr { font-family: var(--mono); font-weight: 600; font-size: 1.05rem; }
+.q .row input { flex: 1 1 140px; font-family: var(--mono); }
+.q .fb { font-size: 0.9rem; }
+.q .fb.good { color: var(--good); } .q .fb.warn { color: var(--warn); }
+
+.target { font-family: var(--mono); font-size: 1.35rem; font-weight: 600; overflow-wrap: anywhere; }
+.tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; }
+.tool { display: flex; align-items: center; gap: 8px; text-align: left; padding: 6px 8px; }
+.tool svg { flex: none; border-radius: 4px; border: 1px solid var(--line); }
+.tool[aria-pressed="true"] { border: 2px solid var(--accent); padding: 5px 7px; font-weight: 700; }
+.regions { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.regions button { text-align: left; font-size: 0.85rem; padding: 6px 8px; }
+.regions button small { display: block; color: var(--muted); font-size: 0.75rem; }
+.symbols { display: flex; flex-wrap: wrap; gap: 4px; }
+.symbols button { font-family: var(--mono); min-width: 38px; padding: 5px 8px; }
+details summary { cursor: pointer; font-weight: 700; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ===== Chapter 2 outline shell ===== */
+:root { --hl: #f2b632; --pv: #6d4aa8; --good: #23633a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hl: #f2c14e; --pv: #c4a4f0; } }
+:root[data-theme="dark"] { --hl: #f2c14e; --pv: #c4a4f0; }
+.shell { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .shell { grid-template-columns: 1fr; } }
+.pnav { position: sticky; top: 12px; display: grid; gap: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
+@media (max-width: 860px) { .pnav { position: static; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } .pnav .nav-h { grid-column: 1 / -1; } }
+.pnav .nav-h { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; margin: 8px 6px 2px; }
+.pnav .nav-h:first-child { margin-top: 2px; }
+.pnav a { display: block; text-decoration: none; color: var(--fg); padding: 7px 10px; border-radius: 9px; line-height: 1.25; }
+.pnav a small { display: block; color: var(--muted); font-size: 0.76rem; }
+.pnav a:hover { background: var(--bg); }
+.pnav a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.pnav a[aria-current="page"] small { color: var(--accent-ink); opacity: .85; }
+.page { display: grid; gap: 16px; min-width: 0; }
+.page > h2 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 800; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 0.8rem; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 3px 10px; }
+.tag b { color: var(--accent); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.card > h3, .card h3 { font-family: var(--display); font-weight: 600; font-size: 1.12rem; margin: 0; }
+.card h4 { margin: 0; font-size: 1rem; }
+.card p { margin: 0; }
+.prose { max-width: 78ch; display: grid; gap: 10px; }
+.prose ul, .prose ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.defn { border-left: 4px solid var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--panel)); padding: 10px 12px; border-radius: 0 10px 10px 0; }
+.defn b:first-child { color: var(--accent); }
+.ex { border-left: 4px solid var(--pen3); background: color-mix(in srgb, var(--pen3) 7%, var(--panel)); padding: 10px 12px; border-radius: 0 10px 10px 0; }
+.mono { font-family: var(--mono); }
+.ov { text-decoration: overline; text-decoration-thickness: 1.5px; }
+.teach { border: 1px dashed var(--pv); border-radius: 12px; padding: 0; }
+.teach > summary { padding: 10px 12px; color: var(--pv); }
+.teach > div { padding: 0 14px 12px; display: grid; gap: 8px; }
+.teach ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 14px; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+.tbl { overflow-x: auto; }
+.tbl table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+.tbl th, .tbl td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
+.tbl th { background: var(--bg); font-size: 0.8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.tbl tr.here td { background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+.tbl a { color: var(--accent); }
+a { color: var(--accent); }
+
+/* Venn widget */
+.vbox { position: relative; width: 100%; max-width: 520px; }
+.vbox svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.vbox svg.clickable { cursor: pointer; }
+.vbox .vlayer { position: absolute; inset: 0; pointer-events: none; }
+.vbox .vlayer > * { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; }
+.vin { width: 3.4em; text-align: center; font-family: var(--mono); font-weight: 600; padding: 3px 2px !important; border-radius: 8px !important; border: 1.5px solid var(--line); background: var(--panel); font-size: 0.95rem; }
+.vin.given { border-color: var(--accent); }
+.vin.okv { border-color: var(--good); box-shadow: 0 0 0 2px var(--good-bg); }
+.vnum { font-family: var(--mono); font-weight: 700; font-size: 1.05rem; pointer-events: none !important; }
+.vstroke { fill: none; stroke: var(--ink); stroke-width: 2; }
+.vlabel { fill: var(--ink); font-family: var(--body); font-weight: 700; }
+.reg-hl { fill: var(--hl); fill-opacity: .45; }
+.reg-ans { fill: var(--answer); fill-opacity: .55; }
+
+/* Tool rows */
+.tools2 { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tools2 button[aria-pressed="true"] { border: 2px solid var(--accent); padding: 6px 11px; font-weight: 700; }
+.tools2 svg { vertical-align: middle; margin-right: 4px; border-radius: 3px; border: 1px solid var(--line); }
+.prob { display: grid; gap: 10px; }
+.prob-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.prob-num { font-family: var(--display); font-weight: 800; font-size: 1.25rem; color: var(--accent); }
+.prob-expr { font-family: var(--mono); font-size: 1.35rem; font-weight: 600; }
+.steps-out { display: grid; gap: 6px; }
+.steps-out ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.qline { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; }
+.qline .row input[type="text"] { flex: 1 1 120px; }
+.fb { font-size: 0.9rem; }
+.fb.good { color: var(--good); } .fb.warn { color: var(--warn); }
+.clues { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.clues li { display: flex; gap: 8px; align-items: baseline; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line); font-size: 0.93rem; }
+.clues li .st { flex: none; width: 1.4em; text-align: center; font-weight: 700; }
+.clues li.met { border-color: var(--good); background: var(--good-bg); color: var(--good); }
+.clues li.off .st { color: var(--warn); }
+.clues li .have { margin-left: auto; font-family: var(--mono); font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
+.clues li.met .have { color: var(--good); }
+.tok { min-width: 34px; height: 34px; padding: 0 10px; border-radius: 999px; font-family: var(--body); font-weight: 700; font-size: 0.9rem; background: var(--panel); border: 2px solid var(--ink); touch-action: none; user-select: none; line-height: 1; }
+.tok[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.tok.ok { border-color: var(--good); box-shadow: 0 0 0 3px var(--good-bg); }
+.tok.bad { border-color: var(--warn); box-shadow: 0 0 0 3px var(--warn-bg); }
+.tok.dragging { position: fixed !important; z-index: 60; pointer-events: none; transform: translate(-50%, -50%); }
+.tok.mono { font-family: var(--mono); }
+.ttray { display: flex; flex-wrap: wrap; gap: 6px; min-height: 46px; padding: 8px; border: 2px dashed var(--line); border-radius: 12px; }
+.ttray:empty::before { content: attr(data-empty); color: var(--muted); font-size: 0.9rem; align-self: center; }
+.pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.pick button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+.tf { display: grid; gap: 8px; }
+.tf .item { display: grid; gap: 6px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.tf .stmt { font-family: var(--mono); font-size: 1.05rem; }
+.match { display: grid; gap: 8px; }
+.match svg { width: 100%; height: auto; display: block; }
+.mtok { cursor: pointer; }
+.mtok circle { fill: var(--panel); stroke: var(--ink); stroke-width: 2; }
+.mtok.sel circle { fill: var(--accent); stroke: var(--accent); }
+.mtok.sel text { fill: var(--accent-ink); }
+.mtok.done circle { stroke: var(--good); stroke-width: 3; }
+.mtok text { fill: var(--ink); font-family: var(--mono); font-weight: 600; font-size: 15px; pointer-events: none; }
+.mtok:focus { outline: none; }
+.mtok:focus-visible circle { stroke: var(--accent); stroke-width: 4; }
+.mline { stroke: var(--pen2); stroke-width: 2.5; }
+.mleft circle { stroke: var(--warn); stroke-dasharray: 4 3; stroke-width: 3; }
+.subsets { display: flex; flex-wrap: wrap; gap: 6px; }
+.subsets span { font-family: var(--mono); border: 1px solid var(--line); border-radius: 8px; padding: 3px 8px; background: var(--bg); }
+.subsets span.proper { border-color: var(--accent); }
+.subsets span.cur { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.prod { border-collapse: collapse; }
+.prod th, .prod td { border: 1px solid var(--line); padding: 6px 9px; text-align: center; font-family: var(--mono); font-size: 0.88rem; }
+.prod th { background: var(--bg); font-family: var(--body); }
+.prod td.on { background: var(--accent); color: var(--accent-ink); }
+.big2 { font-family: var(--display); font-weight: 800; font-size: 1.5rem; }
+.dots { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-height: 34px; }
+.dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--ink); display: inline-grid; place-items: center; font-size: .7rem; font-weight: 700; }
+.dot.a { background: color-mix(in srgb, var(--pen1) 30%, var(--panel)); }
+.dot.b { background: color-mix(in srgb, var(--pen2) 30%, var(--panel)); }
+.dot.left { border-color: var(--warn); border-style: dashed; }
+.slider { display: grid; grid-template-columns: 9em 1fr 3ch; gap: 8px; align-items: center; }
+.slider input { width: 100%; accent-color: var(--accent); }
+.slider output { font-family: var(--mono); font-weight: 700; }
+.kbd-regions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.kbd-regions button { font-size: 0.8rem; padding: 4px 8px; }
+.lab-wrap { display: grid; gap: 14px; }
+.lab-wrap .topbar { margin-top: 2px; }
+@media print { .pnav, .teach > summary::marker { display: none; } .shell { grid-template-columns: 1fr; } }
+
+.page > h2:focus { outline: none; }
+.card, .page, .prob { grid-template-columns: minmax(0, 1fr); }
+
+.embed { min-height: 60px; border-radius: 12px; background: var(--bg); }
+.go { font-size: 0.85rem; padding: 3px 10px; border-radius: 999px; }
+.pilebox { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-end; min-height: 120px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.pone { display: inline-block; line-height: 0; }
+.pone.left { outline: 2px dashed var(--warn); outline-offset: 2px; border-radius: 3px; }
+.pgrp { display: inline-flex; gap: 2px; align-items: flex-end; padding: 4px; border: 2px dashed var(--accent); border-radius: 10px; line-height: 0; }
+.cncol { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-width: 2.2em; min-height: 2.2em; padding: 6px; border: 1.5px solid var(--line); border-radius: 10px; font-size: 1.5rem; line-height: 1.1; background: var(--paper); }
+.cnrow { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; margin-top: 8px; }
+.cnfig { margin: 0; display: grid; justify-items: center; gap: 6px; }
+.cnfig figcaption { font-size: .85rem; color: var(--muted); }
+.cnbtn { font-size: 1.15rem; padding: 4px 9px; }
+td.cn { font-size: 1.3rem; }
+.embed { min-height: 60px; border-radius: 12px; background: var(--bg); }
+.go { font-size: 0.85rem; padding: 3px 10px; border-radius: 999px; margin-left: 4px; }
+.quick { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.dgroups { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.dgroup { border: 1.5px solid var(--line); border-radius: 10px; padding: 6px 8px; display: grid; gap: 4px; max-width: 220px; }
+.dgroup.left { border-style: dashed; border-color: var(--warn); }
+.dgroup .dot { width: 18px; height: 18px; }
+.prod td.on { background: var(--accent); color: var(--accent-ink); }
+.stmt { font-family: var(--mono); }
+.go2 { font-size: 0.85rem; padding: 3px 10px; border-radius: 999px; }
+.ppath { margin: 6px 0 0; padding-left: 1.4em; display: grid; gap: 4px; }
+.ppath li { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+.ppath .why { font-size: 0.85rem; color: var(--pv); font-style: italic; }
+table.alg { border-collapse: collapse; font-family: var(--mono); font-size: 1.15rem; margin: 6px 0; }
+table.alg td { padding: 2px 6px; text-align: right; min-width: 1.2em; }
+table.alg tr.carry td { font-size: 0.8rem; color: var(--pen1); }
+table.alg tr.under td { border-bottom: 2px solid var(--ink); }
+table.alg tr.over td { border-top: 2px solid var(--ink); }
+table.alg s { color: var(--muted); }
+table.alg.inter td:nth-child(2) { text-align: left; font-family: var(--body); }
+table.alg.scaf td { text-align: left; padding: 3px 10px; }
+.muted { color: var(--muted); }
+.rects { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin-top: 8px; }
+.rect { margin: 0; display: grid; gap: 4px; justify-items: center; }
+.rect figcaption { font-family: var(--mono); font-size: .85rem; color: var(--muted); }
+.arr { display: grid; gap: 2px; }
+.arr span { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in srgb, var(--pen2) 55%, var(--panel)); border: 1px solid var(--ink); }
+.sieve { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; max-width: 460px; margin: 8px 0; }
+.sv { display: grid; place-items: center; font-family: var(--mono); font-size: .85rem; padding: 6px 0; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.sv.x { background: color-mix(in srgb, var(--c) 18%, var(--panel)); color: var(--muted); text-decoration: line-through; text-decoration-color: var(--c); text-decoration-thickness: 2px; }
+.sv.p { background: var(--good-bg); color: var(--good); font-weight: 700; border-color: var(--good); }
+.sv.one { color: var(--muted); border-style: dashed; }
+.ftree { font-family: var(--mono); overflow-x: auto; padding: 4px 0; }
+.tnode { display: inline-flex; flex-direction: column; align-items: center; margin: 0 4px; }
+.tval { padding: 2px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.tkids { display: flex; gap: 6px; align-items: flex-start; margin-top: 10px; position: relative; padding-top: 4px; border-top: 1.5px solid var(--muted); }
+.tleaf { display: inline-block; padding: 2px 8px; border: 2px solid var(--good); border-radius: 999px; color: var(--good); font-weight: 700; margin: 0 4px; }
+.pchip { fill: color-mix(in srgb, var(--answer) 35%, var(--panel)); stroke: var(--ink); stroke-width: 1.5; }
+.cupview { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
+.chipn { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--ink); font-family: var(--mono); font-weight: 700; background: var(--paper); }
+b.yes { color: var(--good); } b.no { color: var(--warn); }
+
+.fig{margin:4px 0;display:grid;gap:6px}
+.fig figcaption{font-size:.86rem;color:var(--muted);text-align:center}
+.figrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-items:end}
+.worked{border-left:4px solid var(--pen3);background:color-mix(in srgb,var(--pen3) 7%,var(--panel));padding:10px 12px;border-radius:0 10px 10px 0}
+.worked>div,.worked>.tbl{margin-top:6px}
+.worked .steps{font-family:var(--mono);font-size:.95rem;display:grid;grid-template-columns:auto 1fr;gap:2px 16px}
+.worked .steps span:nth-child(2n){color:var(--muted);font-family:var(--body);font-size:.85rem;align-self:center}
+.newtag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.02em;border-radius:999px;padding:1px 8px;margin-left:6px;background:color-mix(in srgb,var(--pen4) 16%,var(--panel));color:var(--pen4);vertical-align:middle}
+.ft-grid{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:2px;max-width:460px;font-family:var(--mono);font-size:.8rem}
+.ft-grid div{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:3px;background:var(--panel);min-width:0}
+.ft-grid .hd{background:color-mix(in srgb,var(--fg) 8%,var(--panel));font-weight:700}
+.ft-grid .sh{background:color-mix(in srgb,var(--fg) 14%,var(--panel));color:transparent}
+.ft-status{font-size:.95rem}
+.ft-status b{font-family:var(--mono)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.84rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line)}
+.cls-item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px}
+.cls-item p{margin:0}
+.cls-item .fb{font-size:.9rem}
+.cls-item .fb.bad{color:var(--warn)}
+.cls-item .fb.ok{color:var(--good)}
+.grid22{table-layout:fixed;width:100%}.grid22 th:first-child{width:22%}
+.scaffold{font-family:var(--mono);font-size:.95rem;line-height:1.35;display:inline-grid;grid-template-columns:auto auto;column-gap:14px}
+.scaffold .r{text-align:right}
+
+.cls-item{min-width:0}.cls-item label{flex-wrap:wrap;max-width:100%}.cls-item select{max-width:100%;min-width:0}
+.card .figrow{align-items:start}
+.fgrid td,.fgrid th{text-align:center;font-family:var(--mono)}
+
+/* ===== Oregon State University theme for the MTH 212 teaching outlines =====
+   Primary: Beaver Orange #D73F09 and Black. Secondary accents from the OSU palette:
+   Stratosphere #006A8E, Pine Stand #4A773C, Luminance #FFB500, High Tide #0D5257, Seafoam #B8DDE1. */
+:root {
+  --osu-orange: #D73F09; --osu-black: #000000; --osu-strat: #006A8E; --osu-pine: #4A773C; --osu-lum: #FFB500; --osu-tide: #0D5257;
+  --bg: #f6f4f1; --panel: #ffffff; --paper: #ffffff; --fg: #1b1b1b; --muted: #5a5753; --line: #ddd8d1; --ink: #1b1b1b;
+  --accent: #D73F09; --accent-ink: #ffffff; --accent-text: #A8370A;
+  --good: #2f6b2a; --good-bg: #e5f0df; --warn: #b3261e; --warn-bg: #fbe6e3;
+  --pen1: #D73F09; --pen2: #006A8E; --pen3: #4A773C; --pen4: #7a4f9a; --answer: #FFB500;
+  --hl: #FFB500; --pv: #0D5257;
+  --chip-red: #c62828; --chip-black: #1b1b1b;
+  --display: "Barlow Semi Condensed", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "Atkinson Hyperlegible Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111111; --panel: #1b1b1b; --paper: #202020; --fg: #f1eeea; --muted: #b0aaa3; --line: #3a3632; --ink: #f1eeea;
+    --accent: #ff6a2b; --accent-ink: #140800; --accent-text: #ff8a55;
+    --good: #8fd18a; --good-bg: #1d3320; --warn: #ff8f84; --warn-bg: #3d1f1c;
+    --pen1: #ff6a2b; --pen2: #4fb3d9; --pen3: #8cc97f; --pen4: #c59be6; --answer: #FFB500; --hl: #FFB500; --pv: #7fd0c8;
+    --chip-red: #ff6b6b; --chip-black: #e9e9e9;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111111; --panel: #1b1b1b; --paper: #202020; --fg: #f1eeea; --muted: #b0aaa3; --line: #3a3632; --ink: #f1eeea;
+  --accent: #ff6a2b; --accent-ink: #140800; --accent-text: #ff8a55;
+  --good: #8fd18a; --good-bg: #1d3320; --warn: #ff8f84; --warn-bg: #3d1f1c;
+  --pen1: #ff6a2b; --pen2: #4fb3d9; --pen3: #8cc97f; --pen4: #c59be6; --answer: #FFB500; --hl: #FFB500; --pv: #7fd0c8;
+  --chip-red: #ff6b6b; --chip-black: #e9e9e9;
+  color-scheme: dark;
+}
+a, .tbl a { color: var(--accent-text); }
+.tag b { color: var(--accent-text); }
+.defn b:first-child { color: var(--accent-text); }
+.prob-num { color: var(--accent-text); }
+h1, h2, .card h3, .page > h2 { font-family: var(--display); }
+.page > h2 { font-weight: 700; letter-spacing: .005em; }
+
+/* --- Brand bar --- */
+.osu-bar { background: #000; color: #fff; border-radius: 14px; overflow: hidden; display: grid; }
+.osu-bar .top { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; justify-content: space-between; padding: 12px 18px; }
+.osu-word { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+.osu-mark { width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--osu-orange); display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 1.05rem; color: #fff; letter-spacing: .02em; }
+.osu-name { display: grid; line-height: 1.05; }
+.osu-name b { font-family: var(--display); font-weight: 800; font-size: 1.15rem; letter-spacing: .09em; text-transform: uppercase; }
+.osu-name span { font-size: .8rem; color: #d9d4ce; letter-spacing: .03em; }
+.osu-course { text-align: right; font-size: .85rem; color: #e8e3dc; line-height: 1.25; }
+.osu-course b { color: var(--osu-lum); font-family: var(--display); font-size: 1.05rem; letter-spacing: .03em; }
+.osu-bar .stripe { height: 6px; background: var(--osu-orange); }
+.hero { display: grid; gap: 6px; padding: 18px 18px 16px; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 14px 14px; background: var(--panel); margin-top: -14px; padding-top: 28px; }
+.hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem, 3.8vw, 2.5rem); letter-spacing: .005em; }
+.hero .kicker { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: .82rem; color: var(--accent-text); }
+.hero .byline { margin: 0; }
+.hero .lede { margin: 0; }
+.osu-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: center; font-size: .83rem; color: var(--muted); border-top: 4px solid var(--osu-orange); padding-top: 10px; margin-top: 8px; }
+.osu-foot b { color: var(--fg); font-family: var(--display); letter-spacing: .06em; text-transform: uppercase; }
+@media (max-width: 640px) { .osu-course { text-align: left; } }
+
+/* --- Navigation and cards in OSU style --- */
+.pnav { border-top: 4px solid var(--osu-orange); }
+.pnav a[aria-current="page"] { background: var(--osu-black); color: #fff; box-shadow: inset 4px 0 0 var(--osu-orange); }
+:root[data-theme="dark"] .pnav a[aria-current="page"] { background: #2c2c2c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pnav a[aria-current="page"] { background: #2c2c2c; } }
+.pnav .nav-h { color: var(--accent-text); }
+.card > h3, .card h3 { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.wk { display: inline-block; font-family: var(--display); font-weight: 700; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; background: var(--osu-black); color: #fff; border-radius: 999px; padding: 2px 9px; }
+.wk.o { background: var(--osu-orange); }
+.manip-h { font-family: var(--display); font-weight: 700; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-text); }
+.teach { border-color: var(--pv); background: color-mix(in srgb, var(--pv) 5%, var(--panel)); }
+.teach > summary { color: var(--pv); }
+button.primary { background: var(--osu-orange); border-color: var(--osu-orange); color: #fff; }
+.seg button[aria-pressed="true"], .pick button[aria-pressed="true"] { background: var(--osu-black); color: #fff; border-color: var(--osu-black); box-shadow: inset 0 -3px 0 var(--osu-orange); }
+:root[data-theme="dark"] .seg button[aria-pressed="true"], :root[data-theme="dark"] .pick button[aria-pressed="true"] { background: #333; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .seg button[aria-pressed="true"], :root:not([data-theme="light"]) .pick button[aria-pressed="true"] { background: #333; } }
+.go { border-color: var(--osu-orange); color: var(--accent-text); font-weight: 700; background: color-mix(in srgb, var(--osu-orange) 6%, var(--panel)); }
+.go:hover { background: var(--osu-orange); color: #fff; }
+.tabs [role="tab"][aria-selected="true"] { box-shadow: inset 0 3px 0 var(--osu-orange); }
+.theme-t { margin-left: auto; font-size: .8rem; padding: 4px 10px; border-radius: 999px; background: #1f1f1f; color: #fff; border-color: #444; }
+
+/* --- Stacked fractions --- */
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .82em; line-height: 1.05; margin: 0 .08em; }
+.fr > b { font-weight: inherit; display: block; padding: 0 .12em; }
+.fr > b:first-child { border-bottom: 1.4px solid currentColor; }
+.mx { white-space: nowrap; }
+
+/* --- Widgets shared by all chapters --- */
+.wbox { display: grid; gap: 10px; min-width: 0; }
+.wbox svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.wbox .ctrl { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.wbox .ctrl label { display: inline-flex; gap: 6px; align-items: center; font-size: .92rem; }
+.wbox input[type="text"], .wbox input[type="number"] { width: 6.5em; font-family: var(--mono); border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 6px 8px; }
+.wbox input[type="number"] { width: 5em; }
+.wbox input[type="range"] { accent-color: var(--osu-orange); }
+.out { font-size: .95rem; border-radius: 10px; padding: 9px 12px; background: var(--bg); border: 1px solid var(--line); display: block; }
+.out > * + * { margin-top: 5px; }
+.out:empty { display: none; }
+.out .big { font-family: var(--mono); font-weight: 700; font-size: 1.15rem; }
+.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.steps li.now { font-weight: 700; }
+.steps li.later { color: var(--muted); }
+.stage { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); padding: 8px; min-width: 0; overflow-x: auto; }
+.legend2 { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .84rem; color: var(--muted); }
+.legend2 i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 5px; vertical-align: -2px; border: 1px solid var(--ink); }
+.reveal-a { border-left: 4px solid var(--osu-lum); background: color-mix(in srgb, var(--osu-lum) 10%, var(--panel)); padding: 8px 12px; border-radius: 0 10px 10px 0; }
+.ans-btn { font-size: .82rem; padding: 3px 10px; border-radius: 999px; }
+.qlist { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; }
+.qlist > li > .go { margin-left: 6px; }
+.flash { animation: flash 1.2s ease-out; }
+@keyframes flash { from { box-shadow: 0 0 0 4px var(--osu-orange); } to { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .flash { animation: none; } }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; font-size: .93rem; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; font-family: var(--mono); font-weight: 700; }
+.chipc { cursor: pointer; }
+.sel-ring { stroke: var(--osu-orange) !important; stroke-width: 3.5 !important; }
+.pill { display: inline-block; font-size: .78rem; border-radius: 999px; padding: 1px 8px; border: 1px solid var(--line); background: var(--bg); }
+.pill.ok { border-color: var(--good); color: var(--good); background: var(--good-bg); }
+.pill.no { border-color: var(--warn); color: var(--warn); background: var(--warn-bg); }
+.calrow td:first-child { white-space: nowrap; font-weight: 700; }
+.ext { font-size: .85rem; }
+.ext a { font-weight: 700; }
+@media print { .osu-bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .go, .theme-t { display: none; } }
+
+/* --- Self-study quiz --- */
+.quizlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.qz { border-left: 5px solid var(--osu-orange); }
+.qz-h { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.qz-st { margin-left: auto; }
+.quiz-top { position: sticky; top: 8px; z-index: 5; border-top: 4px solid var(--osu-orange); }
+.reveal-a .tbl { margin-top: 6px; }
+
+</style>
+<!--cn:css--><style id="cn-css">
+.cnav { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px 12px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: .88rem; }
+.cnav a { text-decoration: none; color: var(--fg); }
+.cnav .cn-side { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.cnav .cn-side.r { justify-content: flex-end; text-align: right; }
+.cnav .cn-side a { display: inline-flex; gap: 6px; align-items: center; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); max-width: 100%; }
+.cnav .cn-side a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cnav .cn-side a:hover, .cnav .cn-pills a:hover { border-color: var(--osu-orange, #D73F09); color: var(--accent-text); }
+.cnav .cn-pills { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+.cnav .cn-pills a { min-width: 30px; height: 30px; padding: 0 8px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--line); font-family: var(--display); font-weight: 700; }
+.cnav .cn-pills a.home { padding: 0 12px; }
+.cnav .cn-pills a[aria-current="page"] { background: #000; color: #fff; border-color: #000; box-shadow: inset 0 -3px 0 var(--osu-orange, #D73F09); }
+.cn-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
+.cn-pager a { display: grid; gap: 2px; text-decoration: none; color: var(--fg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--panel); }
+.cn-pager a:hover { border-color: var(--osu-orange, #D73F09); }
+.cn-pager a.next { text-align: right; grid-column: 2; }
+.cn-pager small { font-family: var(--display); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .72rem; color: var(--accent-text); }
+.cn-pager b { font-weight: 700; }
+@media (max-width: 720px) { .cnav { grid-template-columns: 1fr 1fr; } .cnav .cn-pills { grid-column: 1 / -1; order: -1; } .cn-pager { grid-template-columns: 1fr; } .cn-pager a.next { grid-column: 1; } }
+</style><!--/cn-->
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="osu-bar">
+      <div class="top">
+        <div class="osu-word"><span class="osu-mark" aria-hidden="true">212</span><span class="osu-name"><b>Oregon State University</b><span>College of Science · Department of Mathematics</span></span></div>
+        <div class="osu-course"><b>MTH 212</b> · Foundations of Elementary Mathematics<br><button type="button" class="theme-t" id="themeT">Dark mode</button></div>
+      </div>
+      <div class="stripe"></div>
+    </div>
+    <div class="hero">
+      <div class="kicker">Chapter 6 · Teaching outline with virtual manipulatives</div>
+      <h1>Chapter 6: Fractions</h1>
+      <p class="byline">By <strong>Dr. Murat Kol</strong> · Department of Mathematics, Oregon State University</p>
+      <p class="lede">A teaching outline for Chapter 6 (the set of fractions; addition and subtraction; multiplication and division). Chapter notes, the MTH 212 activities in a suggested order, built-in virtual manipulatives, and a practice lab.</p>
+    </div>
+  </header>
+<!--cn:bar--><nav class="cnav" aria-label="Course chapters"><div class="cn-side"></div><div class="cn-pills"><a class="home" href="index.html">⌂ All chapters</a><a href="Chapter6-Fractions.html" title="Chapter 6: Fractions" aria-current="page">6</a><a href="Chapter7-Decimals%2C%20Ratio%2C%20Proportion%2C%20and%20Percent.html" title="Chapter 7: Decimals, Ratio, Proportion, and Percent">7</a><a href="Chapter8-Integers.html" title="Chapter 8: Integers">8</a><a href="Chapter9-Rational%20Numbers%2C%20Real%20Numbers%2C%20and%20Algebra.html" title="Chapter 9: Rational Numbers, Real Numbers, and Algebra">9</a><a href="Chapter10-Statistics.html" title="Chapter 10: Statistics">10</a><a href="Chapter11-Probability.html" title="Chapter 11: Probability">11</a><a href="MTH212-Final-Exam-Review.html" title="Final Exam Review">★</a></div><div class="cn-side r"><a href="Chapter7-Decimals%2C%20Ratio%2C%20Proportion%2C%20and%20Percent.html" title="Chapter 7: Decimals, Ratio, Proportion, and Percent"><span>Chapter 7: Decimals, Ratio, Proportion, and Percent</span>→</a></div></nav><!--/cn-->
+
+  <div class="shell">
+    <nav class="pnav" aria-label="Pages">
+      <div class="nav-h">Start here</div>
+      <a href="#overview" data-page="overview">Chapter 6 overview<small>Sequence, big idea, tools</small></a>
+      <div class="nav-h">Chapter notes</div>
+      <a href="#n1" data-page="n1">Notes (1) Introduction to Fractions</a>
+      <a href="#n2" data-page="n2">Notes (2) Adding and Subtracting</a>
+      <a href="#n3" data-page="n3">Notes (3) Multiplying and Dividing</a>
+      <div class="nav-h">Activities</div>
+      <a href="#a61" data-page="a61">6.1 Fraction Refresher and Warm Up</a>
+      <a href="#a62" data-page="a62">6.2 Modeling Addition and Subtraction</a>
+      <a href="#a63" data-page="a63">6.3 Area Model for Multiplication</a>
+      <a href="#a64" data-page="a64">6.4 Modeling Fraction Operations</a>
+      <a href="#a65" data-page="a65">6.5 The Great Divide</a>
+      <a href="#a66" data-page="a66">6.6 Properties of Arithmetic</a>
+      <a href="#a610" data-page="a610">6.10 Extra Modeling Practice<small>Review</small></a>
+      <div class="nav-h">Practice for self-study</div>
+      <a href="#quiz" data-page="quiz">Chapter 6 Self-Study Quiz<small>Questions with detailed solutions</small></a>
+      <a href="#practice" data-page="practice">Chapter 6 Practice Lab<small>New problems every time</small></a>
+    </nav>
+
+    <main id="main">
+
+<!-- ===================== OVERVIEW ===================== -->
+<section class="page" id="pg-overview" aria-labelledby="h-overview">
+  <h2 id="h-overview">Chapter 6 overview</h2>
+  <div class="meta"><span class="tag"><b>Chapter</b> 6</span><span class="tag"><b>Topics</b> The Set of Fractions · Fractions: Addition and Subtraction · Fractions: Multiplication and Division</span></div>
+  <div class="card prose">
+    <p><b>Big idea.</b> A fraction is a single number that names a part of a whole that has been cut into <i>equal-size</i> pieces. Every model in this chapter (pattern blocks, fraction strips, egg cartons, area models and number lines) keeps asking the same two questions: <i>What is the whole?</i> and <i>What size are the pieces?</i> Addition and subtraction need pieces of the same size; multiplication finds a part <i>of</i> a part; division asks “how many?” or “how much?”.</p>
+    <p><b>Why it matters for teachers.</b> Children who learn fraction algorithms without models make predictable errors (adding numerators and denominators, comparing parts of different wholes, “invert and multiply” with no meaning). In MTH 212 we solve problems by <b>modeling first</b>, as a child would, and only then connect the model to the symbols.</p>
+    <p><b>How to use this file.</b> Notes pages explain the content with tools you can project. Each activity page lists the handout’s questions in order; the orange buttons open the matching manipulative already set up. Instructor notes and answers are in the teal “Teaching notes” boxes. For self-study, use the <a href="#quiz">Self-Study Quiz</a> (questions with detailed solutions) and the <a href="#practice">Practice Lab</a>.</p>
+  </div>
+  <div class="card">
+    <h3>Suggested sequence for Chapter 6</h3>
+    <div class="tbl"><table>
+      
+      <thead><tr><th scope="col">Step</th><th scope="col">Activities and discussions</th><th scope="col">In this file</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Activity 6.1 Fraction Refresher and Warm Up · Activity 6.2 Modeling Fraction Addition and Subtraction</td><td><a href="#n1">Notes (1)</a> · <a href="#a61">6.1</a> · <a href="#n2">Notes (2)</a> · <a href="#a62">6.2</a></td></tr>
+        <tr><td>2</td><td>Activity 6.2 (continued) · Activity 6.3 The Area Model for Multiplying Fractions</td><td><a href="#a62">6.2</a> · <a href="#n3">Notes (3)</a> · <a href="#a63">6.3</a></td></tr>
+        <tr><td>3</td><td>Activity 6.4 Modeling Fraction Operations · Activity 6.5 The Great Divide (begin)</td><td><a href="#a64">6.4</a> · <a href="#a65">6.5</a></td></tr>
+        <tr><td>4</td><td>Activity 6.5 (continued) · Activity 6.6 Using Properties of Arithmetic for Fraction Operations · (Activity 7.1 begins)</td><td><a href="#a65">6.5</a> · <a href="#a66">6.6</a></td></tr>
+        <tr><td>5</td><td>Perusall discussion: Measurement and Fair-Sharing Models for Dividing Fractions</td><td><a href="#n3">Notes (3)</a> · <a href="#a65">6.5</a></td></tr>
+        <tr><td>6</td><td>Canvas discussion: Fraction Operations: Models, Meaning, and Why the Algorithms Work</td><td><a href="#n2">Notes (2)</a> · <a href="#n3">Notes (3)</a></td></tr>
+        <tr><td>7</td><td>Review: Activity 6.10 Extra Fraction Modeling Practice</td><td><a href="#a610">6.10</a></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="card">
+    <h3>Virtual manipulatives in this file</h3>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Where</th></tr></thead>
+      <tbody>
+        <tr><td>Pattern blocks</td><td>Change which block is the whole (or ⅔, 4⁄3, ¾); build with blocks and read their value; show one whole.</td><td><a href="#a61">6.1</a></td></tr>
+        <tr><td>Fraction wall</td><td>Fraction bars from halves to twentieths; equal lengths line up to show equivalent fractions and order.</td><td><a href="#n1">Notes (1)</a> · <a href="#a61">6.1</a></td></tr>
+        <tr><td>Same whole?</td><td>The child’s pictures from Activity 6.1 next to correct same-whole pictures.</td><td><a href="#a61">6.1</a></td></tr>
+        <tr><td>Egg carton</td><td>A carton cut into halves, thirds, fourths, sixths or twelfths, with two colors.</td><td><a href="#a62">6.2</a></td></tr>
+        <tr><td>Fraction strips: add and take away</td><td>Step-by-step strip models: re-cut to common pieces, join, regroup, exchange a whole, take away.</td><td><a href="#n2">Notes (2)</a> · <a href="#a62">6.2</a></td></tr>
+        <tr><td>Area model (paper folding)</td><td>Fold a unit square both ways and count the double-shaded pieces.</td><td><a href="#n3">Notes (3)</a> · <a href="#a63">6.3</a></td></tr>
+        <tr><td>Number line operations</td><td>Measurement division with jumps and a fractional last jump; fraction of an amount; find the whole; add; subtract.</td><td><a href="#n3">Notes (3)</a> · <a href="#a64">6.4</a> · <a href="#a65">6.5</a> · <a href="#a610">6.10</a></td></tr>
+        <tr><td>Distributive rectangle</td><td>Splits a mixed number into whole and fraction parts to multiply mentally.</td><td><a href="#a66">6.6</a></td></tr>
+      </tbody>
+    </table></div>
+    <p class="ext">Also explore: <a href="https://phet.colorado.edu/en/simulations/fractions-intro" target="_blank" rel="noopener">PhET Fractions: Intro</a> · <a href="https://phet.colorado.edu/en/simulations/build-a-fraction" target="_blank" rel="noopener">PhET Build a Fraction</a> · <a href="https://phet.colorado.edu/en/simulations/fractions-equality" target="_blank" rel="noopener">PhET Fractions: Equality</a> · <a href="https://phet.colorado.edu/en/simulations/fractions-mixed-numbers" target="_blank" rel="noopener">PhET Mixed Numbers</a> · <a href="https://phet.colorado.edu/en/simulations/fraction-matcher" target="_blank" rel="noopener">PhET Fraction Matcher</a> · <a href="https://polypad.amplify.com/p#fraction-bars" target="_blank" rel="noopener">Polypad fraction bars</a> · <a href="https://polypad.amplify.com/p#fraction-circles" target="_blank" rel="noopener">Polypad fraction circles</a> · <a href="http://nlvm.usu.edu/en/nav/frames_asid_102_g_2_t_1.html" target="_blank" rel="noopener">NLVM fraction tools</a></p>
+  </div>
+  <details class="teach">
+    <summary>Teaching notes: the chapter as a whole</summary>
+    <div><ul>
+      <li>Hold students to the “child who has not learned algorithms” rule in Activities 6.2–6.5 and 6.10: the final answer must be read from the model (for example, 4/8 if the model shows 4 of 8 pieces), with the number sentence written afterwards.</li>
+      <li>The protocols in the handouts (Private Reasoning Time, Listen and Compare, Interpret and Compare) are built in: each activity page gives the timing from the instructor notes.</li>
+      <li>Recurring vocabulary: <i>unit/whole</i>, <i>equal-size pieces</i>, <i>minuend/subtrahend</i>, <i>dividend/divisor</i>, “How many…?” versus “How much…?”.</li>
+    </ul></div>
+  </details>
+</section>
+
+<!-- ===================== NOTES 1 ===================== -->
+<section class="page" id="pg-n1" aria-labelledby="h-n1" hidden>
+  <h2 id="h-n1">Chapter 6 Notes (1): Introduction to Fractions</h2>
+  <div class="meta"><span class="tag"><b>Topic</b> The Set of Fractions</span><span class="tag"><b>Leads to</b> Activity 6.1</span></div>
+  <div class="card prose">
+    <div class="defn"><b>Formal definition.</b> A <b>fraction</b> is a number that can be represented by an ordered pair of whole numbers written <span class="mono">a/b</span> (or <span class="fr"><b>a</b><b>b</b></span> ), where b ≠ 0. The set of fractions is F = { a/b | a and b are whole numbers and b ≠ 0 }.</div>
+    <div class="defn"><b>Unit fraction.</b> A fraction of the form <span class="fr"><b>1</b><b>b</b></span>, where b is a whole number not equal to 0: one of b equal-size pieces of the whole.</div>
+    <p>In this course the word “fraction” is reserved for <b>non-negative</b> ratios of whole numbers (that is, zero or positive), as do most elementary curricula and the Common Core State Standards. Negative ratios such as −<span class="fr"><b>2</b><b>5</b></span> are <i>rational numbers</i> (Chapter 9).</p>
+    <ul>
+      <li><b>Numerator</b> a: how many pieces we have. <b>Denominator</b> b: how many equal pieces make one whole (the size of each piece).</li>
+      <li><b>Models:</b> region (area) models such as pattern blocks and circles; <b>fraction strips</b> (length); set models (egg cartons); the number line.</li>
+      <li><b>Equivalent fractions</b> name the same number: <span class="fr"><b>1</b><b>2</b></span> = <span class="fr"><b>2</b><b>4</b></span> = <span class="fr"><b>3</b><b>6</b></span>. A fraction is in <b>simplest form (lowest terms)</b> when a and b have no common factor other than 1.</li>
+      <li><b>Improper fractions</b> have a ≥ b (such as <span class="fr"><b>7</b><b>4</b></span>); a <b>mixed number</b> writes such a number as a whole number plus a fraction: <span class="mx">1<span class="fr"><b>3</b><b>4</b></span></span>.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Fraction wall <span class="wk o">manipulative</span></h3>
+    <p class="help">Locate <span class="fr"><b>1</b><b>2</b></span>, <span class="fr"><b>2</b><b>3</b></span>, <span class="fr"><b>3</b><b>4</b></span> and <span class="fr"><b>5</b><b>6</b></span> on the wall the way you would mark them on a number line. Which fractions line up with <span class="fr"><b>2</b><b>3</b></span>? Click pieces to shade.</p>
+    <div id="w-wall"></div>
+    <div class="row"><button type="button" class="go" data-w="w-wall" data-set='{"show":["1/2","2/4","3/6","4/8","5/10","6/12"]}'>Show all names for ½</button><button type="button" class="go" data-w="w-wall" data-set='{"show":["2/3","4/6","8/12"]}'>Names for ⅔</button><button type="button" class="go" data-w="w-wall" data-set='{"show":["1/2","2/3","3/4","5/6"]}'>Order ½, ⅔, ¾, ⅚</button></div>
+  </div>
+  <div class="card prose">
+    <h3>Theorems and properties</h3>
+    <div class="defn"><b>Theorem 6.1 (simplifying fractions).</b> Let <span class="fr"><b>a</b><b>b</b></span> be any fraction and n a nonzero whole number. Then <span class="fr"><b>a</b><b>b</b></span> = <span class="fr"><b>an</b><b>bn</b></span>.</div>
+    <div class="ex">Example: <span class="fr"><b>12</b><b>18</b></span> = <span class="fr"><b>2 · 6</b><b>3 · 6</b></span> = <span class="fr"><b>2</b><b>3</b></span> (divide by GCF(12, 18) = 6). And <span class="fr"><b>3</b><b>5</b></span> = <span class="fr"><b>15</b><b>25</b></span> (multiply by 5).</div>
+    <div class="defn"><b>Definition 6.2 (fraction equality).</b> <span class="fr"><b>a</b><b>b</b></span> = <span class="fr"><b>c</b><b>d</b></span> if and only if ad = bc.</div>
+    <div class="ex">Example: <span class="fr"><b>9</b><b>12</b></span> = <span class="fr"><b>15</b><b>20</b></span> because 9 · 20 = 180 = 12 · 15.</div>
+    <div class="defn"><b>Theorem 6.2 (cross-multiplication of fraction inequality).</b> <span class="fr"><b>a</b><b>b</b></span> &lt; <span class="fr"><b>c</b><b>d</b></span> if and only if ad &lt; bc.</div>
+    <div class="ex">Example: <span class="fr"><b>5</b><b>8</b></span> &lt; <span class="fr"><b>7</b><b>11</b></span> because 5 · 11 = 55 &lt; 56 = 8 · 7.</div>
+    <div class="defn"><b>Density property.</b> Between any two different fractions there is another fraction. For example, between <span class="fr"><b>3</b><b>5</b></span> and <span class="fr"><b>2</b><b>3</b></span> is their average <span class="fr"><b>19</b><b>30</b></span>; another is <span class="fr"><b>5</b><b>8</b></span> (add the numerators and the denominators).</div>
+    <p><b>Reasoning strategies for comparing</b> (Activity 6.1, Part 2): same denominators (compare numerators); same numerators (fewer pieces means larger pieces); benchmarks such as ½ and 1; distance from 1 measured in <i>size</i>, not number of pieces.</p>
+  </div>
+  <div class="card"><h3>Check yourself: fraction or not?</h3><div id="w-isfrac"></div></div>
+  <div class="card"><h3>Check yourself: compare</h3><div id="w-cmp"></div></div>
+  <details class="teach">
+    <summary>Teaching notes: Notes (1)</summary>
+    <div><ul>
+      <li>“Non-negative means zero or positive.” Examples of fractions not written in fraction form: 0.75, 6, 0, 2⅓. Not fractions: −2/5, 5/0, √2.</li>
+      <li>On the number line, mark <span class="fr"><b>1</b><b>4</b></span>, <span class="fr"><b>3</b><b>4</b></span>, <span class="fr"><b>5</b><b>4</b></span> and <span class="fr"><b>2</b><b>3</b></span> by first marking the unit and then cutting it into equal pieces; ask where <span class="fr"><b>4</b><b>4</b></span> is.</li>
+    </ul></div>
+  </details>
+</section>
+
+<!-- ===================== NOTES 2 ===================== -->
+<section class="page" id="pg-n2" aria-labelledby="h-n2" hidden>
+  <h2 id="h-n2">Chapter 6 Notes (2): Addition and Subtraction of Fractions</h2>
+  <div class="meta"><span class="tag"><b>Topic</b> Fractions: Addition and Subtraction</span><span class="tag"><b>Leads to</b> Activity 6.2</span></div>
+  <div class="card prose">
+    <div class="defn"><b>Definition (addition with common denominators).</b> Let <span class="fr"><b>a</b><b>b</b></span> and <span class="fr"><b>c</b><b>b</b></span> be any fractions. Then <span class="fr"><b>a</b><b>b</b></span> + <span class="fr"><b>c</b><b>b</b></span> = <span class="fr"><b>a + c</b><b>b</b></span>.</div>
+    <p>This matches whole-number addition: 3 sixths + 2 sixths = 5 sixths, just as 3 apples + 2 apples = 5 apples. Since any two fractions can be rewritten with a common denominator, this definition lets us add any fractions.</p>
+    <div class="defn"><b>Theorem (unlike denominators).</b> <span class="fr"><b>a</b><b>b</b></span> + <span class="fr"><b>c</b><b>d</b></span> = <span class="fr"><b>ad + bc</b><b>bd</b></span>.</div>
+    <div class="defn"><b>Definition (subtraction with common denominators).</b> <span class="fr"><b>a</b><b>b</b></span> − <span class="fr"><b>c</b><b>b</b></span> = <span class="fr"><b>a − c</b><b>b</b></span>, provided a ≥ c. <b>Theorem:</b> <span class="fr"><b>a</b><b>b</b></span> − <span class="fr"><b>c</b><b>d</b></span> = <span class="fr"><b>ad − bc</b><b>bd</b></span> when ad ≥ bc.</div>
+    <p><b>Why the condition a ≥ c?</b> Fractions are non-negative, so a − c must be a whole number. (Negative results wait for the integers and rational numbers.)</p>
+    <p><b>Properties.</b> Fraction addition is closed, commutative and associative, and 0 is the additive identity, just as for whole numbers.</p>
+  </div>
+  <div class="card">
+    <h3>Modeling example: re-cut, then count <span class="wk o">manipulative</span></h3>
+    <p class="help">Step through the model. The re-cutting step is the common denominator, seen in the model.</p>
+    <div id="w-strip"></div>
+    <div class="row"><button type="button" class="go" data-w="w-strip" data-set='{"a":"1/2","b":"1/3","op":"+"}'>½ + ⅓</button><button type="button" class="go" data-w="w-strip" data-set='{"a":"3/4","b":"2/3","op":"+"}'>¾ + ⅔ (regroup)</button><button type="button" class="go" data-w="w-strip" data-set='{"a":"5/6","b":"1/4","op":"-"}'>⅚ − ¼</button><button type="button" class="go" data-w="w-strip" data-set='{"a":"3 1/4","b":"1 2/3","op":"-"}'>3¼ − 1⅔ (exchange)</button></div>
+  </div>
+  <details class="teach">
+    <summary>Teaching notes: Notes (2)</summary>
+    <div><ul>
+      <li>Ask what the common denominator <i>looks like</i> in the model: every piece of both fractions re-cut into the same size.</li>
+      <li>For subtraction we use the take-away approach: model only the minuend, then remove the subtrahend.</li>
+    </ul></div>
+  </details>
+</section>
+
+<!-- ===================== NOTES 3 ===================== -->
+<section class="page" id="pg-n3" aria-labelledby="h-n3" hidden>
+  <h2 id="h-n3">Chapter 6 Notes (3): Multiplication and Division of Fractions</h2>
+  <div class="meta"><span class="tag"><b>Topic</b> Fractions: Multiplication and Division</span><span class="tag"><b>Leads to</b> Activities 6.3–6.5</span></div>
+  <div class="card prose">
+    <div class="defn"><b>Definition (multiplication).</b> <span class="fr"><b>a</b><b>b</b></span> × <span class="fr"><b>c</b><b>d</b></span> = <span class="fr"><b>ac</b><b>bd</b></span>.</div>
+    <p>Models connect this computation to its meaning. For <span class="fr"><b>1</b><b>2</b></span> × <span class="fr"><b>3</b><b>4</b></span>, think “½ <i>of</i> ¾”: shade ¾ of a unit square one way, then take ½ of it the other way. The double-shaded part is 3 of the 8 equal pieces: <span class="fr"><b>3</b><b>8</b></span>.</p>
+  </div>
+  <div class="card">
+    <h3>Area model <span class="wk o">manipulative</span></h3>
+    <div id="w-area"></div>
+    <div class="row"><button type="button" class="go" data-w="w-area" data-set='{"a":"3/4","b":"1/2"}'>½ of ¾</button><button type="button" class="go" data-w="w-area" data-set='{"a":"2/3","b":"4/5"}'>⅔ × ⅘</button><button type="button" class="go" data-w="w-area" data-set='{"a":"1 1/2","b":"2/3"}'>1½ × ⅔</button></div>
+  </div>
+  <div class="card prose">
+    <div class="defn"><b>Multiplicative inverse property (new).</b> For every nonzero fraction <span class="fr"><b>a</b><b>b</b></span> there is a unique fraction <span class="fr"><b>b</b><b>a</b></span> with <span class="fr"><b>a</b><b>b</b></span> × <span class="fr"><b>b</b><b>a</b></span> = 1. The other properties (closure, commutative, associative, identity 1, distributive over addition and subtraction) are the same as for whole numbers.</div>
+    <div class="defn"><b>Division with common denominators.</b> <span class="fr"><b>a</b><b>b</b></span> ÷ <span class="fr"><b>c</b><b>b</b></span> = <span class="fr"><b>a</b><b>c</b></span> (c ≠ 0): count how many c-pieces fit in a pieces.</div>
+    <p>Because the standard algorithm is hard to connect to a picture, we first interpret each division as one of two questions (measurement division):</p>
+    <ul>
+      <li><b>“How many…?”</b> when the dividend is greater than the divisor. Example: 3 ÷ <span class="fr"><b>3</b><b>4</b></span>: <i>How many ¾’s are in 3?</i> Four.</li>
+      <li><b>“How much…?”</b> when the dividend is less than the divisor. Example: <span class="fr"><b>1</b><b>2</b></span> ÷ <span class="fr"><b>3</b><b>4</b></span>: <i>How much of ¾ is ½?</i> Two-thirds of it.</li>
+    </ul>
+    <div class="defn"><b>Standard algorithm.</b> <span class="fr"><b>a</b><b>b</b></span> ÷ <span class="fr"><b>c</b><b>d</b></span> = <span class="fr"><b>a</b><b>b</b></span> × <span class="fr"><b>d</b><b>c</b></span> (b, c, d ≠ 0). Why: with a common denominator, <span class="fr"><b>a</b><b>b</b></span> ÷ <span class="fr"><b>c</b><b>d</b></span> = <span class="fr"><b>ad</b><b>bd</b></span> ÷ <span class="fr"><b>bc</b><b>bd</b></span> = <span class="fr"><b>ad</b><b>bc</b></span>.</div>
+    <p>A third view is the <b>missing-factor</b> approach: <span class="fr"><b>a</b><b>b</b></span> ÷ <span class="fr"><b>c</b><b>d</b></span> = <span class="fr"><b>e</b><b>f</b></span> if and only if <span class="fr"><b>c</b><b>d</b></span> × <span class="fr"><b>e</b><b>f</b></span> = <span class="fr"><b>a</b><b>b</b></span>; it is what lets us “find the whole” (Activity 6.5 #6) and do fair-sharing division (Activity 6.4 #10).</p>
+  </div>
+  <div class="card">
+    <h3>Number line division <span class="wk o">manipulative</span></h3>
+    <div id="w-nl"></div>
+    <div class="row"><button type="button" class="go" data-w="w-nl" data-set='{"mode":"div","a":"3","b":"3/4"}'>How many ¾’s in 3?</button><button type="button" class="go" data-w="w-nl" data-set='{"mode":"div","a":"1/2","b":"3/4"}'>How much of ¾ is ½?</button><button type="button" class="go" data-w="w-nl" data-set='{"mode":"div","a":"2 1/2","b":"2/3"}'>2½ ÷ ⅔</button></div>
+  </div>
+  <div class="card"><h3>Check yourself: which question?</h3><div id="w-hmhm"></div></div>
+  <details class="teach">
+    <summary>Teaching notes: Notes (3) and Perusall discussion 1</summary>
+    <div><ul>
+      <li>The Perusall reading contrasts the <b>measurement</b> model (how many groups of the divisor) with the <b>fair-sharing</b> (partitive) model (how much in one group). Activity 6.4 #10 (cheese shared among 3 pans) is sharing; #7–#9 are measurement.</li>
+      <li>Insist that the leftover in a measurement division is reported as a part <i>of the divisor</i> (“⅔ of a jump”), not in the original units.</li>
+    </ul></div>
+  </details>
+</section>
+
+<!-- ===================== ACTIVITY 6.1 ===================== -->
+<section class="page" id="pg-a61" hidden aria-labelledby="h-a61">
+  <h2 id="h-a61">Activity 6.1: Fraction Refresher and Warm Up</h2>
+  <div class="meta"><span class="tag"><b>Notes</b> Notes (1)</span><span class="tag"><b>Manipulatives</b> pattern blocks, fraction wall</span></div>
+  <div class="card prose">
+    <p><b>Part 1: Pattern blocks as parts of a whole.</b></p>
+    <ol class="qlist">
+      <li>If the hexagon represents 1, what shape(s) represent 1/3? 1/2? 1/6? Show how you know. <button type="button" class="go" data-w="w-pb" data-set='{"pre":"h1"}'>Hexagon = 1</button></li>
+      <li>If the hexagon represents 2/3, what shape(s) represent 1? <button type="button" class="go" data-w="w-pb" data-set='{"pre":"h23","whole":true}'>Hexagon = ⅔</button></li>
+      <li>If two hexagons together represent 4/3, what shape(s) represent 1? <button type="button" class="go" data-w="w-pb" data-set='{"pre":"hh43","whole":true}'>Two hexagons = 4⁄3</button></li>
+      <li>If the trapezoid represents 3/4 of a whole: a. What does one whole look like? b. What part of the same whole is the rhombus? <button type="button" class="go" data-w="w-pb" data-set='{"pre":"t34","tray":["rh"],"whole":true}'>Trapezoid = ¾</button></li>
+    </ol>
+  </div>
+  <div class="card"><h3>Pattern blocks <span class="wk o">manipulative</span></h3><div id="w-pb"></div></div>
+  <div class="card prose">
+    <p><b>Part 2: Student thinking.</b> Address the student’s specific misperception; do not just give a correct solution.</p>
+    <ol class="qlist">
+      <li>“I can multiply the top and bottom by the same number: <span class="fr"><b>2</b><b>3</b></span> = <span class="fr"><b>2 × 5</b><b>3 × 5</b></span> = <span class="fr"><b>10</b><b>15</b></span>. So I can also add the same thing: <span class="fr"><b>2</b><b>3</b></span> = <span class="fr"><b>2 + 5</b><b>3 + 5</b></span> = <span class="fr"><b>7</b><b>8</b></span>.” a. What general procedure does the student believe works? b. How would you show the example is not correct? c. Why does one work and not the other? <button type="button" class="go" data-w="w-wall2" data-set='{"show":["2/3","10/15"],"rows":[3,5,8,15]}'>Compare ⅔, 10⁄15</button> <button type="button" class="go" data-w="w-wall2" data-set='{"show":["2/3","7/8"],"rows":[3,5,8,15]}'>Compare ⅔, ⅞</button></li>
+      <li>A child draws 1/3 of a large rectangle and 1/2 of a small one and says “1/3 is bigger than 1/2.” What concept is missing? <button type="button" class="go" data-w="w-same" data-set='{"mode":"child"}'>The child’s picture</button> <button type="button" class="go" data-w="w-same" data-set='{"mode":"same"}'>Same-size wholes</button></li>
+      <li>“5/6 is bigger than 13/15 because 5/6 is just 1 away from 6/6, but 13/15 is 2 away from 1.” Is the reasoning correct? <button type="button" class="go" data-w="w-wall2" data-set='{"show":["5/6","13/15"],"rows":[6,15]}'>Show ⅚ and 13⁄15</button></li>
+      <li>“13/20 is smaller than 17/32 because 13 &lt; 17 and 20 &lt; 32.” a. Is the reasoning correct? b. How could the student use 1/2 to check? <button type="button" class="go" data-w="w-wall2" data-set='{"show":["13/20","10/20"],"rows":[2,20,32]}'>13⁄20 against ½</button></li>
+      <li>“1/2 + 1/3 = 2/5. My picture shows that this works.” What key concept is missing? <button type="button" class="go" data-w="w-same" data-set='{"mode":"add"}'>The student’s picture</button> <button type="button" class="go" data-w="w-same" data-set='{"mode":"addfix"}'>On one whole</button></li>
+    </ol>
+  </div>
+  <div class="card"><h3>Same whole? <span class="wk o">manipulative</span></h3><div id="w-same"></div></div>
+  <div class="card"><h3>Fraction wall for Part 2 <span class="wk o">manipulative</span></h3><div id="w-wall2"></div></div>
+  <details class="teach">
+    <summary>Teaching notes and answers: Activity 6.1</summary>
+    <div><ul>
+      <li><b>Procedure:</b> 5 minutes Private Reasoning Time on Part 1 #1–2, then Listen and Compare (1 minute each, clockwise from the blue person, no discussion until all have shared). Groups finish Part 1 together; fast groups start Part 2. Materials: pattern blocks (hexagon, rhombus, trapezoid, square, triangle).</li>
+      <li>Part 1: #1 ⅓ = rhombus, ½ = trapezoid (or 3 triangles, or rhombus + triangle), ⅙ = triangle. #2 1 = hexagon + trapezoid (9 triangles). #3 1 = hexagon + trapezoid again (12 triangles = 4⁄3, so 3 triangles = ⅓). #4 one whole = trapezoid + triangle; the rhombus is 2⁄4 = ½.</li>
+      <li>Part 2 #1: the student generalizes “do the same thing to top and bottom” to addition. Multiplying by 5/5 multiplies by 1 (Theorem 6.1: each piece is cut into 5); adding 5 to both changes the number: ⅞ &gt; ⅔.</li>
+      <li>#2 (key idea): compare parts of the <b>same whole</b>. #3: conclusion wrong and reasoning wrong: “1 away” and “2 away” count pieces of different sizes; ⅙ = 2.5⁄15 &gt; 2⁄15, so 13⁄15 is closer to 1 and larger. #4: the reasoning is wrong (a fraction is one number, not two). Both exceed ½, but 13⁄20 exceeds it by 3⁄20, 17⁄32 by 1⁄32; 13⁄20 is larger.</li>
+      <li>#5: the parts are not equal-size parts of one whole; note the “sum” 2/5 is smaller than the addend ½. Steer any common-denominator discussion toward what it means in the model: combine pieces of the same kind.</li>
+    </ul></div>
+  </details>
+</section>
+
+<!-- ===================== ACTIVITY 6.2 ===================== -->
+<section class="page" id="pg-a62" hidden aria-labelledby="h-a62">
+  <h2 id="h-a62">Activity 6.2: Modeling Fraction Addition and Subtraction</h2>
+  <div class="meta"><span class="tag"><b>Notes</b> Notes (2)</span><span class="tag"><b>Manipulatives</b> egg carton, fraction strips</span></div>
+  <div class="card prose">
+    <p><b>1.</b> Solve by <b>modeling</b>, as a child who has not learned symbolic work would. Choose a different model for each (pattern blocks, egg cartons, a number line, fraction strips, a clock, pictures of objects) and explain every step.</p>
+    <ol class="qlist" type="a">
+      <li>Emma ate <span class="fr"><b>1</b><b>3</b></span> of a coffee cake for breakfast and another <span class="fr"><b>1</b><b>6</b></span> later. How much did she eat altogether? <button type="button" class="go" data-w="w-egg" data-set='{"parts":6,"orange":[0,1,2,3],"blue":[4,5]}'>Egg carton</button> <button type="button" class="go" data-w="w-strip2" data-set='{"a":"1/3","b":"1/6","op":"+"}'>Strips</button></li>
+      <li>Heather baked 3 pies. She ate <span class="fr"><b>1</b><b>6</b></span> of one; during class <span class="mx">1<span class="fr"><b>1</b><b>2</b></span></span> pies were eaten. How much pie was left? <button type="button" class="go" data-w="w-strip2" data-set='{"a":"3","b":"1/6","op":"-"}'>3 − ⅙</button> <button type="button" class="go" data-w="w-strip2" data-set='{"a":"2 5/6","b":"1 1/2","op":"-"}'>then 2⅚ − 1½</button></li>
+      <li>A juice bottle is <span class="fr"><b>3</b><b>4</b></span> apple juice and <span class="fr"><b>1</b><b>6</b></span> cherry juice; the rest is water. What fraction is juice? <button type="button" class="go" data-w="w-egg" data-set='{"parts":12,"orange":[0,1,2,3,4,5,6,7,8],"blue":[9,10]}'>Egg carton</button> <button type="button" class="go" data-w="w-strip2" data-set='{"a":"3/4","b":"1/6","op":"+"}'>Strips</button></li>
+      <li>Sandy has <span class="mx">4<span class="fr"><b>1</b><b>5</b></span></span> packages of clay and uses <span class="mx">1<span class="fr"><b>3</b><b>5</b></span></span>. How much is left? <button type="button" class="go" data-w="w-strip2" data-set='{"a":"4 1/5","b":"1 3/5","op":"-"}'>Strips (take away)</button></li>
+    </ol>
+    <p>Compare models with your group: was your model the best choice? Would a different one have been easier?</p>
+    <ol class="qlist" start="2">
+      <li>Redo 1a–1d with an equation: find a common denominator and use a standard algorithm.</li>
+      <li>Compare 1a and 2a. How could the model help a student see why <span class="fr"><b>1</b><b>3</b></span> + <span class="fr"><b>1</b><b>6</b></span> ≠ <span class="fr"><b>1 + 1</b><b>3 + 6</b></span> = <span class="fr"><b>2</b><b>9</b></span>?</li>
+      <li>Compare 1d and 2d. Did you convert to improper fractions? Find another way after comparing to the model.</li>
+      <li>Use fraction strips (each strip = 1 whole) and take-away to model <span class="mx">4<span class="fr"><b>3</b><b>5</b></span></span> − <span class="mx">2<span class="fr"><b>1</b><b>5</b></span></span>. <button type="button" class="go" data-w="w-strip2" data-set='{"a":"4 3/5","b":"2 1/5","op":"-"}'>Model #5</button></li>
+      <li>Repeat with <span class="mx">4<span class="fr"><b>2</b><b>5</b></span></span> − <span class="mx">2<span class="fr"><b>3</b><b>5</b></span></span>. How is it different from #5? <button type="button" class="go" data-w="w-strip2" data-set='{"a":"4 2/5","b":"2 3/5","op":"-"}'>Model #6</button></li>
+      <li>Use the exchange idea (one whole for <span class="fr"><b>5</b><b>5</b></span>) without converting the whole minuend: <span class="quick"><button type="button" class="go" data-w="w-strip2" data-set='{"a":"21 7/12","b":"14 11/12","op":"-"}'>21 7⁄12 − 14 11⁄12</button><button type="button" class="go" data-w="w-strip2" data-set='{"a":"14 17/30","b":"9 23/30","op":"-"}'>14 17⁄30 − 9 23⁄30</button><button type="button" class="go" data-w="w-strip2" data-set='{"a":"104 1/7","b":"83 3/4","op":"-"}'>104 1⁄7 − 83 ¾</button></span></li>
+    </ol>
+  </div>
+  <div class="card"><h3>Egg carton <span class="wk o">manipulative</span></h3><div id="w-egg"></div></div>
+  <div class="card"><h3>Fraction strips: add and take away <span class="wk o">manipulative</span></h3><div id="w-strip2"></div></div>
+  <details class="teach">
+    <summary>Teaching notes and answers: Activity 6.2</summary>
+    <div><ul>
+      <li><b>Procedure:</b> 10 minutes PRT (at least #1a), then Interpret and Compare (pass right; 1 minute read, 1 minute interpret, 30 seconds response) or Listen and Compare with each person sharing another’s work. Whole-class discussion: why is an egg carton useful? (It splits into halves, thirds, fourths, sixths and twelfths.) Show 2/3, 3/4, 2/6 by drawing divisions, not by writing equivalent fractions.</li>
+      <li>Look for: symbolic or equivalent-fraction work in #1; missing explanation of the setup; an answer that does not match the model exactly (a model showing 4 of 8 pieces gives 4/8).</li>
+      <li>Answers: 1a ½ (3⁄6 of the cake); 1b 1⅓ pies (3 − ⅙ − 1½ = 1⅓); 1c ¹¹⁄₁₂ juice; 1d 2⅗ packages. #5 2⅖. #6 1⅘ (needs an exchange). #7: 6⅔ (6 ⁸⁄₁₂), 4⅘ (4 ²⁴⁄₃₀), 20 ¹¹⁄₂₈.</li>
+      <li>#4 approaches to compare: take away 1 whole then exchange; exchange first (3 6⁄5 − 1 3⁄5); subtract wholes then exchange; equal additions (add ⅖ to both: 4⅗ − 2 = 2⅗).</li>
+    </ul></div>
+  </details>
+</section>
+
+<!-- ===================== ACTIVITY 6.3 ===================== -->
+<section class="page" id="pg-a63" hidden aria-labelledby="h-a63">
+  <h2 id="h-a63">Activity 6.3: Area Model for Fraction Multiplication</h2>
+  <div class="meta"><span class="tag"><b>Notes</b> Notes (3)</span><span class="tag"><b>Manipulative</b> paper folding (area model)</span></div>
+  <div class="card prose">
+    <p>Pretend you do <b>not</b> know how to multiply fractions: no “multiply the numerators and the denominators” anywhere in this activity.</p>
+    <ol class="qlist">
+      <li>A square of paper has sides of 1 unit. What is its area? <button type="button" class="go" data-w="w-area2" data-set='{"a":"1/2","b":"1/2","step":0}'>Unit square</button></li>
+      <li>Fold to make a ½-by-½ square and shade it. Unfold: using equal-size pieces of the whole, what is its area? <button type="button" class="go" data-w="w-area2" data-set='{"a":"1/2","b":"1/2","step":0}'>Fold ½ × ½</button></li>
+      <li>Fold a new square to make a rectangle with L = ¼ and W = ⅓. What is its area? <button type="button" class="go" data-w="w-area2" data-set='{"a":"1/4","b":"1/3","step":0}'>Fold ¼ × ⅓</button></li>
+      <li>Making the connection: fill in L × W = A for #2 and #3 and explain in general how we know multiplication matches these models.</li>
+      <li>a. Solve by modeling: area of a ⅔-by-⅘ rectangle. b. Check with a multiplication algorithm. <button type="button" class="go" data-w="w-area2" data-set='{"a":"2/3","b":"4/5","step":0}'>Fold ⅔ × ⅘</button></li>
+      <li>Danica’s brownies: ⅔ of the pan came to school and the class ate ¾ of what was brought. a. Cut the pan into thirds and shade what she brought. b. Cut into fourths the other way and shade what the class ate. c. What fraction of the whole pan was eaten? d. Explain the multiplication problem you solved. e. Why is it “¾ of ⅔”? <button type="button" class="go" data-w="w-area2" data-set='{"a":"2/3","b":"3/4","step":0,"story":{"s1":"Cut the pan into 3 equal columns (thirds) and lightly shade the 2 thirds Danica brought to school.","s2":"Cut the pan the other way into 4 equal rows (fourths). The class ate 3 of the 4 rows of what was brought.","s3":"The double-shaded part is what the class ate: 6 of the 12 equal pieces of the original pan."}}'>Brownie pan</button></li>
+    </ol>
+  </div>
+  <div class="card"><h3>Paper folding area model <span class="wk o">manipulative</span></h3><div id="w-area2"></div></div>
+  <details class="teach">
+    <summary>Teaching notes and answers: Activity 6.3</summary>
+    <div><ul>
+      <li><b>Procedure:</b> pencils down, 2 minutes silent reading; 5 minutes PRT on #1–3; free sharing; groups check in before side 2. Materials: 4–5 inch paper squares (3–4 per student), optional grid paper.</li>
+      <li>Watch for “½ × ½ = ¼” as the justification in #2–3. We want: “the shaded region is 1 of 4 (or 1 of 12) equal parts of the whole, so its area is ¼ (¹⁄₁₂).”</li>
+      <li>#4: we are modeling multiplication because L × W = A for rectangles; the dimensions are the factors, the area is the product, found by counting equal parts. Make sure students explain both factors and product: ½ × ½ = ¼; ¼ × ⅓ = ¹⁄₁₂.</li>
+      <li>#5: 8 of 15 pieces, ⅔ × ⅘ = ⁸⁄₁₅. #6c: “6 out of 12 equal parts,” so ⁶⁄₁₂ (not ½ at the child’s level); d: the rectangle is ⅔ by ¾, so area ⅔ × ¾; e: “the class ate ¾ of ⅔ of the pan.”</li>
+    </ul></div>
+  </details>
+</section>
+
+<!-- ===================== ACTIVITY 6.4 ===================== -->
+<section class="page" id="pg-a64" hidden aria-labelledby="h-a64">
+  <h2 id="h-a64">Activity 6.4: Modeling Fraction Operations</h2>
+  <div class="meta"><span class="tag"><b>Notes</b> Notes (2), (3)</span><span class="tag"><b>Manipulative</b> number line operations</span></div>
+  <div class="card prose">
+    <p>For each problem: model (number line, diagram or manipulatives), find the solution from the model only, identify the operation, then write a number sentence such as <span class="fr"><b>1</b><b>2</b></span> ÷ <span class="fr"><b>3</b><b>4</b></span> = <span class="fr"><b>2</b><b>3</b></span>. Work #1–3, #4–6 and #7–9 with private reasoning time; the “pink person” stops the group for discussion.</p>
+    <ol class="qlist">
+      <li>A fence post is set <span class="mx">1<span class="fr"><b>1</b><b>2</b></span></span> ft into the ground and stands 4 ft above ground. How long is the post? <button type="button" class="go" data-w="w-nl2" data-set='{"mode":"add","a":"4","b":"1 1/2"}'>Model</button></li>
+      <li>Heather bought 3 lb of granola; <span class="mx">1<span class="fr"><b>3</b><b>4</b></span></span> lb are left. How much was eaten? <button type="button" class="go" data-w="w-nl2" data-set='{"mode":"sub","a":"3","b":"1 3/4"}'>Model</button></li>
+      <li>Ashley had <span class="fr"><b>3</b><b>8</b></span> of a cake left and ate <span class="fr"><b>3</b><b>4</b></span> of the leftover. How much of the whole cake did she eat? <button type="button" class="go" data-w="w-nl2" data-set='{"mode":"of","a":"3/8","b":"3/4"}'>Model</button></li>
+      <li>Kara has 12 eggs; a batch uses 4. How many batches? <button type="button" class="go" data-w="w-nl2" data-set='{"mode":"div","a":"12","b":"4"}'>Model</button></li>
+      <li>Maria has only 3 eggs. How much of the recipe can she make? <button type="button" class="go" data-w="w-nl2" data-set='{"mode":"div","a":"3","b":"4"}'>Model</button></li>
+      <li>Shelly has 11 eggs and uses them all. How many batches? <button type="button" class="go" data-w="w-nl2" data-set='{"mode":"div","a":"11","b":"4"}'>Model</button></li>
+      <li>¾ cup of birdseed fills a feeder. How many feeders from <span class="mx">4<span class="fr"><b>1</b><b>2</b></span></span> cups? <button type="button" class="go" data-w="w-nl2" data-set='{"mode":"div","a":"4 1/2","b":"3/4"}'>Model</button></li>
+      <li>¾ cup of sugar per batch; I have <span class="mx">5<span class="fr"><b>1</b><b>2</b></span></span> cups. How many batches? <button type="button" class="go" data-w="w-nl2" data-set='{"mode":"div","a":"5 1/2","b":"3/4"}'>Model</button></li>
+      <li>Nicole has only ½ cup of sugar. How much of the recipe in #8? <button type="button" class="go" data-w="w-nl2" data-set='{"mode":"div","a":"1/2","b":"3/4"}'>Model</button></li>
+      <li>Emma used <span class="mx">1<span class="fr"><b>4</b><b>5</b></span></span> lb of cheese for 3 pans. How much per pan? <button type="button" class="go" data-w="w-nl2" data-set='{"mode":"of","a":"1 4/5","b":"1/3"}'>Model (share in 3)</button></li>
+      <li>Rosie watched ⅔ of a <span class="mx">6<span class="fr"><b>1</b><b>2</b></span></span>-minute video. How many minutes? <button type="button" class="go" data-w="w-nl2" data-set='{"mode":"of","a":"6 1/2","b":"2/3"}'>Model</button></li>
+      <li>Ms. Costa has <span class="mx">2<span class="fr"><b>1</b><b>2</b></span></span> bags of clay at 5 lb per bag. How many pounds? <button type="button" class="go" data-w="w-nl2" data-set='{"mode":"of","a":"5","b":"5/2"}'>Model (2½ groups of 5)</button></li>
+      <li>Tani has <span class="mx">2<span class="fr"><b>5</b><b>6</b></span></span> bags of soil and uses ⅓ of a bag. How much is left? <button type="button" class="go" data-w="w-nl2" data-set='{"mode":"sub","a":"2 5/6","b":"1/3"}'>Model</button></li>
+      <li>It is ¾ mile to the store; Nicole ran ⅔ of the way. How far did she run? <button type="button" class="go" data-w="w-nl2" data-set='{"mode":"of","a":"3/4","b":"2/3"}'>Model</button></li>
+      <li>½ can of paint covers ⅔ of a bookcase. How much paint for the whole bookcase? <button type="button" class="go" data-w="w-nl2" data-set='{"mode":"whole","a":"1/2","b":"2/3"}'>Model</button></li>
+    </ol>
+  </div>
+  <div class="card"><h3>Number line operations <span class="wk o">manipulative</span></h3><div id="w-nl2"></div></div>
+  <div class="card"><h3>Check yourself: which operation?</h3><div id="w-op64"></div></div>
+  <details class="teach">
+    <summary>Teaching notes and answers: Activity 6.4</summary>
+    <div><ul>
+      <li>The message: model first, then name the operation. Identifying the operation first is where nonsense answers come from.</li>
+      <li>1. 5½ ft (+). 2. 1¼ lb (−). 3. ⁹⁄₃₂ of the cake (×, ¾ of ⅜). 4. 3 batches (÷). 5. ¾ of a recipe (3 ÷ 4). 6. 2¾ batches. 7. 6 feeders. 8. 7⅓ batches. 9. ⅔ of the recipe. 10. ⅗ lb per pan (÷ 3, sharing). 11. 4⅓ minutes. 12. 12½ lb. 13. 2½ bags. 14. ½ mile (⅔ × ¾). 15. ¾ can (½ ÷ ⅔: ⅔ of the whole is ½, so ⅓ is ¼ and the whole is ¾).</li>
+    </ul></div>
+  </details>
+</section>
+
+<!-- ===================== ACTIVITY 6.5 ===================== -->
+<section class="page" id="pg-a65" hidden aria-labelledby="h-a65">
+  <h2 id="h-a65">Activity 6.5: Fraction Division / The Great Divide</h2>
+  <div class="meta"><span class="tag"><b>Notes</b> Notes (3)</span><span class="tag"><b>Manipulative</b> number line</span></div>
+  <div class="card prose">
+    <p>Draw a number line for every problem. For #1–5 state the question (“How many ½’s are in ¾?” or “How much of ⅔ is ½?”). Answer in complete sentences. No algorithm or calculation work.</p>
+    <ol class="qlist">
+      <li>Tom has <span class="mx">4<span class="fr"><b>3</b><b>4</b></span></span> ft of wire to cut into ½-ft pieces. a. How many pieces? Verify with multiplication. b. What division problem did you solve? c. If he makes only full pieces, how much wire is left? <button type="button" class="go" data-w="w-nl3" data-set='{"mode":"div","a":"4 3/4","b":"1/2"}'>Model #1</button></li>
+      <li>Divide <span class="mx">2<span class="fr"><b>1</b><b>3</b></span></span> ÷ ⅔ on a number line and compare with an algorithm. <button type="button" class="go" data-w="w-nl3" data-set='{"mode":"div","a":"2 1/3","b":"2/3"}'>Model #2</button></li>
+      <li>How many stuffed animals from <span class="mx">3<span class="fr"><b>1</b><b>4</b></span></span> yd if each needs ¾ yd? <button type="button" class="go" data-w="w-nl3" data-set='{"mode":"div","a":"3 1/4","b":"3/4"}'>Model #3</button></li>
+      <li>¾ ÷ ½ <button type="button" class="go" data-w="w-nl3" data-set='{"mode":"div","a":"3/4","b":"1/2"}'>Model #4</button></li>
+      <li>½ ÷ ¾ <button type="button" class="go" data-w="w-nl3" data-set='{"mode":"div","a":"1/2","b":"3/4"}'>Model #5</button></li>
+      <li>Asa’s rope is ¾ of its original length. It is 5 ft now. What was the original length? Check with multiplication. <button type="button" class="go" data-w="w-nl3" data-set='{"mode":"whole","a":"5","b":"3/4"}'>Model #6</button></li>
+      <li>Patti wants ¾ of a board that is ½ yd long. Without changing units, how long is her piece? <button type="button" class="go" data-w="w-nl3" data-set='{"mode":"of","a":"1/2","b":"3/4"}'>Model #7</button></li>
+    </ol>
+  </div>
+  <div class="card"><h3>Number line division <span class="wk o">manipulative</span></h3><div id="w-nl3"></div></div>
+  <details class="teach">
+    <summary>Teaching notes and answers: Activity 6.5</summary>
+    <div><ul>
+      <li><b>Procedure:</b> 5 minutes PRT; find each solution on the number line; no algorithm; for #1–5 state the “how much” or “how many” question.</li>
+      <li>1a. 9 full pieces (9½ halves fit): 9½ × ½ = 4¾. b. 4¾ ÷ ½ = 9½. c. ¼ ft left (half of a piece). 2. How many ⅔’s are in 2⅓? 3½. 3. How many ¾’s are in 3¼? 4⅓ (4 full animals, ⅓ of another). 4. How many ½’s in ¾? 1½. 5. How much of ¾ is ½? ⅔.</li>
+      <li>6. 5 ft is 3 of 4 equal parts, so one part is 1⅔ ft and the rope was 6⅔ ft; check ¾ × 6⅔ = 5. 7. ⅜ yd (cut ½ into 4 equal parts of ⅛ yd; take 3).</li>
+    </ul></div>
+  </details>
+</section>
+
+<!-- ===================== ACTIVITY 6.6 ===================== -->
+<section class="page" id="pg-a66" hidden aria-labelledby="h-a66">
+  <h2 id="h-a66">Activity 6.6: Using Properties of Arithmetic for Fraction Operations</h2>
+  <div class="meta"><span class="tag"><b>Notes</b> Notes (2), (3)</span><span class="tag"><b>Manipulative</b> distributive rectangle</span></div>
+  <div class="card">
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">Property</th><th scope="col">Of addition</th><th scope="col">Of multiplication</th></tr></thead>
+      <tbody>
+        <tr><td>Identity</td><td class="mono">a + 0 = 0 + a = a</td><td class="mono">a × 1 = 1 × a = a</td></tr>
+        <tr><td>Commutative</td><td class="mono">a + b = b + a</td><td class="mono">a × b = b × a</td></tr>
+        <tr><td>Associative</td><td class="mono">a + (b + c) = (a + b) + c</td><td class="mono">a × (b × c) = (a × b) × c</td></tr>
+        <tr><td>Distributive (× over + or −)</td><td colspan="2" class="mono">a × (b + c) = a × b + a × c &nbsp;·&nbsp; a × (b − c) = a × b − a × c</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="card prose">
+    <p>Think of each mixed number as a whole number plus a fraction; do <b>not</b> change to improper fractions.</p>
+    <ol class="qlist">
+      <li>Calculate mentally, naming each property at the step where you use it: a. (<span class="fr"><b>2</b><b>5</b></span> + <span class="fr"><b>5</b><b>8</b></span>) + <span class="fr"><b>3</b><b>5</b></span> &nbsp; b. <span class="fr"><b>4</b><b>9</b></span> + (<span class="fr"><b>2</b><b>15</b></span> + <span class="mx">2<span class="fr"><b>5</b><b>9</b></span></span>) &nbsp; c. (<span class="mx">1<span class="fr"><b>3</b><b>4</b></span></span> + <span class="mx">3<span class="fr"><b>5</b><b>11</b></span></span>) + (<span class="mx">1<span class="fr"><b>8</b><b>11</b></span></span> + <span class="mx">2<span class="fr"><b>1</b><b>4</b></span></span>) <button type="button" class="ans-btn" data-reveal="s661">Show worked steps</button>
+        <div class="reveal-a" id="s661" hidden><p>a. = (<span class="fr"><b>5</b><b>8</b></span> + <span class="fr"><b>2</b><b>5</b></span>) + <span class="fr"><b>3</b><b>5</b></span> <i>commutative</i> = <span class="fr"><b>5</b><b>8</b></span> + (<span class="fr"><b>2</b><b>5</b></span> + <span class="fr"><b>3</b><b>5</b></span>) <i>associative</i> = <span class="fr"><b>5</b><b>8</b></span> + 1 = <span class="mx">1<span class="fr"><b>5</b><b>8</b></span></span>.</p><p>b. = <span class="fr"><b>4</b><b>9</b></span> + (<span class="mx">2<span class="fr"><b>5</b><b>9</b></span></span> + <span class="fr"><b>2</b><b>15</b></span>) <i>commutative</i> = (<span class="fr"><b>4</b><b>9</b></span> + <span class="mx">2<span class="fr"><b>5</b><b>9</b></span></span>) + <span class="fr"><b>2</b><b>15</b></span> <i>associative</i> = 3 + <span class="fr"><b>2</b><b>15</b></span> = <span class="mx">3<span class="fr"><b>2</b><b>15</b></span></span>.</p><p>c. Rearrange with the commutative and associative properties: (<span class="mx">1<span class="fr"><b>3</b><b>4</b></span></span> + <span class="mx">2<span class="fr"><b>1</b><b>4</b></span></span>) + (<span class="mx">3<span class="fr"><b>5</b><b>11</b></span></span> + <span class="mx">1<span class="fr"><b>8</b><b>11</b></span></span>) = 4 + <span class="mx">5<span class="fr"><b>2</b><b>11</b></span></span> = <span class="mx">9<span class="fr"><b>2</b><b>11</b></span></span>.</p></div></li>
+      <li>Equal additions (add the same amount to minuend and subtrahend): a. <span class="mx">5<span class="fr"><b>2</b><b>9</b></span></span> − <span class="mx">2<span class="fr"><b>7</b><b>9</b></span></span> &nbsp; b. <span class="mx">21<span class="fr"><b>3</b><b>7</b></span></span> − <span class="mx">8<span class="fr"><b>5</b><b>7</b></span></span> <button type="button" class="ans-btn" data-reveal="s662">Show worked steps</button>
+        <div class="reveal-a" id="s662" hidden><p>a. Add <span class="fr"><b>2</b><b>9</b></span> to both: <span class="mx">5<span class="fr"><b>4</b><b>9</b></span></span> − 3 = <span class="mx">2<span class="fr"><b>4</b><b>9</b></span></span>. &nbsp; b. Add <span class="fr"><b>2</b><b>7</b></span> to both: <span class="mx">21<span class="fr"><b>5</b><b>7</b></span></span> − 9 = <span class="mx">12<span class="fr"><b>5</b><b>7</b></span></span>.</p></div></li>
+      <li>Use the distributive property: a. <span class="mx">5<span class="fr"><b>1</b><b>4</b></span></span> × 8 <button type="button" class="go" data-w="w-dist" data-set='{"a":"5 1/4","b":"8"}'>Split it</button> &nbsp; b. <span class="fr"><b>1</b><b>2</b></span> × <span class="mx">4<span class="fr"><b>2</b><b>3</b></span></span> <button type="button" class="go" data-w="w-dist" data-set='{"a":"4 2/3","b":"1/2"}'>Split it</button> &nbsp; c. <span class="fr"><b>1</b><b>3</b></span> × <span class="mx">5<span class="fr"><b>1</b><b>2</b></span></span> <button type="button" class="go" data-w="w-dist" data-set='{"a":"5 1/2","b":"1/3"}'>Split it</button></li>
+      <li>Multiplicative compensation (associative property): <span class="mx">3<span class="fr"><b>1</b><b>2</b></span></span> × 18 = <span class="mx">3<span class="fr"><b>1</b><b>2</b></span></span> × (2 × 9) = (<span class="mx">3<span class="fr"><b>1</b><b>2</b></span></span> × 2) × 9 = 7 × 9 = 63. Try: <span class="mx">7<span class="fr"><b>1</b><b>4</b></span></span> × 24. <button type="button" class="ans-btn" data-reveal="s664">Show worked steps</button>
+        <div class="reveal-a" id="s664" hidden><p><span class="mx">7<span class="fr"><b>1</b><b>4</b></span></span> × 24 = <span class="mx">7<span class="fr"><b>1</b><b>4</b></span></span> × (4 × 6) = (<span class="mx">7<span class="fr"><b>1</b><b>4</b></span></span> × 4) × 6 <i>associative</i> = 29 × 6 = 174.</p></div></li>
+    </ol>
+  </div>
+  <div class="card"><h3>Distributive rectangle <span class="wk o">manipulative</span></h3><div id="w-dist"></div></div>
+  <details class="teach">
+    <summary>Teaching notes and answers: Activity 6.6</summary>
+    <div><ul>
+      <li>Answers: 1a 1⅝; 1b 3²⁄₁₅; 1c 9²⁄₁₁; 2a 2⁴⁄₉; 2b 12⁵⁄₇; 3a 42; 3b 2⅓; 3c 1⅚; 4: 174.</li>
+      <li>Require one property per step, named in full (“commutative property of addition”).</li>
+    </ul></div>
+  </details>
+</section>
+
+<!-- ===================== ACTIVITY 6.10 ===================== -->
+<section class="page" id="pg-a610" hidden aria-labelledby="h-a610">
+  <h2 id="h-a610">Activity 6.10: Extra Fraction Modeling Practice</h2>
+  <div class="meta"><span class="tag"><b>Notes</b> Notes (3)</span><span class="tag"><b>Manipulative</b> number line</span></div>
+  <div class="card prose">
+    <p>Draw a number line for each problem and use it to find the solution. <b>No</b> standard algorithm (no “invert and multiply”). Explain how any fractional part is found on the number line, then write a number sentence.</p>
+    <ol class="qlist">
+      <li>Rosie has <span class="mx">3<span class="fr"><b>1</b><b>4</b></span></span> skeins of yarn; each scarf needs ¾ skein. How many scarves (including parts)? <button type="button" class="go" data-w="w-nl4" data-set='{"mode":"div","a":"3 1/4","b":"3/4"}'>Model</button></li>
+      <li>A recipe calls for ½ cup of sugar but Ashley has ⅓ cup. How much of the recipe can she make? <button type="button" class="go" data-w="w-nl4" data-set='{"mode":"div","a":"1/3","b":"1/2"}'>Model</button></li>
+      <li>¾ quart fills a feeder. How much seed is in the feeder when it is ⅔ full? <button type="button" class="go" data-w="w-nl4" data-set='{"mode":"of","a":"3/4","b":"2/3"}'>Model</button></li>
+      <li>A batch takes <span class="mx">2<span class="fr"><b>1</b><b>2</b></span></span> cups of flour. How many batches from 6 cups? <button type="button" class="go" data-w="w-nl4" data-set='{"mode":"div","a":"6","b":"2 1/2"}'>Model</button></li>
+      <li>Kirby has <span class="mx">1<span class="fr"><b>1</b><b>2</b></span></span> cups. How much of a batch can she make? <button type="button" class="go" data-w="w-nl4" data-set='{"mode":"div","a":"1 1/2","b":"2 1/2"}'>Model</button></li>
+    </ol>
+  </div>
+  <div class="card"><h3>Number line <span class="wk o">manipulative</span></h3><div id="w-nl4"></div></div>
+  <details class="teach">
+    <summary>Answers: Activity 6.10</summary>
+    <div><ul><li>1. 4⅓ scarves (3¼ ÷ ¾). 2. ⅔ of the recipe (⅓ ÷ ½). 3. ½ quart (⅔ × ¾). 4. 2⅖ batches (6 ÷ 2½). 5. ⅗ of a batch (1½ ÷ 2½).</li></ul></div>
+  </details>
+</section>
+
+<!-- ===================== QUIZ ===================== -->
+<section class="page" id="pg-quiz" hidden aria-labelledby="h-quiz">
+  <h2 id="h-quiz">Chapter 6 Self-Study Quiz</h2>
+  <p class="lede">Practice for self-study. Answer each question, check it, then open the detailed solution to compare your reasoning. Type fractions as 3/4 and mixed numbers as 2 1/3.</p>
+  <div id="w-quiz"></div>
+</section>
+
+<!-- ===================== PRACTICE ===================== -->
+<section class="page" id="pg-practice" hidden aria-labelledby="h-practice">
+  <h2 id="h-practice">Chapter 6 Practice Lab</h2>
+  <p class="lede">New problems every time: choose a topic or mix them all. Each answer comes with the reasoning: cross-products, common pieces, the area model or a “how many/how much” question.</p>
+  <div id="w-practice"></div>
+</section>
+
+    <!--cn:pager--><nav class="cn-pager" id="cn-pager" aria-label="Previous and next"></nav><!--/cn-->
+</main>
+  </div>
+
+  <footer class="osu-foot"><span><b>Oregon State University</b> · Department of Mathematics · MTH 212 Foundations of Elementary Mathematics</span><span>Chapter 6 Teaching Outline · © 2026 Dr. Murat Kol</span></footer>
+</div>
+<script>
+/* MTH 212 teaching outlines: shared library (routing, fractions, quizzes, practice lab, SVG helpers). */
+const K = (() => {
+  const $ = (id) => document.getElementById(id);
+  const rand = (k) => Math.floor(Math.random() * k);
+  const rint = (a, b) => a + rand(b - a + 1);
+  const pick = (a) => a[rand(a.length)];
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
+  const lcm = (a, b) => Math.abs(a * b) / gcd(a, b);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const round = (x, d = 2) => { const p = 10 ** d; return Math.round((x + Number.EPSILON) * p) / p; };
+  const fmt = (x, d = 2) => { const r = round(x, d); return r.toLocaleString('en-US', { maximumFractionDigits: d }); };
+  function el(tag, attrs, html) { const e = document.createElement(tag); if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
+  const NS = 'http://www.w3.org/2000/svg';
+  const VARPROPS = { fill: 1, stroke: 1, 'font-family': 1, 'stop-color': 1 };
+  function S(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag); let st = '';
+    if (attrs) for (const k in attrs) {
+      const v = attrs[k];
+      if (k === 'text') e.textContent = v;
+      else if (VARPROPS[k] && String(v).includes('var(')) st += `${k}:${v};`;
+      else e.setAttribute(k, v);
+    }
+    if (st) e.setAttribute('style', st + (e.getAttribute('style') || ''));
+    if (parent) parent.appendChild(e); return e;
+  }
+  function svg(w, h, label) { const s = S('svg', { viewBox: `0 0 ${w} ${h}`, role: 'img', 'aria-label': label || 'diagram' }); return s; }
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, reduceMotion ? 0 : ms));
+
+  /* ---------- fractions (exact rational arithmetic) ---------- */
+  function F(n, d = 1) { if (d === 0) throw new Error('zero denominator'); if (d < 0) { n = -n; d = -d; } const g = gcd(n, d); return { n: n / g, d: d / g }; }
+  const add = (a, b) => F(a.n * b.d + b.n * a.d, a.d * b.d);
+  const sub = (a, b) => F(a.n * b.d - b.n * a.d, a.d * b.d);
+  const mul = (a, b) => F(a.n * b.n, a.d * b.d);
+  const div = (a, b) => F(a.n * b.d, a.d * b.n);
+  const val = (a) => a.n / a.d;
+  const eq = (a, b) => a.n * b.d === b.n * a.d;
+  /* parse "3/4", "2 1/3", "-1 1/2", "5", "0.25" */
+  function parse(s) {
+    s = String(s).trim().replace(/−/g, '-').replace(/\s+/g, ' ');
+    let m;
+    if ((m = s.match(/^(-?)(\d+) (\d+)\/(\d+)$/))) { const w = +m[2], n = +m[3], d = +m[4]; if (!d) return null; const f = F(w * d + n, d); return m[1] ? F(-f.n, f.d) : f; }
+    if ((m = s.match(/^(-?\d+)\/(-?\d+)$/))) { if (+m[2] === 0) return null; return F(+m[1], +m[2]); }
+    if ((m = s.match(/^-?\d+$/))) return F(+s, 1);
+    if ((m = s.match(/^(-?)(\d*)\.(\d+)$/))) { const d = 10 ** m[3].length; const f = F(+(m[2] || 0) * d + +m[3], d); return m[1] ? F(-f.n, f.d) : f; }
+    return null;
+  }
+  function html(f, mixed = true) {
+    if (f.d === 1) return `${f.n < 0 ? '−' : ''}${Math.abs(f.n)}`;
+    const neg = f.n < 0, n = Math.abs(f.n);
+    if (mixed && n > f.d) { const w = Math.floor(n / f.d), r = n % f.d; return `<span class="mx">${neg ? '−' : ''}${w}<span class="fr"><b>${r}</b><b>${f.d}</b></span></span>`; }
+    return `${neg ? '−' : ''}<span class="fr"><b>${n}</b><b>${f.d}</b></span>`;
+  }
+  const fr = (n, d) => `<span class="fr"><b>${n}</b><b>${d}</b></span>`;
+  function txt(f, mixed = true) {
+    if (f.d === 1) return String(f.n);
+    const neg = f.n < 0, n = Math.abs(f.n);
+    if (mixed && n > f.d) return `${neg ? '-' : ''}${Math.floor(n / f.d)} ${n % f.d}/${f.d}`;
+    return `${neg ? '-' : ''}${n}/${f.d}`;
+  }
+
+  /* ---------- instance registry: activity buttons set up tools ---------- */
+  const inst = {};
+  function reg(id, api) { inst[id] = api; return api; }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-w]'); if (!b) return;
+    const id = b.dataset.w, api = inst[id]; if (!api) return;
+    let args = {}; try { args = JSON.parse(b.dataset.set || '{}'); } catch (err) {}
+    if (api.set) api.set(args);
+    const host = $(id); if (!host) return;
+    const box = host.closest('.card') || host;
+    box.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash');
+  });
+  /* reveal-answer buttons: <button class="ans-btn" data-reveal="id"> */
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-reveal]'); if (!b) return;
+    const t = $(b.dataset.reveal); if (!t) return;
+    t.hidden = !t.hidden; b.setAttribute('aria-expanded', String(!t.hidden));
+    b.textContent = t.hidden ? (b.dataset.show || 'Show answer') : (b.dataset.hide || 'Hide answer');
+  });
+
+  /* ---------- segmented control ---------- */
+  function seg(host, opts, cur, onchange) {
+    host.classList.add('seg'); host.setAttribute('role', 'group'); host.innerHTML = '';
+    opts.forEach(([v, label]) => { const b = el('button', { type: 'button', 'data-v': v, 'aria-pressed': String(v === cur) }, label); host.appendChild(b); });
+    host.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; set(b.dataset.v); onchange(b.dataset.v); };
+    function set(v) { host.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.v === v))); }
+    return { set };
+  }
+
+  /* ---------- tabs inside a widget ---------- */
+  function tabs(host, list, onchange) {
+    const bar = el('div', { class: 'tabs', role: 'tablist' });
+    list.forEach(([v, label], i) => bar.appendChild(el('button', { type: 'button', role: 'tab', 'data-v': v, 'aria-selected': String(i === 0) }, label)));
+    host.prepend(bar);
+    bar.onclick = (e) => { const b = e.target.closest('[role=tab]'); if (b) { set(b.dataset.v); onchange(b.dataset.v); } };
+    function set(v) { bar.querySelectorAll('[role=tab]').forEach((x) => x.setAttribute('aria-selected', String(x.dataset.v === v))); }
+    return { set };
+  }
+
+  /* ---------- classifier (choose from select boxes, then check) ---------- */
+  function classifier(id, items, fields) {
+    const host = $(id); if (!host) return; host.innerHTML = ''; host.classList.add('tf');
+    items.forEach((it, i) => {
+      const box = el('div', { class: 'cls-item' });
+      box.appendChild(el('p', null, `<b>${i + 1}.</b> ${it.q}`));
+      const row = el('div', { class: 'row' });
+      const sels = fields.map((f) => {
+        const lab = el('label', { style: 'display:flex;gap:6px;align-items:center;font-size:.9rem' });
+        if (f.name) lab.appendChild(document.createTextNode(f.name));
+        const sel = el('select'); sel.appendChild(el('option', { value: '' }, 'choose'));
+        f.opts.forEach((o) => sel.appendChild(el('option', { value: o }, o)));
+        lab.appendChild(sel); row.appendChild(lab); return sel;
+      });
+      const btn = el('button', { type: 'button', class: 'go' }, 'Check'); row.appendChild(btn);
+      const fb = el('p', { class: 'fb', 'aria-live': 'polite' });
+      box.appendChild(row); box.appendChild(fb);
+      btn.onclick = () => {
+        if (sels.some((s) => !s.value)) { fb.className = 'fb warn'; fb.textContent = 'Choose an answer for each box first.'; return; }
+        const ok = sels.every((s, j) => s.value === it.a[j]);
+        fb.className = 'fb ' + (ok ? 'good' : 'warn'); fb.innerHTML = (ok ? 'Correct. ' : 'Not quite. ') + it.why;
+      };
+      sels.forEach((s) => { s.onchange = () => { fb.textContent = ''; }; });
+      host.appendChild(box);
+    });
+  }
+
+  /* ---------- practice lab: generators return {text, ans, check?(s), opts?, show()} ---------- */
+  function practice(id, topics) {
+    const host = $(id); if (!host) return;
+    host.innerHTML = `<div class="card"><div class="row"><label for="${id}-t" class="label">Topic</label><select id="${id}-t"><option value="mix">Mix of all topics</option>${Object.entries(topics).map(([k, t]) => `<option value="${k}">${t.name}</option>`).join('')}</select><button type="button" class="primary" id="${id}-n">New problem</button><span class="pill" id="${id}-sc">0 correct out of 0</span></div>
+      <div class="prob"><div id="${id}-q" class="prose" style="font-size:1.05rem"></div><div id="${id}-a"></div><p class="fb" id="${id}-fb" aria-live="polite"></p><div id="${id}-x" class="out"></div></div></div>`;
+    let Q = null, n = 0, ok = 0;
+    const T = $(id + '-t');
+    function make() {
+      let t = T.value; if (t === 'mix') t = pick(Object.keys(topics));
+      Q = topics[t].gen(); Q.done = false;
+      $(id + '-q').innerHTML = `<div>${Q.text}</div>`; $(id + '-fb').textContent = ''; $(id + '-x').innerHTML = '';
+      $(id + '-a').innerHTML = Q.opts
+        ? `<div class="pick" role="group" aria-label="Answer choices">${Q.opts.map((o) => `<button type="button" data-o="${esc(o)}">${o}</button>`).join('')}</div>`
+        : `<form class="row" id="${id}-f"><label for="${id}-in">Answer</label><input type="text" id="${id}-in" class="mono" style="width:12em" autocomplete="off"><button type="submit" class="primary">Check</button><button type="button" data-showsol="1">Show the solution</button></form>`;
+    }
+    function fin(r) {
+      if (!Q.done) { n++; if (r) ok++; Q.done = true; }
+      $(id + '-sc').textContent = `${ok} correct out of ${n}`;
+      const fb = $(id + '-fb'); fb.className = 'fb ' + (r ? 'good' : 'warn');
+      fb.innerHTML = r ? 'Correct!' : `The answer is <b>${Q.ansHTML || Q.ans}</b>.`;
+      $(id + '-x').innerHTML = Q.show ? Q.show() : '';
+    }
+    $(id + '-a').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-o]'); if (b) { $(id + '-a').querySelectorAll('[data-o]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); fin(b.dataset.o === String(Q.ans)); }
+      if (e.target.closest('[data-showsol]')) fin(false);
+    });
+    $(id + '-a').addEventListener('submit', (e) => { e.preventDefault(); const s = $(id + '-in').value.trim(); if (!s) return; fin(Q.check ? Q.check(s) : s.replace(/\s+/g, '') === String(Q.ans).replace(/\s+/g, '')); });
+    $(id + '-n').onclick = make; T.onchange = make; make();
+  }
+  /* ---------- self-study quiz: fixed questions with detailed solutions ----------
+     item: {q, opts?:[...], ans (string; for opts the exact option text), check?(s)->bool, sol (HTML), topic?} */
+  function quiz(id, items) {
+    const host = $(id); if (!host) return;
+    const done = new Array(items.length).fill(null);
+    host.innerHTML = `<div class="card quiz-top"><div class="row"><span class="pill" id="${id}-sc">Score: 0 / ${items.length}</span><span class="help" id="${id}-pr">0 of ${items.length} answered</span><button type="button" id="${id}-all">Show all solutions</button><button type="button" id="${id}-rs">Reset quiz</button></div></div><ol class="quizlist" id="${id}-l"></ol>`;
+    const list = $(id + '-l');
+    items.forEach((it, i) => {
+      const li = el('li', { class: 'card qz' });
+      const inp = it.opts
+        ? `<div class="pick" role="group" aria-label="Answer choices for question ${i + 1}">${it.opts.map((o) => `<button type="button" data-o="${esc(o)}">${o}</button>`).join('')}</div>`
+        : `<form class="row" data-f="${i}"><label class="sr" for="${id}-i${i}">Your answer</label><input type="text" id="${id}-i${i}" class="mono" style="width:13em" autocomplete="off" placeholder="your answer"><button type="submit" class="primary">Check</button></form>`;
+      li.innerHTML = `<div class="qz-h"><span class="prob-num">Q${i + 1}</span>${it.topic ? `<span class="pill">${it.topic}</span>` : ''}<span class="qz-st" id="${id}-s${i}"></span></div><div class="prose"><div>${it.q}</div></div>${inp}<p class="fb" id="${id}-fb${i}" aria-live="polite"></p><div><button type="button" class="ans-btn" data-reveal="${id}-sol${i}" data-show="Show detailed solution" data-hide="Hide solution" aria-expanded="false">Show detailed solution</button></div><div class="reveal-a prose" id="${id}-sol${i}" hidden><div><b>Answer:</b> ${it.ansHTML || it.ans}</div>${it.sol}</div>`;
+      list.appendChild(li);
+      const fin = (ok) => {
+        if (done[i] === null) done[i] = ok;
+        const fb = $(`${id}-fb${i}`); fb.className = 'fb ' + (ok ? 'good' : 'warn');
+        fb.innerHTML = ok ? 'Correct! Read the solution to compare your reasoning.' : 'Not quite. Try again, or open the detailed solution.';
+        $(`${id}-s${i}`).innerHTML = done[i] ? '<span class="pill ok">✓ first try</span>' : '<span class="pill no">review</span>';
+        const n = done.filter((x) => x !== null).length, c = done.filter((x) => x).length;
+        $(id + '-sc').textContent = `Score: ${c} / ${items.length}`; $(id + '-pr').textContent = `${n} of ${items.length} answered` + (n === items.length ? ' · finished!' : '');
+      };
+      li.addEventListener('click', (e) => { const b = e.target.closest('[data-o]'); if (!b) return; li.querySelectorAll('[data-o]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); fin(b.dataset.o === it.ans); });
+      li.addEventListener('submit', (e) => { e.preventDefault(); const s = $(`${id}-i${i}`).value.trim(); if (!s) return; fin(it.check ? it.check(s) : s.replace(/\s+/g, '').toLowerCase() === String(it.ans).replace(/\s+/g, '').toLowerCase()); });
+    });
+    $(id + '-all').onclick = () => { const show = list.querySelector('.reveal-a[hidden]') !== null; list.querySelectorAll('.reveal-a').forEach((x) => { x.hidden = !show; }); list.querySelectorAll('[data-reveal]').forEach((b) => { b.textContent = show ? 'Hide solution' : 'Show detailed solution'; }); $(id + '-all').textContent = show ? 'Hide all solutions' : 'Show all solutions'; };
+    $(id + '-rs').onclick = () => quiz(id, items);
+  }
+
+  /* answer checkers */
+  const chkFrac = (target) => (s) => { const f = parse(s.replace(/,/g, '')); return !!f && eq(f, target); };
+  const chkNum = (target, tol = 0.011) => (s) => { const x = parseFloat(s.replace(/[$,%\s]/g, '')); return isFinite(x) && Math.abs(x - target) <= tol; };
+
+  /* ---------- page routing ---------- */
+  function route(key) {
+    const pages = [...document.querySelectorAll('section.page')].map((s) => s.id.slice(3));
+    const shown = {};
+    function go(focus) {
+      let id = location.hash.slice(1); if (!pages.includes(id)) id = 'overview';
+      pages.forEach((p) => { $('pg-' + p).hidden = p !== id; });
+      document.querySelectorAll('.pnav a').forEach((a) => { if (a.dataset.page === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      if (!shown[id]) { shown[id] = true; document.dispatchEvent(new CustomEvent('pageshown', { detail: id })); }
+      Object.values(inst).forEach((x) => x.redraw && x.redraw());
+      try { localStorage.setItem(key, id); } catch (e) {}
+      if (focus) { const h = $('h-' + id); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); window.scrollTo({ top: Math.max(0, $('main').offsetTop - 12) }); }
+    }
+    window.addEventListener('hashchange', () => go(true));
+    if (!location.hash) { try { const s = localStorage.getItem(key); if (s && pages.includes(s)) history.replaceState(null, '', '#' + s); } catch (e) {} }
+    go(false);
+    /* theme toggle */
+    const tt = $('themeT');
+    if (tt) {
+      const cur = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      try { const s = localStorage.getItem('mth212-theme'); if (s) document.documentElement.dataset.theme = s; } catch (e) {}
+      const lab = () => { tt.textContent = cur() === 'dark' ? 'Light mode' : 'Dark mode'; };
+      lab();
+      tt.onclick = () => { const t = cur() === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('mth212-theme', t); } catch (e) {} lab(); };
+    }
+  }
+
+  /* ---------- small SVG helpers ---------- */
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  function text(p, x, y, s, attrs = {}) { return S('text', Object.assign({ x, y, 'text-anchor': 'middle', 'font-size': 14, fill: 'var(--ink)', 'font-family': 'var(--body)', text: s }, attrs), p); }
+  /* stacked fraction inside SVG */
+  function svgFrac(p, x, y, f, size = 13, color = 'var(--ink)') {
+    if (f.d === 1) return text(p, x, y + size * 0.35, String(f.n), { 'font-size': size + 2, fill: color, 'font-weight': 700 });
+    const g = S('g', null, p); const neg = f.n < 0; let n = Math.abs(f.n), w = 0;
+    if (n > f.d) { w = Math.floor(n / f.d); n = n % f.d; }
+    let cx = x;
+    if (w) { text(g, x - size * 0.55, y + size * 0.4, (neg ? '−' : '') + w, { 'font-size': size + 2, fill: color, 'font-weight': 700 }); cx = x + size * 0.35; }
+    else if (neg) text(g, x - size * 0.8, y + size * 0.4, '−', { 'font-size': size + 2, fill: color, 'font-weight': 700 });
+    text(g, cx, y - 2, String(n), { 'font-size': size, fill: color, 'font-weight': 700 });
+    S('line', { x1: cx - size * 0.6, x2: cx + size * 0.6, y1: y + 1, y2: y + 1, stroke: color, 'stroke-width': 1.4 }, g);
+    text(g, cx, y + size + 1, String(f.d), { 'font-size': size, fill: color, 'font-weight': 700 });
+    return g;
+  }
+
+  return { $, el, S, svg, rand, rint, pick, shuffle, gcd, lcm, esc, round, fmt, sleep, reduceMotion,
+    F, add, sub, mul, div, val, eq, parse, html, fr, txt, reg, inst, seg, tabs, classifier, practice, quiz, chkFrac, chkNum, route, css, text, svgFrac };
+})();
+
+</script>
+<script>
+/* ===== Chapter 6: Fractions — virtual manipulatives ===== */
+(() => {
+const { $, el, S, svg, F, add, sub, mul, div, val, eq, parse, html, txt, fr, gcd, lcm, rint, pick, reg, seg, text, svgFrac } = K;
+const PB = { hex: { t: 6, name: 'hexagon', col: '#f4c430' }, trap: { t: 3, name: 'trapezoid', col: '#d6402b' }, rh: { t: 2, name: 'blue rhombus', col: '#2f6fc0' }, tri: { t: 1, name: 'triangle', col: '#3f9a3a' } };
+const SQ3 = Math.sqrt(3) / 2;
+function pbShape(g, kind, x, yb, s) { /* yb = baseline (bottom) */
+  const h = s * SQ3; let pts;
+  if (kind === 'tri') pts = [[0, 0], [s, 0], [s / 2, -h]];
+  else if (kind === 'rh') pts = [[0, 0], [s, 0], [1.5 * s, -h], [0.5 * s, -h]];
+  else if (kind === 'trap') pts = [[0, 0], [2 * s, 0], [1.5 * s, -h], [0.5 * s, -h]];
+  else pts = [[0.5 * s, 0], [1.5 * s, 0], [2 * s, -h], [1.5 * s, -2 * h], [0.5 * s, -2 * h], [0, -h]];
+  S('polygon', { points: pts.map(([a, b]) => `${x + a},${yb + b}`).join(' '), fill: PB[kind].col, stroke: '#1b1b1b', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }, g);
+  return kind === 'tri' ? s : kind === 'rh' ? 1.5 * s : 2 * s;
+}
+
+/* ---------- 1. Pattern blocks ---------- */
+function patternBlocks(id) {
+  const host = $(id); if (!host) return;
+  const PRE = [
+    { k: 'h1', label: 'hexagon = 1', shapes: ['hex'], v: F(1) },
+    { k: 'h23', label: 'hexagon = ⅔', shapes: ['hex'], v: F(2, 3) },
+    { k: 'hh43', label: 'two hexagons = 4⁄3', shapes: ['hex', 'hex'], v: F(4, 3) },
+    { k: 't34', label: 'trapezoid = ¾', shapes: ['trap'], v: F(3, 4) },
+    { k: 'r13', label: 'rhombus = ⅓', shapes: ['rh'], v: F(1, 3) },
+  ];
+  host.innerHTML = `<div class="wbox"><div class="ctrl"><span class="label">The given</span><span id="${id}-pre"></span></div>
+    <div class="stage" id="${id}-st"></div>
+    <div class="ctrl" id="${id}-bld"><span class="label">Build</span>${Object.keys(PB).map((k) => `<button type="button" data-add="${k}">+ ${PB[k].name}</button>`).join('')}<button type="button" data-add="clear">Clear</button><button type="button" class="primary" data-add="whole">Show one whole</button></div>
+    <div class="out" id="${id}-o"></div></div>`;
+  let ref = PRE[0], tray = [], showWhole = false;
+  const sg = seg($(id + '-pre'), PRE.map((p) => [p.k, p.label]), ref.k, (k) => { ref = PRE.find((p) => p.k === k); tray = []; showWhole = false; draw(); });
+  $(id + '-bld').onclick = (e) => { const b = e.target.closest('[data-add]'); if (!b) return; const a = b.dataset.add; if (a === 'clear') { tray = []; showWhole = false; } else if (a === 'whole') showWhole = !showWhole; else if (tray.length < 14) tray.push(a); draw(); };
+  function unit() { return div(ref.v, F(ref.shapes.reduce((s2, k) => s2 + PB[k].t, 0))); } /* value of one triangle */
+  function wholeShapes() { const u = unit(); const k = div(F(1), u); if (k.d !== 1) return null; let n = k.n; const out = []; for (const kind of ['hex', 'trap', 'rh', 'tri']) while (n >= PB[kind].t) { out.push(kind); n -= PB[kind].t; } return out; }
+  function draw() {
+    const s = 34, W = 720; const sv = svg(W, 300, 'Pattern blocks');
+    let x = 14; text(sv, 14, 26, 'Given:', { 'text-anchor': 'start', 'font-weight': 700 });
+    x = 80; ref.shapes.forEach((k) => { x += pbShape(sv, k, x, 76, s) + 6; });
+    svgFrac(sv, x + 36, 46, ref.v, 15, 'var(--pen1)'); text(sv, x + 12, 52, '=', { 'font-size': 18 });
+    const u = unit();
+    let y2 = 120; text(sv, 14, y2, 'Your build:', { 'text-anchor': 'start', 'font-weight': 700 });
+    x = 120; let yb = 176; tray.forEach((k) => { if (x > W - 90) { x = 120; yb += 72; } x += pbShape(sv, k, x, yb, s) + 6; });
+    if (!tray.length) text(sv, 120, 160, 'Click the buttons below to add blocks.', { 'text-anchor': 'start', fill: 'var(--muted)' });
+    if (showWhole) {
+      const ws = wholeShapes(); let yw = 286; text(sv, 14, 262, 'One whole:', { 'text-anchor': 'start', 'font-weight': 700, fill: 'var(--pen3)' });
+      if (ws) { x = 120; ws.forEach((k) => { x += pbShape(sv, k, x, yw, s) + 6; }); } else text(sv, 120, 262, 'One whole is not a whole number of triangles here.', { 'text-anchor': 'start' });
+    }
+    sv.setAttribute('viewBox', `0 0 ${W} ${showWhole ? 300 : Math.max(200, yb + 16)}`);
+    const st = $(id + '-st'); st.innerHTML = ''; st.appendChild(sv);
+    const total = mul(u, F(tray.reduce((s2, k) => s2 + PB[k].t, 0)));
+    const rows = Object.keys(PB).map((k) => `${PB[k].name}: ${html(mul(u, F(PB[k].t)))}`).join(' · ');
+    $(id + '-o').innerHTML = `<div>If ${ref.label}, then one green triangle is ${html(u)} (the given is made of ${ref.shapes.reduce((a, k) => a + PB[k].t, 0)} triangles).</div><div>${rows}</div>${tray.length ? `<div class="big">Your build = ${html(total)}</div>` : ''}`;
+  }
+  draw();
+  return reg(id, { set(a) { if (a.pre) { ref = PRE.find((p) => p.k === a.pre) || ref; sg.set(ref.k); } tray = a.tray ? a.tray.slice() : []; showWhole = !!a.whole; draw(); } });
+}
+
+/* ---------- 2. Fraction wall (fraction bars) ---------- */
+function fractionWall(id, dens = [1, 2, 3, 4, 5, 6, 8, 10, 12]) {
+  const host = $(id); if (!host) return;
+  host.innerHTML = `<div class="wbox"><div class="ctrl"><span class="help">Click a piece to shade up to it. Pieces of the same length line up, so equal amounts end at the same vertical line.</span></div>
+    <div class="stage" id="${id}-st"></div><div class="ctrl"><button type="button" id="${id}-clr">Clear all</button><label>Rows <input type="text" id="${id}-rows" value="${dens.join(',')}" style="width:14em"></label><button type="button" id="${id}-set">Set rows</button></div><div class="out" id="${id}-o"></div></div>`;
+  let shade = {}; dens.forEach((d) => { shade[d] = 0; });
+  function draw() {
+    const W = 720, L = 70, BW = W - L - 70, RH = 30; const sv = svg(W, dens.length * (RH + 6) + 14, 'Fraction wall');
+    dens.forEach((d, r) => {
+      const y = 6 + r * (RH + 6);
+      text(sv, 34, y + RH / 2 + 5, d === 1 ? '1' : `1/${d}`, { 'font-size': 13, fill: 'var(--muted)' });
+      for (let i = 0; i < d; i++) {
+        const on = i < shade[d];
+        const rc = S('rect', { x: L + (BW * i) / d, y, width: BW / d, height: RH, fill: on ? 'var(--pen2)' : 'var(--paper)', 'fill-opacity': on ? 0.75 : 1, stroke: 'var(--ink)', 'stroke-width': 1.3, class: 'chipc', 'data-d': d, 'data-i': i }, sv);
+        rc.appendChild(S('title', { text: `1/${d}` }));
+        if (BW / d > 34) text(sv, L + (BW * (i + 0.5)) / d, y + RH / 2 + 5, d === 1 ? '1' : `1/${d}`, { 'font-size': 11, fill: on ? '#fff' : 'var(--muted)', 'pointer-events': 'none' });
+      }
+      if (shade[d]) svgFrac(sv, W - 34, y + RH / 2 - 3, F(shade[d], d), 12, 'var(--pen2)');
+    });
+    const ends = [...new Set(dens.filter((d) => shade[d]).map((d) => shade[d] / d))];
+    ends.forEach((v) => S('line', { x1: L + BW * v, x2: L + BW * v, y1: 0, y2: dens.length * (RH + 6) + 10, stroke: 'var(--pen1)', 'stroke-width': 2.5, 'stroke-dasharray': '6 4' }, sv));
+    const st = $(id + '-st'); st.innerHTML = ''; st.appendChild(sv);
+    sv.onclick = (e) => { const t = e.target.closest('[data-d]'); if (!t) return; const d = +t.dataset.d, i = +t.dataset.i; shade[d] = shade[d] === i + 1 ? i : i + 1; draw(); };
+    const sh = dens.filter((d) => shade[d]).map((d) => F(shade[d], d));
+    let msg = '';
+    if (sh.length) {
+      const groups = {}; dens.filter((d) => shade[d]).forEach((d) => { const k = F(shade[d], d); const key = k.n + '/' + k.d; (groups[key] = groups[key] || []).push(fr(shade[d], d)); });
+      msg = Object.values(groups).map((g) => g.join(' = ')).join(' &nbsp;·&nbsp; ');
+      if (sh.length >= 2) { const sorted = [...sh].sort((a, b) => val(a) - val(b)); msg += `<div>Smallest to largest: ${[...new Set(sorted.map((f) => f.n + '/' + f.d))].map((k) => html(parse(k))).join(' &lt; ')}</div>`; }
+    }
+    $(id + '-o').innerHTML = msg;
+  }
+  $(id + '-clr').onclick = () => { dens.forEach((d) => { shade[d] = 0; }); draw(); };
+  $(id + '-set').onclick = () => { const ds = $(id + '-rows').value.split(/[,\s]+/).map(Number).filter((d) => d >= 1 && d <= 24); if (ds.length) { dens = [...new Set(ds)].slice(0, 14); const ns = {}; dens.forEach((d) => { ns[d] = shade[d] || 0; }); shade = ns; draw(); } };
+  draw();
+  return reg(id, { set(a) {
+    if (a.rows) { dens = a.rows.slice(); $(id + '-rows').value = dens.join(','); }
+    shade = {}; dens.forEach((d) => { shade[d] = 0; });
+    (a.show || []).forEach((s) => { const f = parse(s); if (!f) return; if (!dens.includes(f.d)) { dens.push(f.d); dens.sort((x, y) => x - y); } shade[f.d] = f.n; });
+    draw();
+  } });
+}
+
+/* ---------- 3. Same whole? (Activity 6.1 Part 2) ---------- */
+function sameWhole(id) {
+  const host = $(id); if (!host) return;
+  host.innerHTML = `<div class="wbox"><div class="ctrl"><span id="${id}-m"></span></div><div class="stage" id="${id}-st"></div><div class="out" id="${id}-o"></div></div>`;
+  let mode = 'child';
+  seg($(id + '-m'), [['child', 'The child’s picture'], ['same', 'Same-size wholes'], ['add', '½ + ⅓ as drawn'], ['addfix', '½ + ⅓ on one whole']], mode, (m) => { mode = m; draw(); });
+  function bar(sv, x, y, w, h, n, k, col) { for (let i = 0; i < n; i++) S('rect', { x: x + (w * i) / n, y, width: w / n, height: h, fill: i < k ? col : 'var(--paper)', stroke: 'var(--ink)', 'stroke-width': 1.5 }, sv); }
+  function draw() {
+    const sv = svg(720, 170, 'Comparing fractions of wholes'); let msg = '';
+    if (mode === 'child') { bar(sv, 30, 30, 330, 110, 3, 1, 'var(--pen2)'); bar(sv, 420, 70, 120, 70, 2, 1, 'var(--pen1)'); text(sv, 195, 160, '⅓ of a big rectangle'); text(sv, 480, 160, '½ of a small rectangle'); msg = 'The shaded third looks bigger only because the two wholes are different sizes. A comparison of fractions only makes sense for parts of the <b>same whole</b>.'; }
+    else if (mode === 'same') { bar(sv, 30, 20, 600, 55, 3, 1, 'var(--pen2)'); bar(sv, 30, 90, 600, 55, 2, 1, 'var(--pen1)'); text(sv, 670, 52, '⅓'); text(sv, 670, 122, '½'); msg = 'With the same whole, ½ is clearly more than ⅓: cutting the same whole into more equal pieces makes each piece smaller.'; }
+    else if (mode === 'add') { bar(sv, 30, 40, 160, 80, 2, 1, 'var(--pen1)'); text(sv, 215, 90, '+', { 'font-size': 26 }); bar(sv, 240, 40, 160, 80, 3, 1, 'var(--pen2)'); text(sv, 425, 90, '=', { 'font-size': 26 }); for (let i = 0; i < 5; i++) S('rect', { x: 450 + i * 50, y: 40, width: 50, height: 80, fill: i < 1 ? 'var(--pen1)' : i < 2 ? 'var(--pen2)' : 'var(--paper)', stroke: 'var(--ink)', 'stroke-width': 1.5 }, sv); text(sv, 575, 150, 'the student says “2/5”'); msg = 'The student counted 2 shaded parts out of 5 parts in total, but the parts are not equal-size parts of one whole. The sum 2/5 is even smaller than the addend ½.'; }
+    else { bar(sv, 30, 30, 600, 60, 6, 0, 'var(--paper)'); for (let i = 0; i < 6; i++) S('rect', { x: 30 + i * 100, y: 30, width: 100, height: 60, fill: i < 3 ? 'var(--pen1)' : i < 5 ? 'var(--pen2)' : 'var(--paper)', 'fill-opacity': 0.8, stroke: 'var(--ink)', 'stroke-width': 1.5 }, sv); text(sv, 180, 115, '½ = 3 sixths', { fill: 'var(--pen1)', 'font-weight': 700 }); text(sv, 430, 115, '⅓ = 2 sixths', { fill: 'var(--pen2)', 'font-weight': 700 }); text(sv, 330, 150, 'Together: 5 of the 6 equal parts of one whole = 5/6'); msg = 'Put both amounts on the <b>same whole</b> and cut it into pieces of one size (sixths). Then the pieces can be counted: 3 sixths + 2 sixths = 5 sixths.'; }
+    const st = $(id + '-st'); st.innerHTML = ''; st.appendChild(sv); $(id + '-o').innerHTML = msg;
+  }
+  draw();
+  return reg(id, { set(a) { if (a.mode) { mode = a.mode; host.querySelector(`[data-v="${mode}"]`).click(); } } });
+}
+
+/* ---------- 4. Egg carton (twelfths) ---------- */
+function eggCarton(id) {
+  const host = $(id); if (!host) return;
+  host.innerHTML = `<div class="wbox"><div class="ctrl"><span class="label">Cut the carton into</span><span id="${id}-p"></span><button type="button" id="${id}-c">Clear</button></div><div class="stage" id="${id}-st"></div><div class="out" id="${id}-o"></div></div>`;
+  let parts = 3, on = Array(12).fill(0); /* 0 empty, 1 color A, 2 color B */
+  let brush = 1;
+  seg($(id + '-p'), [['2', 'halves'], ['3', 'thirds'], ['4', 'fourths'], ['6', 'sixths'], ['12', 'twelfths']], '3', (v) => { parts = +v; draw(); });
+  $(id + '-c').onclick = () => { on.fill(0); draw(); };
+  /* carton layout 2 rows × 6; parts are groups of cups */
+  const groupOf = (i) => { const r = Math.floor(i / 6), c = i % 6; if (parts === 2) return r; if (parts === 3) return Math.floor(c / 2); if (parts === 4) return r * 2 + Math.floor(c / 3); if (parts === 6) return Math.floor(c / 2) + 3 * r; return i; };
+  function draw() {
+    const sv = svg(720, 250, 'Egg carton'); const x0 = 60, y0 = 30, cw = 100, ch = 90;
+    S('rect', { x: x0 - 12, y: y0 - 12, width: 6 * cw + 24, height: 2 * ch + 24, rx: 18, fill: '#d9c7a6', stroke: '#6b5638', 'stroke-width': 2 }, sv);
+    for (let i = 0; i < 12; i++) {
+      const r = Math.floor(i / 6), c = i % 6, cx = x0 + c * cw + cw / 2, cy = y0 + r * ch + ch / 2;
+      S('ellipse', { cx, cy, rx: 38, ry: 34, fill: '#efe3c9', stroke: '#6b5638', 'stroke-width': 1.5 }, sv);
+      const eg = S('ellipse', { cx, cy, rx: 26, ry: 31, fill: on[i] === 1 ? 'var(--pen1)' : on[i] === 2 ? 'var(--pen2)' : '#fffaf0', stroke: '#6b5638', 'stroke-width': 1.5, class: 'chipc', 'data-i': i }, sv);
+      eg.appendChild(S('title', { text: 'cup ' + (i + 1) }));
+    }
+    /* divider lines between groups */
+    for (let i = 0; i < 12; i++) { const r = Math.floor(i / 6), c = i % 6; if (c < 5 && groupOf(i) !== groupOf(i + 1)) S('line', { x1: x0 + (c + 1) * cw, x2: x0 + (c + 1) * cw, y1: y0 + r * ch - 8, y2: y0 + (r + 1) * ch + 8, stroke: 'var(--ink)', 'stroke-width': 4 }, sv); if (r === 0 && groupOf(i) !== groupOf(i + 6)) S('line', { x1: x0 + c * cw - 8, x2: x0 + (c + 1) * cw + 8, y1: y0 + ch, y2: y0 + ch, stroke: 'var(--ink)', 'stroke-width': 4 }, sv); }
+    const st = $(id + '-st'); st.innerHTML = ''; st.appendChild(sv);
+    sv.onclick = (e) => { const t = e.target.closest('[data-i]'); if (!t) return; const i = +t.dataset.i; on[i] = (on[i] + 1) % 3; draw(); };
+    const a = on.filter((x) => x === 1).length, b = on.filter((x) => x === 2).length, size = 12 / parts;
+    const fullA = [...Array(parts).keys()].filter((g) => on.every((x, i) => groupOf(i) !== g || x === 1)).length;
+    let msg = `Click a cup once for orange, twice for blue, three times to clear. Each of the ${parts} parts holds ${size} cup${size > 1 ? 's' : ''}.`;
+    if (a + b) msg += `<div>Orange: ${a} of 12 cups (${fr(a, 12)}) · Blue: ${b} of 12 cups (${fr(b, 12)}) · Together: ${fr(a + b, 12)} of the carton.</div>`;
+    if (a && a % size === 0 && fullA * size === a) msg += `<div>The orange cups fill exactly ${fullA} of the ${parts} parts, so orange is also ${fr(fullA, parts)} of the carton.</div>`;
+    $(id + '-o').innerHTML = msg;
+  }
+  draw();
+  return reg(id, { set(a) { on.fill(0); if (a.parts) { parts = a.parts; host.querySelector(`#${id}-p [data-v="${parts}"]`).click(); } (a.orange || []).forEach((i) => { on[i] = 1; }); (a.blue || []).forEach((i) => { on[i] = 2; }); draw(); } });
+}
+
+/* ---------- 5. Fraction strips: add and subtract with mixed numbers ---------- */
+function stripOps(id) {
+  const host = $(id); if (!host) return;
+  host.innerHTML = `<div class="wbox"><form class="ctrl" id="${id}-f"><label>First <input type="text" id="${id}-a" value="1/3"></label><span id="${id}-op"></span><label>Second <input type="text" id="${id}-b" value="1/6"></label><button class="primary" type="submit">Model it</button><button type="button" id="${id}-prev">◀ Back</button><button type="button" id="${id}-next">Next step ▶</button></form>
+  <div class="stage" id="${id}-st"></div><ol class="steps" id="${id}-steps"></ol><div class="out" id="${id}-o"></div></div>`;
+  let op = '+', a = F(1, 3), b = F(1, 6), step = 0, plan = [];
+  const opSeg = seg($(id + '-op'), [['+', '+ add'], ['-', '− take away']], '+', (v) => { op = v; build(); });
+  const pn = (d) => d === 1 ? 'whole strips' : ({ 2: 'halves', 3: 'thirds', 4: 'fourths', 5: 'fifths', 6: 'sixths', 8: 'eighths', 10: 'tenths', 12: 'twelfths' }[d] || `pieces of size 1/${d}`);
+  const split = (f) => ({ w: Math.floor(f.n / f.d), n: f.n % f.d, d: f.d });
+  function build() {
+    const A = parse($(id + '-a').value), B = parse($(id + '-b').value);
+    if (!A || !B || val(A) < 0 || val(B) < 0) { $(id + '-o').innerHTML = 'Type two fractions or mixed numbers such as 3/4 or 4 1/5.'; return; }
+    if (op === '-' && val(B) > val(A)) { $(id + '-o').innerHTML = 'For take-away, the first number (the minuend) must be at least as large as the second.'; return; }
+    a = A; b = B; step = 0;
+    const sa = split(a), sb = split(b);
+    const L = lcm(sa.n ? sa.d : 1, sb.n ? sb.d : 1) || 1;
+    const na = (sa.n * L) / sa.d, nb = (sb.n * L) / sb.d;
+    plan = [];
+    if (op === '+') {
+      plan.push({ t: `Model each addend with fraction strips; each strip is one whole. ${html(a)} uses ${pn(sa.d)}, ${html(b)} uses ${pn(sb.d)}.`, groups: [{ w: sa.w, n: sa.n, d: sa.d, col: 'var(--pen1)' }, { w: sb.w, n: sb.n, d: sb.d, col: 'var(--pen2)' }] });
+      if (sa.d !== sb.d && sa.n && sb.n) plan.push({ t: `The pieces are different sizes, so we can not count them together yet. Cut every piece into pieces of size 1/${L} (the largest size both can be cut into): ${fr(sa.n, sa.d)} = ${fr(na, L)} and ${fr(sb.n, sb.d)} = ${fr(nb, L)}.`, groups: [{ w: sa.w, n: na, d: L, col: 'var(--pen1)' }, { w: sb.w, n: nb, d: L, col: 'var(--pen2)' }] });
+      plan.push({ t: `Join the two sets: ${sa.w + sb.w} whole strip${sa.w + sb.w === 1 ? '' : 's'} and ${na + nb} pieces of size ${fr(1, L)}.`, join: { w: sa.w + sb.w, parts: [[na, 'var(--pen1)'], [nb, 'var(--pen2)']], d: L } });
+      if (na + nb >= L) plan.push({ t: `${na + nb} pieces is more than a whole strip: ${L} of them make 1 whole. Regroup: ${sa.w + sb.w + 1} whole${sa.w + sb.w + 1 === 1 ? '' : 's'} and ${na + nb - L} piece${na + nb - L === 1 ? '' : 's'}.`, join: { w: sa.w + sb.w + 1, parts: [[na + nb - L, 'var(--pen3)']], d: L } });
+    } else {
+      plan.push({ t: `Take-away: model only the minuend ${html(a)}: ${sa.w} whole strip${sa.w === 1 ? '' : 's'} and ${sa.n} piece${sa.n === 1 ? '' : 's'} of size ${fr(1, sa.d)}.`, groups: [{ w: sa.w, n: sa.n, d: sa.d, col: 'var(--pen1)' }] });
+      let cw = sa.w, cn = na;
+      if (sa.d !== L && sa.n) plan.push({ t: `We must take away pieces of size ${fr(1, sb.d)}, so cut the pieces into pieces of size 1/${L}: ${fr(sa.n, sa.d)} = ${fr(na, L)}.`, groups: [{ w: cw, n: cn, d: L, col: 'var(--pen1)' }] });
+      else if (!sa.n && sb.n) plan.push({ t: `We will need pieces of size ${fr(1, L)}.`, groups: [{ w: cw, n: cn, d: L, col: 'var(--pen1)' }] });
+      if (cn < nb) { cw -= 1; cn += L; plan.push({ t: `There are only ${na} small piece${na === 1 ? '' : 's'}, but we need to take away ${nb}. Exchange one whole strip for ${fr(L, L)}: now ${cw} whole${cw === 1 ? '' : 's'} and ${cn} pieces.`, groups: [{ w: cw, n: cn, d: L, col: 'var(--pen1)' }] }); }
+      plan.push({ t: `Take away ${sb.w} whole strip${sb.w === 1 ? '' : 's'} and ${nb} piece${nb === 1 ? '' : 's'} of size ${fr(1, L)} (crossed out).`, groups: [{ w: cw, n: cn, d: L, col: 'var(--pen1)', xw: sb.w, xn: nb }] });
+      plan.push({ t: `What is left: ${cw - sb.w} whole${cw - sb.w === 1 ? '' : 's'} and ${cn - nb} piece${cn - nb === 1 ? '' : 's'} of size ${fr(1, L)}.`, groups: [{ w: cw - sb.w, n: cn - nb, d: L, col: 'var(--pen3)' }] });
+    }
+    draw();
+  }
+  function drawSet(sv, x, y, g, W) {
+    /* wholes: draw up to 4 full strips; more becomes a labeled block */
+    let yy = y; const H = 30;
+    const wholeStrip = (crossed) => { S('rect', { x, y: yy, width: W, height: H, fill: g.col, 'fill-opacity': 0.75, stroke: 'var(--ink)', 'stroke-width': 1.4 }, sv); text(sv, x + W / 2, yy + 20, '1 whole', { fill: '#fff', 'font-weight': 700, 'font-size': 13 }); if (crossed) cross(sv, x, yy, W, H); yy += H + 6; };
+    if (g.w > 4) { S('rect', { x, y: yy, width: W, height: H, fill: g.col, 'fill-opacity': 0.45, stroke: 'var(--ink)', 'stroke-width': 1.4, 'stroke-dasharray': '5 3' }, sv); text(sv, x + W / 2, yy + 20, `${g.w} whole strips${g.xw ? ` (take away ${g.xw})` : ''}`, { 'font-weight': 700 }); yy += H + 6; }
+    else for (let i = 0; i < g.w; i++) wholeStrip(g.xw && i >= g.w - g.xw);
+    if (g.n || g.w === 0) {
+      const bars = Math.max(1, Math.ceil(g.n / g.d));
+      for (let bi = 0; bi < bars; bi++) {
+        for (let i = 0; i < g.d; i++) { const k = bi * g.d + i, on = k < g.n; const px = x + (W * i) / g.d; S('rect', { x: px, y: yy, width: W / g.d, height: H, fill: on ? g.col : 'var(--paper)', 'fill-opacity': on ? 0.75 : 1, stroke: 'var(--ink)', 'stroke-width': 1.2 }, sv); if (g.xn && on && k >= g.n - g.xn) cross(sv, px, yy, W / g.d, H); }
+        yy += H + 6;
+      }
+    }
+    return yy;
+  }
+  function cross(sv, x, y, w, h) { S('line', { x1: x + 3, y1: y + 3, x2: x + w - 3, y2: y + h - 3, stroke: 'var(--warn)', 'stroke-width': 2.5 }, sv); S('line', { x1: x + w - 3, y1: y + 3, x2: x + 3, y2: y + h - 3, stroke: 'var(--warn)', 'stroke-width': 2.5 }, sv); }
+  function draw() {
+    if (!plan.length) return;
+    const P = plan[step]; const sv = svg(720, 330, 'Fraction strip model');
+    let yMax = 0;
+    if (P.groups) {
+      const n = P.groups.length, W = n === 1 ? 600 : 300;
+      P.groups.forEach((g, i) => { const x = n === 1 ? 60 : 40 + i * 350; text(sv, x + W / 2, 18, i === 0 ? (op === '+' ? 'first addend' : 'minuend') : 'second addend', { fill: 'var(--muted)', 'font-size': 12 }); yMax = Math.max(yMax, drawSet(sv, x, 28, g, W)); });
+    } else {
+      const J = P.join; let yy = 28, x = 60, W = 600; text(sv, 360, 18, 'joined together', { fill: 'var(--muted)', 'font-size': 12 });
+      yy = drawSet(sv, x, yy, { w: J.w, n: 0, d: J.d, col: 'var(--pen3)' }, W) - (J.w ? 0 : 36);
+      const total = J.parts.reduce((s2, p) => s2 + p[0], 0); const bars = Math.max(1, Math.ceil(total / J.d));
+      let k = 0; const colAt = (i) => { let c = 0; for (const [cnt, col] of J.parts) { if (i < c + cnt) return col; c += cnt; } return null; };
+      for (let bi = 0; bi < bars; bi++) { for (let i = 0; i < J.d; i++) { const col = colAt(k); S('rect', { x: x + (W * i) / J.d, y: yy, width: W / J.d, height: 30, fill: col || 'var(--paper)', 'fill-opacity': col ? 0.75 : 1, stroke: 'var(--ink)', 'stroke-width': 1.2 }, sv); k++; } yy += 36; }
+      yMax = yy;
+    }
+    sv.setAttribute('viewBox', `0 0 720 ${Math.max(120, yMax + 6)}`);
+    const st = $(id + '-st'); st.innerHTML = ''; st.appendChild(sv);
+    $(id + '-steps').innerHTML = plan.map((p, i) => `<li class="${i === step ? 'now' : i > step ? 'later' : ''}">${i <= step ? p.t : '…'}</li>`).join('');
+    const res = op === '+' ? add(a, b) : sub(a, b);
+    $(id + '-o').innerHTML = step === plan.length - 1 ? `<div class="big">${html(a)} ${op === '+' ? '+' : '−'} ${html(b)} = ${html(res)}</div><div class="help">Number sentence from the model. In simplest form: ${html(res)}${res.d !== 1 && res.n > res.d ? ' = ' + html(res, false) : ''}.</div>` : '';
+    $(id + '-prev').disabled = step === 0; $(id + '-next').disabled = step === plan.length - 1;
+  }
+  $(id + '-f').onsubmit = (e) => { e.preventDefault(); build(); };
+  $(id + '-next').onclick = () => { if (step < plan.length - 1) { step++; draw(); } };
+  $(id + '-prev').onclick = () => { if (step > 0) { step--; draw(); } };
+  build();
+  return reg(id, { set(x) { if (x.a) $(id + '-a').value = x.a; if (x.b) $(id + '-b').value = x.b; if (x.op) { op = x.op; opSeg.set(op); } build(); if (x.run) { step = plan.length - 1; draw(); } } });
+}
+
+/* ---------- 6. Area model for multiplication (paper folding) ---------- */
+function areaModel(id) {
+  const host = $(id); if (!host) return;
+  host.innerHTML = `<div class="wbox"><form class="ctrl" id="${id}-f"><label>Length (cut ↔) <input type="text" id="${id}-a" value="1/2"></label><label>Width (cut ↕) <input type="text" id="${id}-b" value="1/2"></label><button class="primary" type="submit">Fold</button><button type="button" id="${id}-prev">◀ Back</button><button type="button" id="${id}-next">Next step ▶</button></form>
+  <div class="stage" id="${id}-st"></div><p class="help" id="${id}-t" aria-live="polite"></p><div class="out" id="${id}-o"></div></div>`;
+  let a = F(1, 2), b = F(1, 2), step = 3, story = null;
+  function draw() {
+    const W = Math.max(1, Math.ceil(val(a))), H = Math.max(1, Math.ceil(val(b)));
+    const U = Math.min(420 / W, 260 / H), x0 = 70, y0 = 30, sv = svg(720, H * U + 70, 'Area model');
+    const q = a.d, s = b.d; /* columns per unit, rows per unit */
+    /* unit squares */
+    for (let i = 0; i < W; i++) for (let j = 0; j < H; j++) S('rect', { x: x0 + i * U, y: y0 + j * U, width: U, height: U, fill: 'var(--paper)', stroke: 'var(--ink)', 'stroke-width': 2.4 }, sv);
+    const aw = val(a) * U, bh = val(b) * U;
+    if (step >= 1) { S('rect', { x: x0, y: y0, width: aw, height: H * U, fill: 'var(--pen2)', 'fill-opacity': 0.28 }, sv); for (let i = 1; i < W * q; i++) S('line', { x1: x0 + (i * U) / q, x2: x0 + (i * U) / q, y1: y0, y2: y0 + H * U, stroke: 'var(--ink)', 'stroke-width': 1, 'stroke-dasharray': i % q ? '4 3' : '' }, sv); }
+    if (step >= 2) { S('rect', { x: x0, y: y0, width: W * U, height: bh, fill: 'var(--pen1)', 'fill-opacity': 0.22 }, sv); for (let j = 1; j < H * s; j++) S('line', { y1: y0 + (j * U) / s, y2: y0 + (j * U) / s, x1: x0, x2: x0 + W * U, stroke: 'var(--ink)', 'stroke-width': 1, 'stroke-dasharray': j % s ? '4 3' : '' }, sv); }
+    if (step >= 3) S('rect', { x: x0, y: y0, width: aw, height: bh, fill: 'var(--answer)', 'fill-opacity': 0.55, stroke: 'var(--pen1)', 'stroke-width': 3 }, sv);
+    /* dimension labels */
+    if (step >= 1) { S('line', { x1: x0, x2: x0 + aw, y1: y0 + H * U + 16, y2: y0 + H * U + 16, stroke: 'var(--pen2)', 'stroke-width': 3 }, sv); svgFrac(sv, x0 + aw / 2, y0 + H * U + 34, a, 13, 'var(--pen2)'); }
+    if (step >= 2) { S('line', { x1: x0 - 16, x2: x0 - 16, y1: y0, y2: y0 + bh, stroke: 'var(--pen1)', 'stroke-width': 3 }, sv); svgFrac(sv, x0 - 38, y0 + bh / 2 - 6, b, 13, 'var(--pen1)'); }
+    text(sv, x0 + W * U + 60, y0 + 20, W * H > 1 ? 'each bold square = 1' : '1 unit square', { 'font-size': 12, fill: 'var(--muted)' });
+    const st = $(id + '-st'); st.innerHTML = ''; st.appendChild(sv);
+    const cells = a.n * b.n, per = q * s, prod = mul(a, b);
+    const L = story || {};
+    const T = [
+      `Start with a unit square: its sides are 1 unit, so its area is 1 square unit.`,
+      `${L.s1 || `Cut the square into ${q} equal columns and shade ${a.n} of them: the shaded strip is ${html(a)} unit long.`}`,
+      `${L.s2 || `Cut the other way into ${s} equal rows and shade ${b.n}: the strip is ${html(b)} unit wide.`}`,
+      `${L.s3 || `The double-shaded rectangle has length ${html(a)} and width ${html(b)}. Count it in equal pieces of the whole: ${cells} of the ${per} equal pieces in one unit square.`}`];
+    $(id + '-t').innerHTML = T[step];
+    $(id + '-o').innerHTML = step === 3 ? `<div>Area = length × width, and the area is ${cells} piece${cells === 1 ? '' : 's'}, each worth ${fr(1, per)} of the unit square.</div><div class="big">${html(a)} × ${html(b)} = ${fr(cells, per)}${prod.d !== per ? ' = ' + html(prod) : ''}</div>` : '';
+    $(id + '-prev').disabled = step === 0; $(id + '-next').disabled = step === 3;
+  }
+  $(id + '-f').onsubmit = (e) => { e.preventDefault(); const A = parse($(id + '-a').value), B = parse($(id + '-b').value); if (!A || !B || val(A) <= 0 || val(B) <= 0 || val(A) > 3 || val(B) > 2) { $(id + '-o').innerHTML = 'Use positive fractions; length up to 3 and width up to 2.'; return; } a = A; b = B; story = null; step = 0; draw(); };
+  $(id + '-next').onclick = () => { if (step < 3) { step++; draw(); } };
+  $(id + '-prev').onclick = () => { if (step > 0) { step--; draw(); } };
+  draw();
+  return reg(id, { set(x) { if (x.a) { $(id + '-a').value = x.a; a = parse(x.a); } if (x.b) { $(id + '-b').value = x.b; b = parse(x.b); } story = x.story || null; step = x.step != null ? x.step : 0; draw(); } });
+}
+
+/* ---------- 7. Number line for fraction operations ---------- */
+function numberLine(id) {
+  const host = $(id); if (!host) return;
+  host.innerHTML = `<div class="wbox"><div class="ctrl"><span id="${id}-m"></span></div><form class="ctrl" id="${id}-f"><label><span id="${id}-la">a</span> <input type="text" id="${id}-a" value="4 3/4"></label><label><span id="${id}-lb">b</span> <input type="text" id="${id}-b" value="1/2"></label><button class="primary" type="submit">Show on the number line</button></form>
+  <div class="stage" id="${id}-st"></div><div class="out" id="${id}-o"></div></div>`;
+  let mode = 'div';
+  const MODES = { div: ['Divide: how many b’s in a?', 'dividend a', 'divisor b'], of: ['Fraction of an amount', 'amount a', 'fraction b of it'], whole: ['Find the whole', 'part a', 'is this fraction b of the whole'], add: ['Add (join)', 'a', 'b'], sub: ['Subtract (take away)', 'a', 'b'] };
+  const mseg = seg($(id + '-m'), Object.entries(MODES).map(([k, v]) => [k, v[0]]), mode, (m) => { mode = m; labels(); run(); });
+  function labels() { $(id + '-la').textContent = MODES[mode][1]; $(id + '-lb').textContent = MODES[mode][2]; }
+  function axis(sv, M, x0, X, y, den) {
+    S('line', { x1: x0 - 10, x2: x0 + M * X + 14, y1: y, y2: y, stroke: 'var(--ink)', 'stroke-width': 2 }, sv);
+    S('polygon', { points: `${x0 + M * X + 20},${y} ${x0 + M * X + 10},${y - 5} ${x0 + M * X + 10},${y + 5}`, fill: 'var(--ink)' }, sv);
+    const step = M * den <= 120 ? den : M * den <= 240 ? den / gcd(den, 2) : 1;
+    for (let i = 0; i <= M * step; i++) { const x = x0 + (i / step) * X, maj = i % step === 0; S('line', { x1: x, x2: x, y1: y - (maj ? 10 : 5), y2: y + (maj ? 10 : 5), stroke: 'var(--ink)', 'stroke-width': maj ? 2 : 1 }, sv); if (maj) text(sv, x, y + 28, String(i / step), { 'font-size': 14, 'font-weight': 700 }); }
+  }
+  function arc(sv, x1, x2, y, col, dashed, label) {
+    const h = Math.min(46, Math.max(16, (x2 - x1) * 0.45));
+    S('path', { d: `M${x1},${y} Q${(x1 + x2) / 2},${y - h * 2} ${x2},${y}`, fill: 'none', stroke: col, 'stroke-width': 2.6, 'stroke-dasharray': dashed ? '6 4' : '' }, sv);
+    S('polygon', { points: `${x2},${y} ${x2 - 7},${y - 9} ${x2 + 2},${y - 10}`, fill: col }, sv);
+    if (label) text(sv, (x1 + x2) / 2, y - h - 6, label, { 'font-size': 12, fill: col, 'font-weight': 700 });
+  }
+  function run() {
+    const A = parse($(id + '-a').value), B = parse($(id + '-b').value), out = $(id + '-o');
+    if (!A || !B || val(A) < 0 || val(B) <= 0) { out.innerHTML = 'Enter positive fractions or mixed numbers, such as 4 3/4 and 1/2.'; return; }
+    const sv = svg(720, 208, 'Number line'); const x0 = 40; let msg = '';
+    if (mode === 'div') {
+      const q = div(A, B), k = Math.floor(val(q) + 1e-9), r = sub(A, mul(F(k), B));
+      const M = Math.max(1, Math.ceil(Math.max(val(A), val(B)) - 1e-9)); const X = 640 / M, den = lcm(A.d, B.d); axis(sv, M, x0, X, 130, den);
+      S('line', { x1: x0, x2: x0 + val(A) * X, y1: 170, y2: 170, stroke: 'var(--pen2)', 'stroke-width': 7, 'stroke-linecap': 'round' }, sv); svgFrac(sv, x0 + val(A) * X, 188, A, 12, 'var(--pen2)');
+      for (let i = 0; i < k; i++) arc(sv, x0 + i * val(B) * X, x0 + (i + 1) * val(B) * X, 128, 'var(--pen1)', false, String(i + 1));
+      if (r.n) { const xs = x0 + k * val(B) * X; arc(sv, xs, xs + val(B) * X, 128, 'var(--muted)', true, ''); S('line', { x1: xs, x2: xs + val(r) * X, y1: 118, y2: 118, stroke: 'var(--pen3)', 'stroke-width': 7, 'stroke-linecap': 'round' }, sv); svgFrac(sv, xs + val(r) * X / 2, 84, div(r, B), 11, 'var(--pen3)'); }
+      const ques = val(A) >= val(B) ? `How many ${html(B)}’s are in ${html(A)}?` : `How much of ${html(B)} is ${html(A)}?`;
+      const rFrac = div(r, B);
+      msg = `<div><b>Question:</b> ${ques}</div><div>${k} full jump${k === 1 ? '' : 's'} of ${html(B)}${r.n ? ` fit, with ${html(r)} left. That leftover is ${html(rFrac, false)} of one jump (count the small ticks: ${r.n * den / r.d} of the ${B.n * den / B.d} ticks in a jump).` : ' fit exactly.'}</div><div class="big">${html(A)} ÷ ${html(B)} = ${html(q)}</div><div class="help">Check with multiplication: ${html(q)} × ${html(B)} = ${html(mul(q, B))}.</div>`;
+    } else if (mode === 'of') {
+      const res = mul(B, A); const M = Math.max(1, Math.ceil(val(A) - 1e-9)); const X = 640 / M; axis(sv, M, x0, X, 130, lcm(A.d, 1));
+      S('line', { x1: x0, x2: x0 + val(A) * X, y1: 170, y2: 170, stroke: 'var(--pen2)', 'stroke-width': 7, 'stroke-linecap': 'round' }, sv); svgFrac(sv, x0 + val(A) * X, 188, A, 12, 'var(--pen2)');
+      for (let i = 0; i <= B.d; i++) { const x = x0 + (i * val(A) * X) / B.d; S('line', { x1: x, x2: x, y1: 92, y2: 112, stroke: 'var(--pen1)', 'stroke-width': 2 }, sv); }
+      S('rect', { x: x0, y: 94, width: (B.n / B.d) * val(A) * X, height: 16, fill: 'var(--pen1)', 'fill-opacity': 0.5 }, sv);
+      S('line', { x1: x0, x2: x0 + val(A) * X, y1: 102, y2: 102, stroke: 'var(--pen1)', 'stroke-width': 1.5 }, sv);
+      svgFrac(sv, x0 + val(res) * X, 70, res, 12, 'var(--pen1)');
+      msg = `<div>Cut ${html(A)} into ${B.d} equal parts; each part is ${html(div(A, F(B.d)))}. Take ${B.n} of those parts.</div><div class="big">${html(B)} of ${html(A)} = ${html(B)} × ${html(A)} = ${html(res)}</div>`;
+    } else if (mode === 'whole') {
+      if (val(B) > 1 || B.d === 1) { out.innerHTML = 'For “find the whole,” b should be a fraction less than 1, such as 3/4.'; return; }
+      const W = div(A, B), part = div(A, F(B.n)); const M = Math.max(1, Math.ceil(val(W) - 1e-9)); const X = 640 / M; axis(sv, M, x0, X, 130, 1);
+      for (let i = 0; i < B.d; i++) { const x = x0 + i * val(part) * X; S('rect', { x, y: 94, width: val(part) * X, height: 18, fill: i < B.n ? 'var(--pen2)' : 'var(--paper)', 'fill-opacity': i < B.n ? 0.55 : 1, stroke: 'var(--ink)', 'stroke-width': 1.4 }, sv); }
+      svgFrac(sv, x0 + val(A) * X / 2, 76, A, 12, 'var(--pen2)'); text(sv, x0 + val(A) * X / 2, 60, 'known part', { 'font-size': 11, fill: 'var(--pen2)' });
+      S('line', { x1: x0, x2: x0 + val(W) * X, y1: 170, y2: 170, stroke: 'var(--pen3)', 'stroke-width': 7, 'stroke-linecap': 'round' }, sv); svgFrac(sv, x0 + val(W) * X, 188, W, 12, 'var(--pen3)');
+      msg = `<div>${html(A)} is ${B.n} of the ${B.d} equal parts of the whole, so one part is ${html(A)} ÷ ${B.n} = ${html(part)}. The whole is ${B.d} parts: ${B.d} × ${html(part)} = ${html(W)}.</div><div class="big">${html(B)} of ${html(W)} = ${html(A)}, so the whole is ${html(W)}</div><div class="help">As a division: ${html(A)} ÷ ${html(B)} = ${html(W)}.</div>`;
+    } else {
+      const res = mode === 'add' ? add(A, B) : sub(A, B);
+      if (val(res) < 0) { out.innerHTML = 'For take-away, a must be at least b.'; return; }
+      const M = Math.max(1, Math.ceil(Math.max(val(A), val(res)) - 1e-9)); const X = 640 / M; axis(sv, M, x0, X, 130, lcm(A.d, B.d));
+      S('line', { x1: x0, x2: x0 + val(A) * X, y1: 170, y2: 170, stroke: 'var(--pen2)', 'stroke-width': 7, 'stroke-linecap': 'round' }, sv); svgFrac(sv, x0 + val(A) * X, 188, A, 12, 'var(--pen2)');
+      if (mode === 'add') arc(sv, x0 + val(A) * X, x0 + val(res) * X, 128, 'var(--pen1)', false, '+ ' + txt(B)); else arc(sv, x0 + val(A) * X, x0 + val(res) * X, 128, 'var(--pen1)', false, '− ' + txt(B));
+      svgFrac(sv, x0 + val(res) * X, 70, res, 12, 'var(--pen1)');
+      msg = `<div class="big">${html(A)} ${mode === 'add' ? '+' : '−'} ${html(B)} = ${html(res)}</div>`;
+    }
+    const st = $(id + '-st'); st.innerHTML = ''; st.appendChild(sv); out.innerHTML = msg;
+  }
+  $(id + '-f').onsubmit = (e) => { e.preventDefault(); run(); };
+  labels(); run();
+  return reg(id, { set(x) { if (x.mode) { mode = x.mode; mseg.set(mode); labels(); } if (x.a) $(id + '-a').value = x.a; if (x.b) $(id + '-b').value = x.b; run(); } });
+}
+
+/* ---------- 8. Distributive property rectangle ---------- */
+function distRect(id) {
+  const host = $(id); if (!host) return;
+  host.innerHTML = `<div class="wbox"><form class="ctrl" id="${id}-f"><label>Mixed number <input type="text" id="${id}-a" value="5 1/4"></label><span>×</span><label>Factor <input type="text" id="${id}-b" value="8"></label><button class="primary" type="submit">Split it</button></form><div class="stage" id="${id}-st"></div><div class="out" id="${id}-o"></div></div>`;
+  function run() {
+    const A = parse($(id + '-a').value), B = parse($(id + '-b').value); if (!A || !B || val(A) <= 0 || val(B) <= 0) return;
+    const w = Math.floor(val(A)), f = sub(A, F(w)); const sv = svg(720, 200, 'Distributive property');
+    const tot = 560, wx = f.n ? tot * (w / val(A)) : tot, fx = tot - wx;
+    S('rect', { x: 60, y: 30, width: wx, height: 120, fill: 'var(--pen2)', 'fill-opacity': 0.35, stroke: 'var(--ink)', 'stroke-width': 2 }, sv);
+    if (f.n) S('rect', { x: 60 + wx, y: 30, width: fx, height: 120, fill: 'var(--pen1)', 'fill-opacity': 0.35, stroke: 'var(--ink)', 'stroke-width': 2 }, sv);
+    text(sv, 60 + wx / 2, 22, String(w), { 'font-weight': 700, fill: 'var(--pen2)' }); if (f.n) svgFrac(sv, 60 + wx + fx / 2, 12, f, 11, 'var(--pen1)');
+    svgFrac(sv, 36, 86, B, 12);
+    text(sv, 60 + wx / 2, 96, `${w} × ${txt(B)} = ${txt(mul(F(w), B))}`, { 'font-weight': 700 });
+    if (f.n && fx > 60) text(sv, 60 + wx + fx / 2, 96, txt(mul(f, B)), { 'font-weight': 700 });
+    const st = $(id + '-st'); st.innerHTML = ''; st.appendChild(sv);
+    $(id + '-o').innerHTML = `<div>${html(A)} × ${html(B)} = (${w} + ${html(f)}) × ${html(B)} = ${w} × ${html(B)} + ${html(f)} × ${html(B)} &nbsp;<span class="pill">distributive property</span></div><div class="big">= ${html(mul(F(w), B))} + ${html(mul(f, B))} = ${html(mul(A, B))}</div>`;
+  }
+  $(id + '-f').onsubmit = (e) => { e.preventDefault(); run(); }; run();
+  return reg(id, { set(x) { if (x.a) $(id + '-a').value = x.a; if (x.b) $(id + '-b').value = x.b; run(); } });
+}
+
+/* ---------- mount ---------- */
+patternBlocks('w-pb'); fractionWall('w-wall'); fractionWall('w-wall2', [2, 3, 4, 5, 6, 8, 10, 12, 15, 20]); sameWhole('w-same'); eggCarton('w-egg');
+stripOps('w-strip'); stripOps('w-strip2'); areaModel('w-area'); areaModel('w-area2'); numberLine('w-nl'); numberLine('w-nl2'); numberLine('w-nl3'); numberLine('w-nl4'); distRect('w-dist');
+
+/* ---------- notes: quick checks ---------- */
+K.classifier('w-isfrac', [
+  { q: fr(3, 7), a: ['Fraction'], why: 'A ratio of whole numbers with a nonzero denominator.' },
+  { q: '0.75', a: ['Fraction'], why: 'It is not written in fraction form, but 0.75 = 75/100 = 3/4, a fraction.' },
+  { q: `−${fr(2, 5)}`, a: ['Not a fraction'], why: 'In this course “fraction” means a non-negative number; −2/5 is a rational number (Chapter 9), not a fraction.' },
+  { q: '6', a: ['Fraction'], why: '6 = 6/1, a ratio of whole numbers.' },
+  { q: fr(5, 0), a: ['Not a fraction'], why: 'The denominator can not be 0: division by zero is undefined.' },
+  { q: '√2', a: ['Not a fraction'], why: '√2 can not be written as a ratio of whole numbers (Chapter 9: it is irrational).' },
+  { q: '0', a: ['Fraction'], why: '0 = 0/1, a non-negative ratio of whole numbers.' },
+  { q: '2 ⅓', a: ['Fraction'], why: 'A mixed number: 2 ⅓ = 7/3.' },
+], [{ name: '', opts: ['Fraction', 'Not a fraction'] }]);
+K.classifier('w-cmp', [
+  { q: `${fr(5, 8)} ☐ ${fr(7, 11)}`, a: ['<'], why: 'Cross-multiply: 5 · 11 = 55 and 8 · 7 = 56; 55 < 56, so 5/8 < 7/11 (Theorem 6.2).' },
+  { q: `${fr(12, 18)} ☐ ${fr(10, 15)}`, a: ['='], why: '12 · 15 = 180 = 18 · 10, so the fractions are equal (both are 2/3).' },
+  { q: `${fr(5, 6)} ☐ ${fr(13, 15)}`, a: ['<'], why: '5/6 is 1/6 away from 1 and 13/15 is 2/15 away; 2/15 < 1/6 (= 2.5/15), so 13/15 is closer to 1 and larger.' },
+  { q: `${fr(13, 20)} ☐ ${fr(17, 32)}`, a: ['>'], why: 'Benchmark ½: 13/20 is more than 10/20 by 3/20, and 17/32 is more than 16/32 by only 1/32.' },
+  { q: `${fr(3, 7)} ☐ ${fr(3, 8)}`, a: ['>'], why: 'Same numerator: sevenths are larger pieces than eighths, so 3 sevenths is more.' },
+], [{ name: '', opts: ['<', '=', '>'] }]);
+K.classifier('w-hmhm', [
+  { q: `A ribbon is 3 ½ yards long. How many ¾-yard bows can be cut from it?`, a: ['How many…?'], why: 'How many ¾’s are in 3 ½? The dividend is larger than the divisor: 3 ½ ÷ ¾ = 4 ⅔ bows.' },
+  { q: `A recipe needs ⅔ cup of milk and you have ½ cup. How much of the recipe can you make?`, a: ['How much…?'], why: 'How much of ⅔ is ½? The dividend is smaller than the divisor: ½ ÷ ⅔ = ¾ of the recipe.' },
+  { q: `How many ⅜-inch spacers fit in a 3-inch gap?`, a: ['How many…?'], why: '3 ÷ ⅜ = 8 spacers.' },
+  { q: `A bag holds ⅘ pound of seed. You have ⅖ pound. How much of a bag is that?`, a: ['How much…?'], why: '⅖ ÷ ⅘ = ½ of a bag.' },
+], [{ name: '', opts: ['How many…?', 'How much…?'] }]);
+K.classifier('w-op64', [
+  { q: '1. Fence post: 1 ½ ft underground and 4 ft above ground. Total length?', a: ['Addition'], why: '4 + 1 ½ = 5 ½ feet.' },
+  { q: '2. Had 3 lb of granola; 1 ¾ lb left. How much eaten?', a: ['Subtraction'], why: '3 − 1 ¾ = 1 ¼ pounds.' },
+  { q: '3. Ate ¾ of the ⅜ of a cake that was left. How much of the whole cake?', a: ['Multiplication'], why: '¾ of ⅜: ¾ × ⅜ = 9/32 of the cake.' },
+  { q: '7. ¾ cup fills a feeder. How many feeders from 4 ½ cups?', a: ['Division'], why: 'How many ¾’s are in 4 ½? 4 ½ ÷ ¾ = 6 feeders.' },
+  { q: '10. 1 ⅘ lb of cheese for 3 pans. Cheese per pan?', a: ['Division'], why: 'Sharing: 1 ⅘ ÷ 3 = ⅗ pound per pan.' },
+  { q: '11. Watched ⅔ of a 6 ½-minute video. Minutes watched?', a: ['Multiplication'], why: '⅔ × 6 ½ = 4 ⅓ minutes.' },
+  { q: '15. ½ can of paint covers ⅔ of a bookcase. Paint for the whole bookcase?', a: ['Division'], why: 'Find the whole: ½ ÷ ⅔ = ¾ can (⅔ of the whole is ½ can).' },
+], [{ name: '', opts: ['Addition', 'Subtraction', 'Multiplication', 'Division'] }]);
+
+/* ---------- practice lab ---------- */
+const rf = (maxd = 12, proper = true) => { const d = rint(2, maxd); const n = proper ? rint(1, d - 1) : rint(1, 2 * d); return F(n, d); };
+const nontriv = (f) => f.d !== 1;
+function pairUnlike(maxd = 12) { let a, b; do { a = rf(maxd); b = rf(maxd); } while (a.d === b.d || eq(a, b)); return [a, b]; }
+K.practice('w-practice', {
+  cmp: { name: 'Compare fractions', gen() { const [a, b] = pairUnlike(); const c = val(a) < val(b) ? '<' : val(a) > val(b) ? '>' : '='; return { text: `Which symbol makes this true? &nbsp; ${html(a)} ☐ ${html(b)}`, opts: ['<', '=', '>'], ans: c, show: () => `Cross-multiply: ${a.n} · ${b.d} = ${a.n * b.d} and ${a.d} · ${b.n} = ${a.d * b.n}. Since ${a.n * b.d} ${c} ${a.d * b.n}, ${html(a)} ${c} ${html(b)}. With a common denominator: ${fr(a.n * b.d, a.d * b.d)} ${c} ${fr(b.n * a.d, a.d * b.d)}.` }; } },
+  simp: { name: 'Simplest form', gen() { const f = rf(12); const k = rint(2, 6); const big = { n: f.n * k, d: f.d * k }; return { text: `Write ${fr(big.n, big.d)} in simplest form.`, ans: txt(f, false), ansHTML: html(f, false), check: (s) => { const g = parse(s); return !!g && eq(g, f) && s.includes('/') && gcd(+s.split('/')[0], +s.split('/')[1]) === 1; }, show: () => `GCF(${big.n}, ${big.d}) = ${gcd(big.n, big.d)}. By Theorem 6.1, divide numerator and denominator by it: ${fr(big.n, big.d)} = ${html(f, false)}.` }; } },
+  add: { name: 'Add and subtract', gen() { const [a, b] = pairUnlike(10); const o = pick(['+', '−']); const [x, y] = o === '−' && val(a) < val(b) ? [b, a] : [a, b]; const r = o === '+' ? add(x, y) : sub(x, y); const L = lcm(x.d, y.d); return { text: `Compute ${html(x)} ${o} ${html(y)}.`, ans: txt(r), ansHTML: html(r), check: K.chkFrac(r), show: () => `Common denominator ${L}: ${fr(x.n * L / x.d, L)} ${o} ${fr(y.n * L / y.d, L)} = ${fr(o === '+' ? (x.n * L / x.d + y.n * L / y.d) : (x.n * L / x.d - y.n * L / y.d), L)} = ${html(r)}.` }; } },
+  mixsub: { name: 'Mixed-number take-away', gen() { const d = pick([4, 5, 6, 8, 12]); const w1 = rint(3, 9), w2 = rint(1, w1 - 1); const n1 = rint(1, d - 2), n2 = rint(n1 + 1, d - 1); const a = F(w1 * d + n1, d), b = F(w2 * d + n2, d), r = sub(a, b); return { text: `Use the exchange idea to compute ${w1}${fr(n1, d)} − ${w2}${fr(n2, d)} without changing to improper fractions.`, ans: txt(r), ansHTML: html(r), check: K.chkFrac(r), show: () => `${fr(n1, d)} is less than ${fr(n2, d)}, so exchange 1 whole for ${fr(d, d)}: ${w1}${fr(n1, d)} = ${w1 - 1}${fr(n1 + d, d)}. Then (${w1 - 1} − ${w2}) and (${fr(n1 + d, d)} − ${fr(n2, d)}) give ${w1 - 1 - w2}${fr(n1 + d - n2, d)} = ${html(r)}.` }; } },
+  mul: { name: 'Multiply', gen() { const a = rf(8), b = rf(8); const r = mul(a, b); return { text: `Compute ${html(a)} × ${html(b)} and describe the area model.`, ans: txt(r), ansHTML: html(r), check: K.chkFrac(r), show: () => `Cut a unit square into ${a.d} columns and ${b.d} rows (${a.d * b.d} equal pieces). The ${html(a)}-by-${html(b)} rectangle covers ${a.n} × ${b.n} = ${a.n * b.n} pieces: ${fr(a.n * b.n, a.d * b.d)}${a.n * b.n !== r.n ? ' = ' + html(r) : ''}.` }; } },
+  div: { name: 'Divide', gen() { const a = rf(8, false), b = rf(8); const r = div(a, b); return { text: `Compute ${html(a)} ÷ ${html(b)}. State the “how many” or “how much” question.`, ans: txt(r), ansHTML: html(r), check: K.chkFrac(r), show: () => { const L = lcm(a.d, b.d); const an = a.n * L / a.d, bn = b.n * L / b.d; return `${val(a) >= val(b) ? `How many ${html(b)}’s are in ${html(a)}?` : `How much of ${html(b)} is ${html(a)}?`} With common denominators: ${fr(an, L)} ÷ ${fr(bn, L)} = ${an} ÷ ${bn} = ${html(r)} (count pieces of size ${fr(1, L)}). Algorithm check: ${html(a)} × ${html(F(b.d, b.n), false)} = ${html(r)}.`; } }; } },
+  est: { name: 'Where does the answer lie?', gen() { const a = F(rint(1, 9), rint(2, 9)), b = F(rint(1, 9), rint(2, 9)); if (eq(a, b) || val(a) === 1 || val(b) === 1) return this.gen(); const o = pick(['×', '÷']); const r = o === '×' ? mul(a, b) : div(a, b); const lo = Math.min(val(a), val(b)), hi = Math.max(val(a), val(b)); const c = val(r) < lo ? 'A: left of both' : val(r) > hi ? 'C: right of both' : 'B: between them'; return { text: `Without computing exactly: is ${html(a)} ${o} ${html(b)} to the left of both numbers (A), between them (B), or to the right of both (C)?`, opts: ['A: left of both', 'B: between them', 'C: right of both'], ans: c, show: () => `${html(a)} ${o} ${html(b)} = ${html(r)} ≈ ${K.fmt(val(r), 3)}. ${o === '×' ? 'Multiplying by a number less than 1 makes a smaller result; by a number greater than 1, a larger one.' : 'Dividing by a number less than 1 makes a larger result; by a number greater than 1, a smaller one.'}` }; } },
+});
+})();
+
+/* ---------- self-study quiz ---------- */
+(() => {
+const { fr, F, chkFrac, chkNum } = K;
+K.quiz('w-quiz', [
+  { topic: 'Pattern blocks', q: `If the <b>trapezoid</b> represents ${fr(3, 4)}, what fraction does the <b>blue rhombus</b> represent?`, ans: '1/2', ansHTML: fr(1, 2), check: chkFrac(F(1, 2)),
+    sol: `<p>A trapezoid is 3 triangles, so 3 triangles = ${fr(3, 4)} and 1 triangle = ${fr(1, 4)}.</p><p>One whole is 4 triangles (a trapezoid plus one triangle).</p><p>The rhombus is 2 triangles = 2 × ${fr(1, 4)} = ${fr(2, 4)} = ${fr(1, 2)}.</p>` },
+  { topic: 'Pattern blocks', q: `If one <b>hexagon</b> represents ${fr(2, 3)}, which set of blocks shows <b>1</b>?`, opts: ['one hexagon and one trapezoid', 'one hexagon and one rhombus', 'two hexagons', 'one hexagon and one triangle'], ans: 'one hexagon and one trapezoid',
+    sol: `<p>The hexagon is 6 triangles = ${fr(2, 3)}, so ${fr(1, 3)} is 3 triangles (a trapezoid).</p><p>1 = ${fr(3, 3)} = 9 triangles = one hexagon (6) + one trapezoid (3).</p>` },
+  { topic: 'Comparing', q: `A student says “${fr(13, 20)} is smaller than ${fr(17, 32)} because 13 &lt; 17 and 20 &lt; 32.” Which is actually larger?`, opts: [`${fr(13, 20)}`, `${fr(17, 32)}`, 'They are equal'], ans: `${fr(13, 20)}`,
+    sol: `<p>Comparing numerators and denominators separately is not valid; a fraction is a single number.</p><p><b>Benchmark ½:</b> ${fr(13, 20)} is ${fr(3, 20)} more than ${fr(10, 20)} = ½, while ${fr(17, 32)} is only ${fr(1, 32)} more than ${fr(16, 32)} = ½.</p><p><b>Cross-multiplication check:</b> 13 · 32 = 416 and 20 · 17 = 340; 416 &gt; 340, so ${fr(13, 20)} &gt; ${fr(17, 32)}.</p>` },
+  { topic: 'Comparing', q: `Use Definition 6.2 (cross-products) to decide: is ${fr(24, 36)} equal to ${fr(10, 15)}? Type <b>yes</b> or <b>no</b>.`, ans: 'yes',
+    sol: `<p>${fr(24, 36)} = ${fr(10, 15)} exactly when 24 · 15 = 36 · 10.</p><p>24 · 15 = 360 and 36 · 10 = 360, so <b>yes</b>, they are equal (both simplify to ${fr(2, 3)}).</p>` },
+  { topic: 'Density', q: `Find a fraction between ${fr(3, 5)} and ${fr(2, 3)}. (Any correct fraction is accepted.)`, ans: '19/30', ansHTML: `for example ${fr(19, 30)}`, check: (s) => { const f = K.parse(s); return !!f && K.val(f) > 0.6 + 1e-12 && K.val(f) < 2 / 3 - 1e-12; },
+    sol: `<p>Common denominator 15: ${fr(9, 15)} and ${fr(10, 15)} have nothing between them with denominator 15, so use 30: ${fr(18, 30)} and ${fr(20, 30)}. Then ${fr(19, 30)} lies between.</p><p>Another way: the average (${fr(3, 5)} + ${fr(2, 3)}) ÷ 2 = ${fr(19, 30)}; or add numerators and denominators: ${fr(5, 8)} also works.</p><p>This is the <b>density property</b>: between any two fractions there is always another fraction.</p>` },
+  { topic: 'Add / subtract', q: `Emma ate ${fr(1, 3)} of a coffee cake for breakfast and ${fr(1, 6)} later. How much did she eat altogether?`, ans: '1/2', ansHTML: `${fr(1, 2)} (or ${fr(3, 6)}) of the cake`, check: chkFrac(F(1, 2)),
+    sol: `<p>Model with fraction strips or an egg carton (12 cups = 1 cake): ${fr(1, 3)} = 4 cups and ${fr(1, 6)} = 2 cups.</p><p>Together 6 of 12 cups = ${fr(6, 12)} = ${fr(1, 2)} of the cake.</p><p>Symbolically: ${fr(1, 3)} + ${fr(1, 6)} = ${fr(2, 6)} + ${fr(1, 6)} = ${fr(3, 6)} = ${fr(1, 2)}.</p>` },
+  { topic: 'Add / subtract', q: `Compute 21${fr(7, 12)} − 14${fr(11, 12)} using an exchange (do not convert to improper fractions).`, ans: '6 2/3', ansHTML: `6${fr(8, 12)} = 6${fr(2, 3)}`, check: chkFrac(F(20, 3)),
+    sol: `<p>${fr(7, 12)} is less than ${fr(11, 12)}, so exchange one whole for ${fr(12, 12)}: 21${fr(7, 12)} = 20${fr(19, 12)}.</p><p>Wholes: 20 − 14 = 6. Parts: ${fr(19, 12)} − ${fr(11, 12)} = ${fr(8, 12)}.</p><p>Result: 6${fr(8, 12)} = 6${fr(2, 3)}.</p><p><i>Equal additions alternative:</i> add ${fr(1, 12)} to both: 21${fr(8, 12)} − 15 = 6${fr(8, 12)}.</p>` },
+  { topic: 'Area model', q: `On a unit square cut into 3 columns and 4 rows, a rectangle ${fr(2, 3)} long and ${fr(3, 4)} wide is double-shaded. How many of the 12 small pieces are double-shaded? (Type a number; then read the solution to see which product it shows.)`, ans: '6', ansHTML: `6 pieces: ${fr(2, 3)} × ${fr(3, 4)} = ${fr(6, 12)}`, check: chkNum(6, 0.001),
+    sol: `<p>The rectangle covers 2 of the 3 columns and 3 of the 4 rows, so 2 × 3 = 6 of the 12 equal pieces.</p><p>Because area = length × width, ${fr(2, 3)} × ${fr(3, 4)} = ${fr(6, 12)} (= ${fr(1, 2)}).</p><p>In the brownie story, the class ate ${fr(3, 4)} <i>of</i> the ${fr(2, 3)} pan: ${fr(6, 12)} of the original pan.</p>` },
+  { topic: 'Multiply', q: `Rosie watched ${fr(2, 3)} of a 6${fr(1, 2)}-minute video. How many minutes did she watch?`, ans: '4 1/3', ansHTML: `4${fr(1, 3)} minutes`, check: chkFrac(F(13, 3)),
+    sol: `<p>Take ${fr(2, 3)} of 6${fr(1, 2)}: split 6${fr(1, 2)} into 3 equal parts. 6${fr(1, 2)} = ${fr(13, 2)}, so each part is ${fr(13, 6)} = 2${fr(1, 6)} minutes.</p><p>Two parts: 2 × 2${fr(1, 6)} = 4${fr(2, 6)} = 4${fr(1, 3)} minutes.</p><p>Number sentence: ${fr(2, 3)} × 6${fr(1, 2)} = 4${fr(1, 3)}.</p>` },
+  { topic: 'Divide', q: `Tom has 4${fr(3, 4)} feet of wire to cut into ${fr(1, 2)}-foot pieces. How many <b>full</b> pieces can he make?`, ans: '9', check: chkNum(9, 0.001),
+    sol: `<p>Ask: <i>How many ${fr(1, 2)}’s are in 4${fr(3, 4)}?</i> On a number line, jumps of ${fr(1, 2)} from 0 land on ½, 1, …, 4½: that is 9 full jumps.</p><p>${fr(1, 4)} foot is left over, which is ${fr(1, 2)} of a jump, so 4${fr(3, 4)} ÷ ${fr(1, 2)} = 9${fr(1, 2)}.</p><p>Tom makes <b>9</b> full pieces with ${fr(1, 4)} ft of wire left. Check: 9${fr(1, 2)} × ${fr(1, 2)} = 4${fr(3, 4)}.</p>` },
+  { topic: 'Divide', q: `A recipe needs ${fr(1, 2)} cup of sugar, but Ashley has only ${fr(1, 3)} cup. How much of the recipe can she make?`, ans: '2/3', ansHTML: `${fr(2, 3)} of the recipe`, check: chkFrac(F(2, 3)),
+    sol: `<p>Ask: <i>How much of ${fr(1, 2)} is ${fr(1, 3)}?</i> (dividend smaller than divisor).</p><p>Use sixths on the number line: ${fr(1, 2)} = ${fr(3, 6)} and ${fr(1, 3)} = ${fr(2, 6)}. One recipe is 3 sixths; she has 2 sixths, which is 2 out of 3 of a recipe.</p><p>${fr(1, 3)} ÷ ${fr(1, 2)} = ${fr(2, 3)}.</p>` },
+  { topic: 'Find the whole', q: `Asa’s rope is now ${fr(3, 4)} of its original length. It is 5 feet long now. What was the original length?`, ans: '6 2/3', ansHTML: `6${fr(2, 3)} feet`, check: chkFrac(F(20, 3)),
+    sol: `<p>5 feet is 3 of the 4 equal parts of the original rope, so one part is 5 ÷ 3 = 1${fr(2, 3)} ft.</p><p>The whole rope is 4 parts: 4 × 1${fr(2, 3)} = 6${fr(2, 3)} feet.</p><p>Check: ${fr(3, 4)} × 6${fr(2, 3)} = ${fr(3, 4)} × ${fr(20, 3)} = 5. ✓ (As a division: 5 ÷ ${fr(3, 4)} = 6${fr(2, 3)}.)</p>` },
+  { topic: 'Properties', q: `Compute 5${fr(1, 4)} × 8 mentally. Which property makes it easy?`, opts: ['42, distributive property', '40¼, associative property', '42, commutative property', '41, distributive property'], ans: '42, distributive property',
+    sol: `<p>Think of 5${fr(1, 4)} as 5 + ${fr(1, 4)}: (5 + ${fr(1, 4)}) × 8 = 5 × 8 + ${fr(1, 4)} × 8 = 40 + 2 = <b>42</b>.</p><p>Splitting one factor into a sum and multiplying each part is the <b>distributive property of multiplication over addition</b>.</p>` },
+  { topic: 'Properties', q: `Compute 7${fr(1, 4)} × 24 using multiplicative compensation (associative property).`, ans: '174', check: chkNum(174, 0.001),
+    sol: `<p>Decompose 24 = 4 × 6. Then 7${fr(1, 4)} × (4 × 6) = (7${fr(1, 4)} × 4) × 6 by the <b>associative property</b>.</p><p>7${fr(1, 4)} × 4 = 29 (since 7 × 4 + ${fr(1, 4)} × 4 = 28 + 1), and 29 × 6 = <b>174</b>.</p>` },
+]);
+})();
+
+K.route('mth212-ch6-page');
+</script>
+<!--cn:js--><script id="cn-js">
+(() => {
+  const NAV = {"prev": null, "next": {"href": "Chapter7-Decimals%2C%20Ratio%2C%20Proportion%2C%20and%20Percent.html", "label": "Chapter 7: Decimals, Ratio, Proportion, and Percent"}};
+  const host = document.getElementById('cn-pager'); if (!host) return;
+  const links = []; const seen = new Set();
+  document.querySelectorAll('.pnav a[href^="#"]').forEach((a) => {
+    const h = a.getAttribute('href'); if (h.length < 2 || seen.has(h)) return; seen.add(h);
+    const c = a.cloneNode(true); c.querySelectorAll('small').forEach((x) => x.remove());
+    links.push({ h, t: c.textContent.replace(/\s+/g, ' ').trim() });
+  });
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const card = (cls, href, small, label) => `<a class="${cls}" href="${href}"><small>${small}</small><b>${esc(label)}</b></a>`;
+  const draw = () => {
+    const cur = document.querySelector('.pnav a[aria-current="page"]');
+    let i = cur ? links.findIndex((l) => l.h === cur.getAttribute('href')) : links.findIndex((l) => l.h === location.hash);
+    if (i < 0) i = 0;
+    let out = '';
+    if (i > 0) out += card('prev', links[i - 1].h, '← Previous', links[i - 1].t);
+    else if (NAV.prev) out += card('prev', NAV.prev.href, '← Previous chapter', NAV.prev.label);
+    if (i < links.length - 1) out += card('next', links[i + 1].h, 'Next →', links[i + 1].t);
+    else if (NAV.next) out += card('next', NAV.next.href, 'Next chapter →', NAV.next.label);
+    host.innerHTML = out;
+  };
+  window.addEventListener('hashchange', () => setTimeout(draw, 0));
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"], .pnav a, button.go')) setTimeout(draw, 30); });
+  setTimeout(draw, 50);
+})();
+</script><!--/cn-->
+</body>
+</html>

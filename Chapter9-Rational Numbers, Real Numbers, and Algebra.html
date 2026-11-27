@@ -1,0 +1,1240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MTH 212 Chapter 9: Rational Numbers, Real Numbers, and Algebra | Oregon State University</title>
+<meta name="author" content="Dr. Murat Kol">
+<meta name="description" content="MTH 212 Foundations of Elementary Mathematics, Oregon State University. Chapter 9 teaching outline with virtual manipulatives.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Barlow+Semi+Condensed:wght@600;700;800&display=swap">
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>
+
+/* Layout: a two-tab lab. Each tab is a big Venn diagram with its tools beside it (stacked on phones). */
+:root {
+  --bg: #f3f4f8;
+  --panel: #ffffff;
+  --paper: #ffffff;
+  --fg: #1f2433;
+  --muted: #5d6478;
+  --line: #d3d7e2;
+  --ink: #1f2433;
+  --accent: #3949ab;
+  --accent-ink: #ffffff;
+  --good: #2e7d4f; --good-bg: #e2f3e8;
+  --warn: #b3401a; --warn-bg: #fbe8e0;
+  --pen1: #c8372d; --pen2: #2160a8; --pen3: #2e8540; --pen4: #8a3fb0;
+  --answer: #c58b00;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "Atkinson Hyperlegible Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12141b; --panel: #1b1e28; --paper: #1f2330; --fg: #e8eaf2; --muted: #a0a6b8; --line: #343a4c; --ink: #e8eaf2;
+    --accent: #8c9cff; --accent-ink: #10131c; --good: #7fd19a; --good-bg: #1b3324; --warn: #f29a78; --warn-bg: #3a2219;
+    --pen1: #ff7b6e; --pen2: #6aa8ff; --pen3: #6fd08a; --pen4: #c88cf0; --answer: #f2c14e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12141b; --panel: #1b1e28; --paper: #1f2330; --fg: #e8eaf2; --muted: #a0a6b8; --line: #343a4c; --ink: #e8eaf2;
+  --accent: #8c9cff; --accent-ink: #10131c; --good: #7fd19a; --good-bg: #1b3324; --warn: #f29a78; --warn-bg: #3a2219;
+  --pen1: #ff7b6e; --pen2: #6aa8ff; --pen3: #6fd08a; --pen4: #c88cf0; --answer: #f2c14e;
+  color-scheme: dark;
+}
+html, body { background: var(--bg); color: var(--fg); }
+body { font-family: var(--body); font-size: 15px; line-height: 1.45; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 20px 32px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 14px; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(1.6rem, 3.6vw, 2.3rem); letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.1rem; margin: 0; }
+.byline { margin: 4px 0 0; font-size: 0.9rem; color: var(--muted); }
+.byline strong { color: var(--fg); }
+.lede { margin: 2px 0 0; color: var(--muted); max-width: 72ch; }
+.credit { text-align: center; font-size: 0.85rem; color: var(--muted); margin: 6px 0 0; }
+.label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 7px 12px; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+select, input[type="text"] { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 7px 10px; min-width: 0; }
+
+.topbar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
+.seg button { border: 0; border-radius: 0; padding: 7px 14px; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.field { display: grid; gap: 4px; }
+
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.tabs [role="tab"] { border: 1px solid transparent; border-bottom: 0; border-radius: 10px 10px 0 0; padding: 9px 16px; background: transparent; color: var(--muted); font-weight: 700; margin-bottom: -1px; }
+.tabs [role="tab"][aria-selected="true"] { background: var(--panel); border-color: var(--line); color: var(--fg); }
+
+.lab { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .lab { grid-template-columns: 1fr; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.diagram { position: relative; width: 100%; touch-action: manipulation; }
+.diagram canvas { display: block; width: 100%; border-radius: 10px; cursor: pointer; }
+.chip-layer { position: absolute; inset: 0; pointer-events: none; }
+.chip-layer .chip { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; }
+
+.sets { display: grid; gap: 4px; font-family: var(--mono); font-size: 0.98rem; overflow-wrap: anywhere; }
+.sets div b { font-family: var(--body); }
+.tray { display: flex; flex-wrap: wrap; gap: 6px; min-height: 44px; padding: 8px; border: 2px dashed var(--line); border-radius: 12px; }
+.tray:empty::before { content: "All elements are on the diagram."; color: var(--muted); font-size: 0.9rem; }
+.chip { min-width: 32px; height: 32px; padding: 0 8px; border-radius: 999px; font-family: var(--mono); font-weight: 600; font-size: 0.95rem; background: var(--panel); border: 2px solid var(--ink); touch-action: none; user-select: none; line-height: 1; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.chip.ok { border-color: var(--good); box-shadow: 0 0 0 3px var(--good-bg); }
+.chip.bad { border-color: var(--warn); box-shadow: 0 0 0 3px var(--warn-bg); }
+.chip.dragging { position: fixed !important; transform: translate(-50%, -50%); z-index: 50; pointer-events: none; box-shadow: 0 6px 14px rgba(0,0,0,.25); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.note { font-size: 0.92rem; border-radius: 10px; padding: 8px 10px; }
+.note.good { background: var(--good-bg); color: var(--good); }
+.note.warn { background: var(--warn-bg); color: var(--warn); }
+.note:empty { display: none; }
+.help { font-size: 0.88rem; color: var(--muted); margin: 0; }
+
+.qs { display: grid; gap: 10px; }
+.q { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; }
+.q .expr { font-family: var(--mono); font-weight: 600; font-size: 1.05rem; }
+.q .row input { flex: 1 1 140px; font-family: var(--mono); }
+.q .fb { font-size: 0.9rem; }
+.q .fb.good { color: var(--good); } .q .fb.warn { color: var(--warn); }
+
+.target { font-family: var(--mono); font-size: 1.35rem; font-weight: 600; overflow-wrap: anywhere; }
+.tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; }
+.tool { display: flex; align-items: center; gap: 8px; text-align: left; padding: 6px 8px; }
+.tool svg { flex: none; border-radius: 4px; border: 1px solid var(--line); }
+.tool[aria-pressed="true"] { border: 2px solid var(--accent); padding: 5px 7px; font-weight: 700; }
+.regions { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.regions button { text-align: left; font-size: 0.85rem; padding: 6px 8px; }
+.regions button small { display: block; color: var(--muted); font-size: 0.75rem; }
+.symbols { display: flex; flex-wrap: wrap; gap: 4px; }
+.symbols button { font-family: var(--mono); min-width: 38px; padding: 5px 8px; }
+details summary { cursor: pointer; font-weight: 700; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ===== Chapter 2 outline shell ===== */
+:root { --hl: #f2b632; --pv: #6d4aa8; --good: #23633a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hl: #f2c14e; --pv: #c4a4f0; } }
+:root[data-theme="dark"] { --hl: #f2c14e; --pv: #c4a4f0; }
+.shell { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .shell { grid-template-columns: 1fr; } }
+.pnav { position: sticky; top: 12px; display: grid; gap: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
+@media (max-width: 860px) { .pnav { position: static; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } .pnav .nav-h { grid-column: 1 / -1; } }
+.pnav .nav-h { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; margin: 8px 6px 2px; }
+.pnav .nav-h:first-child { margin-top: 2px; }
+.pnav a { display: block; text-decoration: none; color: var(--fg); padding: 7px 10px; border-radius: 9px; line-height: 1.25; }
+.pnav a small { display: block; color: var(--muted); font-size: 0.76rem; }
+.pnav a:hover { background: var(--bg); }
+.pnav a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.pnav a[aria-current="page"] small { color: var(--accent-ink); opacity: .85; }
+.page { display: grid; gap: 16px; min-width: 0; }
+.page > h2 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 800; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 0.8rem; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 3px 10px; }
+.tag b { color: var(--accent); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.card > h3, .card h3 { font-family: var(--display); font-weight: 600; font-size: 1.12rem; margin: 0; }
+.card h4 { margin: 0; font-size: 1rem; }
+.card p { margin: 0; }
+.prose { max-width: 78ch; display: grid; gap: 10px; }
+.prose ul, .prose ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.defn { border-left: 4px solid var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--panel)); padding: 10px 12px; border-radius: 0 10px 10px 0; }
+.defn b:first-child { color: var(--accent); }
+.ex { border-left: 4px solid var(--pen3); background: color-mix(in srgb, var(--pen3) 7%, var(--panel)); padding: 10px 12px; border-radius: 0 10px 10px 0; }
+.mono { font-family: var(--mono); }
+.ov { text-decoration: overline; text-decoration-thickness: 1.5px; }
+.teach { border: 1px dashed var(--pv); border-radius: 12px; padding: 0; }
+.teach > summary { padding: 10px 12px; color: var(--pv); }
+.teach > div { padding: 0 14px 12px; display: grid; gap: 8px; }
+.teach ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 14px; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+.tbl { overflow-x: auto; }
+.tbl table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+.tbl th, .tbl td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
+.tbl th { background: var(--bg); font-size: 0.8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.tbl tr.here td { background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+.tbl a { color: var(--accent); }
+a { color: var(--accent); }
+
+/* Venn widget */
+.vbox { position: relative; width: 100%; max-width: 520px; }
+.vbox svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.vbox svg.clickable { cursor: pointer; }
+.vbox .vlayer { position: absolute; inset: 0; pointer-events: none; }
+.vbox .vlayer > * { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; }
+.vin { width: 3.4em; text-align: center; font-family: var(--mono); font-weight: 600; padding: 3px 2px !important; border-radius: 8px !important; border: 1.5px solid var(--line); background: var(--panel); font-size: 0.95rem; }
+.vin.given { border-color: var(--accent); }
+.vin.okv { border-color: var(--good); box-shadow: 0 0 0 2px var(--good-bg); }
+.vnum { font-family: var(--mono); font-weight: 700; font-size: 1.05rem; pointer-events: none !important; }
+.vstroke { fill: none; stroke: var(--ink); stroke-width: 2; }
+.vlabel { fill: var(--ink); font-family: var(--body); font-weight: 700; }
+.reg-hl { fill: var(--hl); fill-opacity: .45; }
+.reg-ans { fill: var(--answer); fill-opacity: .55; }
+
+/* Tool rows */
+.tools2 { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tools2 button[aria-pressed="true"] { border: 2px solid var(--accent); padding: 6px 11px; font-weight: 700; }
+.tools2 svg { vertical-align: middle; margin-right: 4px; border-radius: 3px; border: 1px solid var(--line); }
+.prob { display: grid; gap: 10px; }
+.prob-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.prob-num { font-family: var(--display); font-weight: 800; font-size: 1.25rem; color: var(--accent); }
+.prob-expr { font-family: var(--mono); font-size: 1.35rem; font-weight: 600; }
+.steps-out { display: grid; gap: 6px; }
+.steps-out ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.qline { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; }
+.qline .row input[type="text"] { flex: 1 1 120px; }
+.fb { font-size: 0.9rem; }
+.fb.good { color: var(--good); } .fb.warn { color: var(--warn); }
+.clues { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.clues li { display: flex; gap: 8px; align-items: baseline; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line); font-size: 0.93rem; }
+.clues li .st { flex: none; width: 1.4em; text-align: center; font-weight: 700; }
+.clues li.met { border-color: var(--good); background: var(--good-bg); color: var(--good); }
+.clues li.off .st { color: var(--warn); }
+.clues li .have { margin-left: auto; font-family: var(--mono); font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
+.clues li.met .have { color: var(--good); }
+.tok { min-width: 34px; height: 34px; padding: 0 10px; border-radius: 999px; font-family: var(--body); font-weight: 700; font-size: 0.9rem; background: var(--panel); border: 2px solid var(--ink); touch-action: none; user-select: none; line-height: 1; }
+.tok[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.tok.ok { border-color: var(--good); box-shadow: 0 0 0 3px var(--good-bg); }
+.tok.bad { border-color: var(--warn); box-shadow: 0 0 0 3px var(--warn-bg); }
+.tok.dragging { position: fixed !important; z-index: 60; pointer-events: none; transform: translate(-50%, -50%); }
+.tok.mono { font-family: var(--mono); }
+.ttray { display: flex; flex-wrap: wrap; gap: 6px; min-height: 46px; padding: 8px; border: 2px dashed var(--line); border-radius: 12px; }
+.ttray:empty::before { content: attr(data-empty); color: var(--muted); font-size: 0.9rem; align-self: center; }
+.pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.pick button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+.tf { display: grid; gap: 8px; }
+.tf .item { display: grid; gap: 6px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.tf .stmt { font-family: var(--mono); font-size: 1.05rem; }
+.match { display: grid; gap: 8px; }
+.match svg { width: 100%; height: auto; display: block; }
+.mtok { cursor: pointer; }
+.mtok circle { fill: var(--panel); stroke: var(--ink); stroke-width: 2; }
+.mtok.sel circle { fill: var(--accent); stroke: var(--accent); }
+.mtok.sel text { fill: var(--accent-ink); }
+.mtok.done circle { stroke: var(--good); stroke-width: 3; }
+.mtok text { fill: var(--ink); font-family: var(--mono); font-weight: 600; font-size: 15px; pointer-events: none; }
+.mtok:focus { outline: none; }
+.mtok:focus-visible circle { stroke: var(--accent); stroke-width: 4; }
+.mline { stroke: var(--pen2); stroke-width: 2.5; }
+.mleft circle { stroke: var(--warn); stroke-dasharray: 4 3; stroke-width: 3; }
+.subsets { display: flex; flex-wrap: wrap; gap: 6px; }
+.subsets span { font-family: var(--mono); border: 1px solid var(--line); border-radius: 8px; padding: 3px 8px; background: var(--bg); }
+.subsets span.proper { border-color: var(--accent); }
+.subsets span.cur { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.prod { border-collapse: collapse; }
+.prod th, .prod td { border: 1px solid var(--line); padding: 6px 9px; text-align: center; font-family: var(--mono); font-size: 0.88rem; }
+.prod th { background: var(--bg); font-family: var(--body); }
+.prod td.on { background: var(--accent); color: var(--accent-ink); }
+.big2 { font-family: var(--display); font-weight: 800; font-size: 1.5rem; }
+.dots { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-height: 34px; }
+.dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--ink); display: inline-grid; place-items: center; font-size: .7rem; font-weight: 700; }
+.dot.a { background: color-mix(in srgb, var(--pen1) 30%, var(--panel)); }
+.dot.b { background: color-mix(in srgb, var(--pen2) 30%, var(--panel)); }
+.dot.left { border-color: var(--warn); border-style: dashed; }
+.slider { display: grid; grid-template-columns: 9em 1fr 3ch; gap: 8px; align-items: center; }
+.slider input { width: 100%; accent-color: var(--accent); }
+.slider output { font-family: var(--mono); font-weight: 700; }
+.kbd-regions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.kbd-regions button { font-size: 0.8rem; padding: 4px 8px; }
+.lab-wrap { display: grid; gap: 14px; }
+.lab-wrap .topbar { margin-top: 2px; }
+@media print { .pnav, .teach > summary::marker { display: none; } .shell { grid-template-columns: 1fr; } }
+
+.page > h2:focus { outline: none; }
+.card, .page, .prob { grid-template-columns: minmax(0, 1fr); }
+
+.embed { min-height: 60px; border-radius: 12px; background: var(--bg); }
+.go { font-size: 0.85rem; padding: 3px 10px; border-radius: 999px; }
+.pilebox { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-end; min-height: 120px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.pone { display: inline-block; line-height: 0; }
+.pone.left { outline: 2px dashed var(--warn); outline-offset: 2px; border-radius: 3px; }
+.pgrp { display: inline-flex; gap: 2px; align-items: flex-end; padding: 4px; border: 2px dashed var(--accent); border-radius: 10px; line-height: 0; }
+.cncol { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-width: 2.2em; min-height: 2.2em; padding: 6px; border: 1.5px solid var(--line); border-radius: 10px; font-size: 1.5rem; line-height: 1.1; background: var(--paper); }
+.cnrow { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; margin-top: 8px; }
+.cnfig { margin: 0; display: grid; justify-items: center; gap: 6px; }
+.cnfig figcaption { font-size: .85rem; color: var(--muted); }
+.cnbtn { font-size: 1.15rem; padding: 4px 9px; }
+td.cn { font-size: 1.3rem; }
+.embed { min-height: 60px; border-radius: 12px; background: var(--bg); }
+.go { font-size: 0.85rem; padding: 3px 10px; border-radius: 999px; margin-left: 4px; }
+.quick { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.dgroups { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.dgroup { border: 1.5px solid var(--line); border-radius: 10px; padding: 6px 8px; display: grid; gap: 4px; max-width: 220px; }
+.dgroup.left { border-style: dashed; border-color: var(--warn); }
+.dgroup .dot { width: 18px; height: 18px; }
+.prod td.on { background: var(--accent); color: var(--accent-ink); }
+.stmt { font-family: var(--mono); }
+.go2 { font-size: 0.85rem; padding: 3px 10px; border-radius: 999px; }
+.ppath { margin: 6px 0 0; padding-left: 1.4em; display: grid; gap: 4px; }
+.ppath li { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+.ppath .why { font-size: 0.85rem; color: var(--pv); font-style: italic; }
+table.alg { border-collapse: collapse; font-family: var(--mono); font-size: 1.15rem; margin: 6px 0; }
+table.alg td { padding: 2px 6px; text-align: right; min-width: 1.2em; }
+table.alg tr.carry td { font-size: 0.8rem; color: var(--pen1); }
+table.alg tr.under td { border-bottom: 2px solid var(--ink); }
+table.alg tr.over td { border-top: 2px solid var(--ink); }
+table.alg s { color: var(--muted); }
+table.alg.inter td:nth-child(2) { text-align: left; font-family: var(--body); }
+table.alg.scaf td { text-align: left; padding: 3px 10px; }
+.muted { color: var(--muted); }
+.rects { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin-top: 8px; }
+.rect { margin: 0; display: grid; gap: 4px; justify-items: center; }
+.rect figcaption { font-family: var(--mono); font-size: .85rem; color: var(--muted); }
+.arr { display: grid; gap: 2px; }
+.arr span { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in srgb, var(--pen2) 55%, var(--panel)); border: 1px solid var(--ink); }
+.sieve { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; max-width: 460px; margin: 8px 0; }
+.sv { display: grid; place-items: center; font-family: var(--mono); font-size: .85rem; padding: 6px 0; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.sv.x { background: color-mix(in srgb, var(--c) 18%, var(--panel)); color: var(--muted); text-decoration: line-through; text-decoration-color: var(--c); text-decoration-thickness: 2px; }
+.sv.p { background: var(--good-bg); color: var(--good); font-weight: 700; border-color: var(--good); }
+.sv.one { color: var(--muted); border-style: dashed; }
+.ftree { font-family: var(--mono); overflow-x: auto; padding: 4px 0; }
+.tnode { display: inline-flex; flex-direction: column; align-items: center; margin: 0 4px; }
+.tval { padding: 2px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.tkids { display: flex; gap: 6px; align-items: flex-start; margin-top: 10px; position: relative; padding-top: 4px; border-top: 1.5px solid var(--muted); }
+.tleaf { display: inline-block; padding: 2px 8px; border: 2px solid var(--good); border-radius: 999px; color: var(--good); font-weight: 700; margin: 0 4px; }
+.pchip { fill: color-mix(in srgb, var(--answer) 35%, var(--panel)); stroke: var(--ink); stroke-width: 1.5; }
+.cupview { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
+.chipn { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--ink); font-family: var(--mono); font-weight: 700; background: var(--paper); }
+b.yes { color: var(--good); } b.no { color: var(--warn); }
+
+.fig{margin:4px 0;display:grid;gap:6px}
+.fig figcaption{font-size:.86rem;color:var(--muted);text-align:center}
+.figrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-items:end}
+.worked{border-left:4px solid var(--pen3);background:color-mix(in srgb,var(--pen3) 7%,var(--panel));padding:10px 12px;border-radius:0 10px 10px 0}
+.worked>div,.worked>.tbl{margin-top:6px}
+.worked .steps{font-family:var(--mono);font-size:.95rem;display:grid;grid-template-columns:auto 1fr;gap:2px 16px}
+.worked .steps span:nth-child(2n){color:var(--muted);font-family:var(--body);font-size:.85rem;align-self:center}
+.newtag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.02em;border-radius:999px;padding:1px 8px;margin-left:6px;background:color-mix(in srgb,var(--pen4) 16%,var(--panel));color:var(--pen4);vertical-align:middle}
+.ft-grid{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:2px;max-width:460px;font-family:var(--mono);font-size:.8rem}
+.ft-grid div{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:3px;background:var(--panel);min-width:0}
+.ft-grid .hd{background:color-mix(in srgb,var(--fg) 8%,var(--panel));font-weight:700}
+.ft-grid .sh{background:color-mix(in srgb,var(--fg) 14%,var(--panel));color:transparent}
+.ft-status{font-size:.95rem}
+.ft-status b{font-family:var(--mono)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.84rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line)}
+.cls-item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px}
+.cls-item p{margin:0}
+.cls-item .fb{font-size:.9rem}
+.cls-item .fb.bad{color:var(--warn)}
+.cls-item .fb.ok{color:var(--good)}
+.grid22{table-layout:fixed;width:100%}.grid22 th:first-child{width:22%}
+.scaffold{font-family:var(--mono);font-size:.95rem;line-height:1.35;display:inline-grid;grid-template-columns:auto auto;column-gap:14px}
+.scaffold .r{text-align:right}
+
+.cls-item{min-width:0}.cls-item label{flex-wrap:wrap;max-width:100%}.cls-item select{max-width:100%;min-width:0}
+.card .figrow{align-items:start}
+.fgrid td,.fgrid th{text-align:center;font-family:var(--mono)}
+
+/* ===== Oregon State University theme for the MTH 212 teaching outlines =====
+   Primary: Beaver Orange #D73F09 and Black. Secondary accents from the OSU palette:
+   Stratosphere #006A8E, Pine Stand #4A773C, Luminance #FFB500, High Tide #0D5257, Seafoam #B8DDE1. */
+:root {
+  --osu-orange: #D73F09; --osu-black: #000000; --osu-strat: #006A8E; --osu-pine: #4A773C; --osu-lum: #FFB500; --osu-tide: #0D5257;
+  --bg: #f6f4f1; --panel: #ffffff; --paper: #ffffff; --fg: #1b1b1b; --muted: #5a5753; --line: #ddd8d1; --ink: #1b1b1b;
+  --accent: #D73F09; --accent-ink: #ffffff; --accent-text: #A8370A;
+  --good: #2f6b2a; --good-bg: #e5f0df; --warn: #b3261e; --warn-bg: #fbe6e3;
+  --pen1: #D73F09; --pen2: #006A8E; --pen3: #4A773C; --pen4: #7a4f9a; --answer: #FFB500;
+  --hl: #FFB500; --pv: #0D5257;
+  --chip-red: #c62828; --chip-black: #1b1b1b;
+  --display: "Barlow Semi Condensed", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "Atkinson Hyperlegible Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111111; --panel: #1b1b1b; --paper: #202020; --fg: #f1eeea; --muted: #b0aaa3; --line: #3a3632; --ink: #f1eeea;
+    --accent: #ff6a2b; --accent-ink: #140800; --accent-text: #ff8a55;
+    --good: #8fd18a; --good-bg: #1d3320; --warn: #ff8f84; --warn-bg: #3d1f1c;
+    --pen1: #ff6a2b; --pen2: #4fb3d9; --pen3: #8cc97f; --pen4: #c59be6; --answer: #FFB500; --hl: #FFB500; --pv: #7fd0c8;
+    --chip-red: #ff6b6b; --chip-black: #e9e9e9;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111111; --panel: #1b1b1b; --paper: #202020; --fg: #f1eeea; --muted: #b0aaa3; --line: #3a3632; --ink: #f1eeea;
+  --accent: #ff6a2b; --accent-ink: #140800; --accent-text: #ff8a55;
+  --good: #8fd18a; --good-bg: #1d3320; --warn: #ff8f84; --warn-bg: #3d1f1c;
+  --pen1: #ff6a2b; --pen2: #4fb3d9; --pen3: #8cc97f; --pen4: #c59be6; --answer: #FFB500; --hl: #FFB500; --pv: #7fd0c8;
+  --chip-red: #ff6b6b; --chip-black: #e9e9e9;
+  color-scheme: dark;
+}
+a, .tbl a { color: var(--accent-text); }
+.tag b { color: var(--accent-text); }
+.defn b:first-child { color: var(--accent-text); }
+.prob-num { color: var(--accent-text); }
+h1, h2, .card h3, .page > h2 { font-family: var(--display); }
+.page > h2 { font-weight: 700; letter-spacing: .005em; }
+
+/* --- Brand bar --- */
+.osu-bar { background: #000; color: #fff; border-radius: 14px; overflow: hidden; display: grid; }
+.osu-bar .top { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; justify-content: space-between; padding: 12px 18px; }
+.osu-word { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+.osu-mark { width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--osu-orange); display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 1.05rem; color: #fff; letter-spacing: .02em; }
+.osu-name { display: grid; line-height: 1.05; }
+.osu-name b { font-family: var(--display); font-weight: 800; font-size: 1.15rem; letter-spacing: .09em; text-transform: uppercase; }
+.osu-name span { font-size: .8rem; color: #d9d4ce; letter-spacing: .03em; }
+.osu-course { text-align: right; font-size: .85rem; color: #e8e3dc; line-height: 1.25; }
+.osu-course b { color: var(--osu-lum); font-family: var(--display); font-size: 1.05rem; letter-spacing: .03em; }
+.osu-bar .stripe { height: 6px; background: var(--osu-orange); }
+.hero { display: grid; gap: 6px; padding: 18px 18px 16px; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 14px 14px; background: var(--panel); margin-top: -14px; padding-top: 28px; }
+.hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem, 3.8vw, 2.5rem); letter-spacing: .005em; }
+.hero .kicker { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: .82rem; color: var(--accent-text); }
+.hero .byline { margin: 0; }
+.hero .lede { margin: 0; }
+.osu-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: center; font-size: .83rem; color: var(--muted); border-top: 4px solid var(--osu-orange); padding-top: 10px; margin-top: 8px; }
+.osu-foot b { color: var(--fg); font-family: var(--display); letter-spacing: .06em; text-transform: uppercase; }
+@media (max-width: 640px) { .osu-course { text-align: left; } }
+
+/* --- Navigation and cards in OSU style --- */
+.pnav { border-top: 4px solid var(--osu-orange); }
+.pnav a[aria-current="page"] { background: var(--osu-black); color: #fff; box-shadow: inset 4px 0 0 var(--osu-orange); }
+:root[data-theme="dark"] .pnav a[aria-current="page"] { background: #2c2c2c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pnav a[aria-current="page"] { background: #2c2c2c; } }
+.pnav .nav-h { color: var(--accent-text); }
+.card > h3, .card h3 { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.wk { display: inline-block; font-family: var(--display); font-weight: 700; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; background: var(--osu-black); color: #fff; border-radius: 999px; padding: 2px 9px; }
+.wk.o { background: var(--osu-orange); }
+.manip-h { font-family: var(--display); font-weight: 700; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-text); }
+.teach { border-color: var(--pv); background: color-mix(in srgb, var(--pv) 5%, var(--panel)); }
+.teach > summary { color: var(--pv); }
+button.primary { background: var(--osu-orange); border-color: var(--osu-orange); color: #fff; }
+.seg button[aria-pressed="true"], .pick button[aria-pressed="true"] { background: var(--osu-black); color: #fff; border-color: var(--osu-black); box-shadow: inset 0 -3px 0 var(--osu-orange); }
+:root[data-theme="dark"] .seg button[aria-pressed="true"], :root[data-theme="dark"] .pick button[aria-pressed="true"] { background: #333; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .seg button[aria-pressed="true"], :root:not([data-theme="light"]) .pick button[aria-pressed="true"] { background: #333; } }
+.go { border-color: var(--osu-orange); color: var(--accent-text); font-weight: 700; background: color-mix(in srgb, var(--osu-orange) 6%, var(--panel)); }
+.go:hover { background: var(--osu-orange); color: #fff; }
+.tabs [role="tab"][aria-selected="true"] { box-shadow: inset 0 3px 0 var(--osu-orange); }
+.theme-t { margin-left: auto; font-size: .8rem; padding: 4px 10px; border-radius: 999px; background: #1f1f1f; color: #fff; border-color: #444; }
+
+/* --- Stacked fractions --- */
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .82em; line-height: 1.05; margin: 0 .08em; }
+.fr > b { font-weight: inherit; display: block; padding: 0 .12em; }
+.fr > b:first-child { border-bottom: 1.4px solid currentColor; }
+.mx { white-space: nowrap; }
+
+/* --- Widgets shared by all chapters --- */
+.wbox { display: grid; gap: 10px; min-width: 0; }
+.wbox svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.wbox .ctrl { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.wbox .ctrl label { display: inline-flex; gap: 6px; align-items: center; font-size: .92rem; }
+.wbox input[type="text"], .wbox input[type="number"] { width: 6.5em; font-family: var(--mono); border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 6px 8px; }
+.wbox input[type="number"] { width: 5em; }
+.wbox input[type="range"] { accent-color: var(--osu-orange); }
+.out { font-size: .95rem; border-radius: 10px; padding: 9px 12px; background: var(--bg); border: 1px solid var(--line); display: block; }
+.out > * + * { margin-top: 5px; }
+.out:empty { display: none; }
+.out .big { font-family: var(--mono); font-weight: 700; font-size: 1.15rem; }
+.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.steps li.now { font-weight: 700; }
+.steps li.later { color: var(--muted); }
+.stage { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); padding: 8px; min-width: 0; overflow-x: auto; }
+.legend2 { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .84rem; color: var(--muted); }
+.legend2 i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 5px; vertical-align: -2px; border: 1px solid var(--ink); }
+.reveal-a { border-left: 4px solid var(--osu-lum); background: color-mix(in srgb, var(--osu-lum) 10%, var(--panel)); padding: 8px 12px; border-radius: 0 10px 10px 0; }
+.ans-btn { font-size: .82rem; padding: 3px 10px; border-radius: 999px; }
+.qlist { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; }
+.qlist > li > .go { margin-left: 6px; }
+.flash { animation: flash 1.2s ease-out; }
+@keyframes flash { from { box-shadow: 0 0 0 4px var(--osu-orange); } to { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .flash { animation: none; } }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; font-size: .93rem; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; font-family: var(--mono); font-weight: 700; }
+.chipc { cursor: pointer; }
+.sel-ring { stroke: var(--osu-orange) !important; stroke-width: 3.5 !important; }
+.pill { display: inline-block; font-size: .78rem; border-radius: 999px; padding: 1px 8px; border: 1px solid var(--line); background: var(--bg); }
+.pill.ok { border-color: var(--good); color: var(--good); background: var(--good-bg); }
+.pill.no { border-color: var(--warn); color: var(--warn); background: var(--warn-bg); }
+.calrow td:first-child { white-space: nowrap; font-weight: 700; }
+.ext { font-size: .85rem; }
+.ext a { font-weight: 700; }
+@media print { .osu-bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .go, .theme-t { display: none; } }
+
+/* --- Self-study quiz --- */
+.quizlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.qz { border-left: 5px solid var(--osu-orange); }
+.qz-h { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.qz-st { margin-left: auto; }
+.quiz-top { position: sticky; top: 8px; z-index: 5; border-top: 4px solid var(--osu-orange); }
+.reveal-a .tbl { margin-top: 6px; }
+
+</style>
+<!--cn:css--><style id="cn-css">
+.cnav { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px 12px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: .88rem; }
+.cnav a { text-decoration: none; color: var(--fg); }
+.cnav .cn-side { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.cnav .cn-side.r { justify-content: flex-end; text-align: right; }
+.cnav .cn-side a { display: inline-flex; gap: 6px; align-items: center; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); max-width: 100%; }
+.cnav .cn-side a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cnav .cn-side a:hover, .cnav .cn-pills a:hover { border-color: var(--osu-orange, #D73F09); color: var(--accent-text); }
+.cnav .cn-pills { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+.cnav .cn-pills a { min-width: 30px; height: 30px; padding: 0 8px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--line); font-family: var(--display); font-weight: 700; }
+.cnav .cn-pills a.home { padding: 0 12px; }
+.cnav .cn-pills a[aria-current="page"] { background: #000; color: #fff; border-color: #000; box-shadow: inset 0 -3px 0 var(--osu-orange, #D73F09); }
+.cn-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
+.cn-pager a { display: grid; gap: 2px; text-decoration: none; color: var(--fg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--panel); }
+.cn-pager a:hover { border-color: var(--osu-orange, #D73F09); }
+.cn-pager a.next { text-align: right; grid-column: 2; }
+.cn-pager small { font-family: var(--display); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .72rem; color: var(--accent-text); }
+.cn-pager b { font-weight: 700; }
+@media (max-width: 720px) { .cnav { grid-template-columns: 1fr 1fr; } .cnav .cn-pills { grid-column: 1 / -1; order: -1; } .cn-pager { grid-template-columns: 1fr; } .cn-pager a.next { grid-column: 1; } }
+</style><!--/cn-->
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="osu-bar">
+      <div class="top">
+        <div class="osu-word"><span class="osu-mark" aria-hidden="true">212</span><span class="osu-name"><b>Oregon State University</b><span>College of Science · Department of Mathematics</span></span></div>
+        <div class="osu-course"><b>MTH 212</b> · Foundations of Elementary Mathematics<br><button type="button" class="theme-t" id="themeT">Dark mode</button></div>
+      </div>
+      <div class="stripe"></div>
+    </div>
+    <div class="hero">
+      <div class="kicker">Chapter 9 · Teaching outline with virtual manipulatives</div>
+      <h1>Chapter 9: Rational Numbers, Real Numbers, and Algebra</h1>
+      <p class="byline">By <strong>Dr. Murat Kol</strong> · Department of Mathematics, Oregon State University</p>
+      <p class="lede">A teaching outline for Chapter 9 (rational numbers; real numbers; solving equations and inequalities). Chapter notes, the MTH 212 activities in a suggested order, built-in virtual manipulatives, and a practice lab.</p>
+    </div>
+  </header>
+<!--cn:bar--><nav class="cnav" aria-label="Course chapters"><div class="cn-side"><a href="Chapter8-Integers.html" title="Chapter 8: Integers">←<span>Chapter 8: Integers</span></a></div><div class="cn-pills"><a class="home" href="index.html">⌂ All chapters</a><a href="Chapter6-Fractions.html" title="Chapter 6: Fractions">6</a><a href="Chapter7-Decimals%2C%20Ratio%2C%20Proportion%2C%20and%20Percent.html" title="Chapter 7: Decimals, Ratio, Proportion, and Percent">7</a><a href="Chapter8-Integers.html" title="Chapter 8: Integers">8</a><a href="Chapter9-Rational%20Numbers%2C%20Real%20Numbers%2C%20and%20Algebra.html" title="Chapter 9: Rational Numbers, Real Numbers, and Algebra" aria-current="page">9</a><a href="Chapter10-Statistics.html" title="Chapter 10: Statistics">10</a><a href="Chapter11-Probability.html" title="Chapter 11: Probability">11</a><a href="MTH212-Final-Exam-Review.html" title="Final Exam Review">★</a></div><div class="cn-side r"><a href="Chapter10-Statistics.html" title="Chapter 10: Statistics"><span>Chapter 10: Statistics</span>→</a></div></nav><!--/cn-->
+
+  <div class="shell">
+    <nav class="pnav" aria-label="Pages">
+      <div class="nav-h">Start here</div>
+      <a href="#overview" data-page="overview">Chapter 9 overview<small>Sequence, big idea, tools</small></a>
+      <div class="nav-h">Chapter notes</div>
+      <a href="#n1" data-page="n1">Notes (1) The Set of Real Numbers</a>
+      <a href="#n2" data-page="n2">Notes (2) Equations and Inequalities</a>
+      <div class="nav-h">Activities</div>
+      <a href="#a91" data-page="a91">9.1 Rational Numbers</a>
+      <a href="#a94" data-page="a94">9.4 Square Roots on the Geoboard</a>
+      <a href="#a95" data-page="a95">9.5 Number Systems Summary</a>
+      <a href="#a96" data-page="a96">9.6 Thinking about Number Systems</a>
+      <a href="#a92" data-page="a92">9.2 Solving Equations</a>
+      <a href="#a93" data-page="a93">9.3 Inequalities</a>
+      <a href="#a910" data-page="a910">9.10 Skills Quiz Practice<small>No notes, no calculator</small></a>
+      <a href="#a98" data-page="a98">9.8 Chapter 9 Review<small>Review</small></a>
+      <div class="nav-h">Practice for self-study</div>
+      <a href="#quiz" data-page="quiz">Chapter 9 Self-Study Quiz<small>Questions with detailed solutions</small></a>
+      <a href="#practice" data-page="practice">Chapter 9 Practice Lab<small>New problems every time</small></a>
+    </nav>
+    <main id="main">
+
+<section class="page" id="pg-overview" aria-labelledby="h-overview">
+  <h2 id="h-overview">Chapter 9 overview</h2>
+  <div class="meta"><span class="tag"><b>Chapter</b> 9</span><span class="tag"><b>Topics</b> The Rational Numbers · The Real Numbers (with equations and inequalities)</span></div>
+  <div class="card prose">
+    <p><b>Big idea.</b> The number systems of elementary school are nested: counting ⊂ whole ⊂ integers ⊂ rationals ⊂ reals, with the fractions overlapping the integers in the whole numbers. The rational numbers are exactly the repeating decimals; the irrational numbers (such as √2 and π) fill in the rest of the number line. Equations and inequalities are solved with the same ideas children use: a balance that must stay balanced, and undoing operations by working backward.</p>
+    <p><b>Why it matters for teachers.</b> Students must know which set a number belongs to (simplify first: √169 is a counting number), why a set is or is not closed under an operation, and how to explain a solution step with a model, not just “move it to the other side.”</p>
+    <p><b>How to use this file.</b> Orange buttons open each tool already set up. For self-study: the <a href="#quiz">Self-Study Quiz</a>, the <a href="#a910">9.10 Skills Quiz Practice</a> (interactive) and the <a href="#practice">Practice Lab</a>.</p>
+  </div>
+  <div class="card">
+    <h3>Suggested sequence for Chapter 9</h3>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">Step</th><th scope="col">Activities and discussions</th><th scope="col">In this file</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Activity 9.1 Rational Numbers · Activity 9.4 Finding Square Roots on the Geoboard (Part 1)</td><td><a href="#a91">9.1</a> · <a href="#n1">Notes (1)</a> · <a href="#a94">9.4</a></td></tr>
+        <tr><td>2</td><td>Activity 9.5 Number System Summary · Activity 9.6 Number Systems</td><td><a href="#a95">9.5</a> · <a href="#a96">9.6</a></td></tr>
+        <tr><td>3</td><td>Activity 9.2 Solving Equations · Activity 9.3 Solving Inequalities · (Activity 10.1 begins)</td><td><a href="#n2">Notes (2)</a> · <a href="#a92">9.2</a> · <a href="#a93">9.3</a></td></tr>
+        <tr><td>4</td><td>Activity 9.10 Skills Quiz Practice (elementary algorithms from MTH 211 and 212; no notes, no calculator)</td><td><a href="#a910">9.10</a></td></tr>
+        <tr><td>5</td><td>Review activities 9.8 and 10.5</td><td><a href="#a98">9.8</a> · Chapter 10 file: 10.5</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="card">
+    <h3>Virtual manipulatives in this file</h3>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Where</th></tr></thead>
+      <tbody>
+        <tr><td>Number systems Venn sorter</td><td>Drag numbers (by clicking) into the nested Venn diagram of C, W, Z, F, Q, irrationals and R; check with explanations.</td><td><a href="#a95">9.5</a> · <a href="#a96">9.6</a></td></tr>
+        <tr><td>Geoboard</td><td>A 5 × 5 geoboard: stretch bands, see the Pythagorean calculation, collect all 14 lengths.</td><td><a href="#n1">Notes (1)</a> · <a href="#a94">9.4</a></td></tr>
+        <tr><td>Balance scale</td><td>Boxes (x) and black/red chips; do the same to both sides to solve equations and inequalities.</td><td><a href="#n2">Notes (2)</a> · <a href="#a92">9.2</a> · <a href="#a93">9.3</a></td></tr>
+        <tr><td>Work-backward diagram</td><td>Undo each operation from the result back to x.</td><td><a href="#a92">9.2</a></td></tr>
+      </tbody>
+    </table></div>
+    <p class="ext">Also explore: <a href="http://nlvm.usu.edu/en/nav/frames_asid_201_g_4_t_2.html" target="_blank" rel="noopener">NLVM algebra balance scales</a> · <a href="http://nlvm.usu.edu/en/nav/frames_asid_279_g_4_t_3.html" target="_blank" rel="noopener">NLVM geoboard</a></p>
+  </div>
+</section>
+
+<section class="page" id="pg-n1" hidden aria-labelledby="h-n1">
+  <h2 id="h-n1">Chapter 9 Notes (1): The Set of Real Numbers</h2>
+  <div class="meta"><span class="tag"><b>Topic</b> The rational numbers and the real numbers</span><span class="tag"><b>Leads to</b> Activities 9.4–9.6</span></div>
+  <div class="card prose">
+    <p>The set of <b>real numbers</b> consists of two disjoint sets: the <b>rational numbers</b> and the <b>irrational numbers</b>. From Activity 9.1:</p>
+    <ul>
+      <li>Whole numbers, fractions and integers are all rational numbers; the rationals “extend” the integers and the fractions.</li>
+      <li>Every rational number has infinitely many representations; a/b is in <b>simplest form</b> if a and b have no common factors (other than 1) and b &gt; 0.</li>
+      <li>Every rational number has a repeating decimal (the repetend may be 0).</li>
+      <li>Irrational numbers have non-terminating, non-repeating decimals. Beware: a calculator shows only finitely many digits, so it can not decide whether a decimal repeats.</li>
+    </ul>
+    <div class="defn"><b>Square root.</b> A square root of n is a number that, when squared, equals n. √n means the non-negative square root: √49 = 7 (also (−7)² = 49).</div>
+    <div class="defn"><b>Theorem.</b> If n is a whole number that is not a perfect square, then √n is irrational. Examples: √2, √5, √8 = 2√2, √99. (We discuss an indirect proof that √2 is irrational in class.)</div>
+  </div>
+  <div class="card"><h3>Geoboard: square roots as lengths <span class="wk o">manipulative</span></h3><div id="w-geo"></div><div class="row"><button type="button" class="go" data-w="w-geo" data-set='{"seg":[0,4,1,3]}'>√2</button><button type="button" class="go" data-w="w-geo" data-set='{"seg":[0,4,2,3]}'>√5</button><button type="button" class="go" data-w="w-geo" data-set='{"seg":[0,4,3,0]}'>5 (a 3–4–5 triangle)</button></div></div>
+</section>
+
+<section class="page" id="pg-n2" hidden aria-labelledby="h-n2">
+  <h2 id="h-n2">Chapter 9 Notes (2): Solving Equations and Inequalities</h2>
+  <div class="meta"><span class="tag"><b>Topic</b> Algebra with real numbers</span><span class="tag"><b>Leads to</b> Activities 9.2, 9.3</span></div>
+  <div class="card prose">
+    <p><b>Terminology.</b> An <b>equation</b> states that two quantities are equal; an <b>inequality</b> states that one is less (or greater) than another. A <b>solution</b> is a value of the variable that makes the statement true. Four methods seen in elementary mathematics, each shown with 3x + 5 = 14:</p>
+    <ul>
+      <li><b>Guess and test:</b> try x = 2: 11 (too small); x = 3: 14 ✓.</li>
+      <li><b>Cover up:</b> cover 3x: “something + 5 = 14,” so the something is 9; 3x = 9, so x = 3.</li>
+      <li><b>Work backward using a diagram:</b> x → × 3 → + 5 → 14; undo: 14 − 5 = 9, 9 ÷ 3 = 3.</li>
+      <li><b>Balancing:</b> do the same thing to both sides of a balance: remove 5 chips from each side, then share 9 chips equally among 3 boxes.</li>
+    </ul>
+  </div>
+  <div class="card"><h3>Balance scale <span class="wk o">manipulative</span></h3><div id="w-bal"></div><div class="row"><button type="button" class="go" data-w="w-bal" data-set='{"a":3,"b":5,"c":0,"d":14}'>3x + 5 = 14</button><button type="button" class="go" data-w="w-bal" data-set='{"a":3,"b":5,"c":0,"d":14,"r":">"}'>3x + 5 &gt; 14</button></div></div>
+</section>
+
+<section class="page" id="pg-a91" hidden aria-labelledby="h-a91">
+  <h2 id="h-a91">Activity 9.1: Rational Numbers</h2>
+  <div class="meta"><span class="tag"><b>Manipulative</b> Venn sorter (on 9.5)</span></div>
+  <div class="card prose">
+    <div class="defn"><b>Definition.</b> Q = { a/b | a and b are integers and b ≠ 0 }. Start with all the fractions and put them together with their opposites.</div>
+    <ol class="qlist">
+      <li>Using the definition, show that each is rational (state a and b): a) <span class="fr"><b>7</b><b>3</b></span> b) 0.23 c) 0.<span class="ov">23</span> d) <span class="mx">7<span class="fr"><b>1</b><b>8</b></span></span> e) −3 f) −<span class="fr"><b>7</b><b>8</b></span> <button type="button" class="ans-btn" data-reveal="s911">Show answers</button><div class="reveal-a" id="s911" hidden>a) a = 7, b = 3 · b) 23/100 · c) 23/99 (100x − x = 23) · d) 57/8 · e) −3/1 · f) −7/8 (a = −7, b = 8)</div></li>
+      <li>Which of these equal −<span class="fr"><b>7</b><b>8</b></span>? <div id="w-rat78"></div></li>
+      <li>Are the other (not equal) numbers equal to one another? (Yes: they all equal <span class="fr"><b>7</b><b>8</b></span>.)</li>
+      <li>Which one equal number is in simplest form? (<span class="fr"><b>−7</b><b>8</b></span>: b &gt; 0 and no common factors.) Which of the others? (<span class="fr"><b>7</b><b>8</b></span>.)</li>
+      <li>If possible, find: a. a rational number that is not a fraction (−3/8); b. a rational that is not an integer; c. a whole number that is not rational; d. an integer that is not rational; e. an integer that is not a whole number. <button type="button" class="ans-btn" data-reveal="s915">Show answers</button><div class="reveal-a" id="s915" hidden>b. ½ · c. impossible: every whole number n = n/1 · d. impossible · e. −4</div></li>
+      <li>Venn diagrams: a. Fractions vs. integers: is there a fraction that is not an integer (½), an integer that is not a fraction (−2), a number that is both (3)? b–f. Draw F and Z, then add W, C and Q, and give an example in each region. <a href="#a95">Open the Venn sorter (9.5)</a></li>
+    </ol>
+  </div>
+</section>
+
+<section class="page" id="pg-a94" hidden aria-labelledby="h-a94">
+  <h2 id="h-a94">Activity 9.4: Finding Square Roots on the Geoboard</h2>
+  <div class="meta"><span class="tag"><b>Notes</b> Notes (1)</span><span class="tag"><b>Manipulative</b> geoboard</span></div>
+  <div class="card prose">
+    <ol class="qlist">
+      <li>Fourteen different lengths can be made by connecting pegs on a 5 × 5 geoboard. Explore and record them, working systematically.</li>
+      <li>If neighboring pegs are 1 unit apart, find each length; use the Pythagorean theorem a² + b² = c² for slanted segments.</li>
+      <li>Order the 14 lengths from smallest to largest (without a calculator).</li>
+      <li>Circle the irrational lengths.</li>
+    </ol>
+  </div>
+  <div class="card"><h3>Geoboard <span class="wk o">manipulative</span></h3><div id="w-geo2"></div></div>
+  <details class="teach"><summary>Teaching notes and answers: Activity 9.4</summary><div><ul>
+    <li>Materials: geoboards and bands, grid paper, rulers, colored pencils. In #3, no calculator; if students are stuck placing whole numbers, hint: write every length as a square root (3 = √9).</li>
+    <li>Lengths: 1, √2, 2, √5, √8, 3, √10, √13, 4, √17, √18, √20, 5, √32. Irrational: √2, √5, √8, √10, √13, √17, √18, √20, √32.</li>
+    <li>Part 2 (supplement): build new lengths by using a length found here as a leg of a new right triangle, e.g. legs √2 and 1 give √3; legs √5 and 2 give 3.</li>
+  </ul></div></details>
+</section>
+
+<section class="page" id="pg-a95" hidden aria-labelledby="h-a95">
+  <h2 id="h-a95">Activity 9.5: Number Systems Summary</h2>
+  <div class="meta"><span class="tag"><b>Manipulative</b> Venn sorter</span></div>
+  <div class="card prose">
+    <ul>
+      <li><b>Counting numbers:</b> 1, 2, 3, … &nbsp; <b>Whole numbers:</b> 0, 1, 2, …</li>
+      <li><b>Integers:</b> …, −2, −1, 0, 1, 2, … (whole numbers and their opposites)</li>
+      <li><b>Fractions:</b> a/b with a, b whole numbers, b ≠ 0. &nbsp; <b>Rational numbers:</b> a/b with a, b integers, b ≠ 0 (fractions and their opposites); exactly the repeating decimals.</li>
+      <li><b>Irrational numbers:</b> non-terminating, non-repeating decimals. &nbsp; <b>Real numbers:</b> rationals together with irrationals (disjoint sets).</li>
+    </ul>
+    <p>Label the sections of the Venn diagram, then sort the numbers from Activity 9.6.</p>
+  </div>
+  <div class="card"><h3>Number systems Venn sorter <span class="wk o">manipulative</span></h3><div id="w-venn"></div></div>
+</section>
+
+<section class="page" id="pg-a96" hidden aria-labelledby="h-a96">
+  <h2 id="h-a96">Activity 9.6: Thinking about Number Systems</h2>
+  <div class="meta"><span class="tag"><b>Manipulative</b> Venn sorter, closure check</span></div>
+  <div class="card prose">
+    <p><b>Part 1: Number sorting.</b> For each number, mark every number system it belongs to: −5, −<span class="fr"><b>37</b><b>59</b></span>, −√256, ∛8, 2.67<span class="ov">89</span>, π, 5/√64, √5/6, √−16, <span class="fr"><b>25</b><b>7</b></span>, √169, √99, 178, 2.5, 2.0100100010000…, ∛−12, ∛−64, 0.</p>
+  </div>
+  <div class="card"><h3>Sort the 9.6 numbers <span class="wk o">manipulative</span></h3><div id="w-venn2"></div></div>
+  <div class="card"><h3>Part 2: Thinking about closure</h3><p class="help">Decide whether each set is closed under each operation. If not, the explanation gives a counterexample.</p><div id="w-closure"></div></div>
+  <details class="teach"><summary>Teaching notes: Activity 9.6</summary><div><ul><li>Let groups work about 10 minutes, then hand out the number cards. Before groups present at the document camera, model a presentation with ½: “½ goes here because it is a fraction but not an integer, whole or counting number; it is rational and real.”</li><li>Key simplifications: −√256 = −16; ∛8 = 2; 5/√64 = 5/8; √169 = 13; ∛−64 = −4. √−16 is not real; ∛−12 is real and irrational.</li></ul></div></details>
+</section>
+
+<section class="page" id="pg-a92" hidden aria-labelledby="h-a92">
+  <h2 id="h-a92">Activity 9.2: Solving Equations</h2>
+  <div class="meta"><span class="tag"><b>Notes</b> Notes (2)</span><span class="tag"><b>Manipulatives</b> balance scale, work-backward diagram</span></div>
+  <div class="card prose">
+    <p>Do not use algebra techniques from the past; use the models.</p>
+    <p><b>Part 1: Balance scale.</b> Example 3x + 5 = 14: put 3 boxes and 5 black chips on one side and 14 black chips on the other; remove 5 chips from each side; share the 9 chips into 3 piles, one per box: x = 3. To check, place 3 chips in each box. <button type="button" class="go" data-w="w-bal2" data-set='{"a":3,"b":5,"c":0,"d":14}'>Example</button></p>
+    <ol class="qlist">
+      <li>Solve 4x + 3 = 18 + x, drawing each step. <button type="button" class="go" data-w="w-bal2" data-set='{"a":4,"b":3,"c":1,"d":18}'>Model</button></li>
+      <li>Solve 5x − 9 = 2x + 15. How can you rewrite the left side to use black and red chips? <button type="button" class="go" data-w="w-bal2" data-set='{"a":5,"b":-9,"c":2,"d":15}'>Model</button></li>
+    </ol>
+    <p><b>Part 2: Work backward with a diagram.</b> 3x + 5 = 20: x → × 3 → + 5 → 20; undo: 20 − 5 = 15, 15 ÷ 3 = 5.</p>
+    <ol class="qlist" start="3"><li>Solve <span class="fr"><b>3</b><b>4</b></span>x − 17 = −2 and check by substituting. <button type="button" class="go" data-w="w-eqb" data-set='{"m":"3/4","b":"-17","c":"-2"}'>Diagram</button></li></ol>
+  </div>
+  <div class="card"><h3>Balance scale <span class="wk o">manipulative</span></h3><div id="w-bal2"></div></div>
+  <div class="card"><h3>Work-backward diagram <span class="wk o">manipulative</span></h3><div id="w-eqb"></div></div>
+  <details class="teach"><summary>Answers: Activity 9.2</summary><div><ul><li>#1: remove 1 box and 3 chips from each side: 3x = 15, x = 5. #2: write 5x − 9 as 5 boxes and 9 red chips; add 9 black chips to each side (zero pairs vanish): 5x = 2x + 24; remove 2 boxes: 3x = 24; x = 8. #3: −2 + 17 = 15; 15 ÷ ¾ = 20.</li></ul></div></details>
+</section>
+
+<section class="page" id="pg-a93" hidden aria-labelledby="h-a93">
+  <h2 id="h-a93">Activity 9.3: Inequalities</h2>
+  <div class="meta"><span class="tag"><b>Notes</b> Notes (2)</span><span class="tag"><b>Manipulative</b> balance scale</span></div>
+  <div class="card prose">
+    <ol class="qlist">
+      <li>Why and how does the balance look different for an inequality? Solve: a. 3x + 5 &gt; 14 <button type="button" class="go" data-w="w-bal2" data-set='{"a":3,"b":5,"c":0,"d":14,"r":">"}'>Model</button> &nbsp; b. 2x + 4 &lt; x + 6 <button type="button" class="go" data-w="w-bal2" data-set='{"a":2,"b":4,"c":1,"d":6,"r":"<"}'>Model</button></li>
+      <li>Ricardo has $19. Entrance is $3 and each ride is $2. a. Make a table of total expenses by number of rides. b. Write an inequality (what does x represent?). c. Solve it with the balance and show the algebra. <button type="button" class="go" data-w="w-bal2" data-set='{"a":2,"b":3,"c":0,"d":19,"r":"<="}'>Model 2x + 3 ≤ 19</button></li>
+    </ol>
+    <div class="tbl"><table><thead><tr><th>Rides x</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr></thead><tbody><tr><th>Total 3 + 2x</th><td>3</td><td>5</td><td>7</td><td>9</td><td>11</td><td>13</td><td>15</td><td>17</td><td>19</td><td style="color:var(--warn)">21</td></tr></tbody></table></div>
+  </div>
+  <div class="card"><h3>Balance scale (same tool as 9.2)</h3><p class="help">The balance is on the <a href="#a92">9.2 page</a>; the buttons above open it there.</p></div>
+  <details class="teach"><summary>Answers: Activity 9.3</summary><div><ul><li>An inequality is an unbalanced scale; doing the same to both sides keeps it tipped the same way. 1a. x &gt; 3. 1b. x &lt; 2. 2. 3 + 2x ≤ 19, x = number of rides: 2x ≤ 16, x ≤ 8; he can take 0 to 8 rides.</li></ul></div></details>
+</section>
+
+<section class="page" id="pg-a910" hidden aria-labelledby="h-a910">
+  <h2 id="h-a910">Activity 9.10: Skills Quiz Practice</h2>
+  <div class="meta"><span class="tag"><b>Format</b> no notes, no calculator</span></div>
+  <p class="lede">The skills quiz uses elementary-school algorithms from MTH 211 and 212. Work each problem on paper first (show all steps on #1–#9; mixed numbers in simplest form on #4–#6), then type your answer to check it and compare with the worked solution.</p>
+  <div id="w-skills"></div>
+</section>
+
+<section class="page" id="pg-a98" hidden aria-labelledby="h-a98">
+  <h2 id="h-a98">Activity 9.8: Chapter 9 Review Problems</h2>
+  <div class="meta"></div>
+  <div class="card prose">
+    <p>Rational and irrational numbers are the two disjoint sets that make up the real numbers. Read, think through and discuss each question.</p>
+    <ol class="qlist">
+      <li>Rational or irrational? Justify briefly. (Practice set modeled on the handout.) a. √(16/81) b. 1.75 c. √(4/9) d. √2/3 e. 3.14159 f. √20 g. √10 h. −147 i. 0 j. √3 <button type="button" class="ans-btn" data-reveal="s981">Show answers</button><div class="reveal-a" id="s981" hidden>Rational: a (4/9), b (175/100), c (2/3), e (314159/100000), h (−147/1), i (0/1). Irrational: d, f (= 2√5), g (= √2 · √5), j.</div></li>
+      <li>“We know √3 is irrational, so √(9/25) must also be irrational.” Correct? <button type="button" class="ans-btn" data-reveal="s982">Show answer</button><div class="reveal-a" id="s982" hidden>No: √(9/25) = 3/5, which is rational. A square root sign does not make a number irrational.</div></li>
+      <li>“√(4/25) and √(49/9) are rational, so √(4/25) ÷ √(49/9) must be rational.” Correct? <button type="button" class="ans-btn" data-reveal="s983">Show answer</button><div class="reveal-a" id="s983" hidden>Yes: 2/5 ÷ 7/3 = 6/35. The rationals are closed under division by nonzero numbers.</div></li>
+      <li>Is (√2<sup>√2</sup>)<sup>√2</sup> rational or irrational? (Assume the usual exponent rules.) <button type="button" class="ans-btn" data-reveal="s984">Show answer</button><div class="reveal-a" id="s984" hidden>Multiply the exponents: √2 · √2 = 2, so it equals (√2)² = 2, which is rational.</div></li>
+      <li>Irrational + rational is what kind of number? Justify. <button type="button" class="ans-btn" data-reveal="s985">Show answer</button><div class="reveal-a" id="s985" hidden>Irrational. If a + b = c with b, c rational, then a = c − b would be rational, because the rationals are closed under subtraction.</div></li>
+      <li>“An unending decimal must be irrational.” True? <button type="button" class="ans-btn" data-reveal="s986">Show answer</button><div class="reveal-a" id="s986" hidden>No: repeating decimals such as 0.333… are unending but rational.</div></li>
+      <li>“√2 has an unending decimal, but it might eventually repeat.” True? <button type="button" class="ans-btn" data-reveal="s987">Show answer</button><div class="reveal-a" id="s987" hidden>No. √2 is irrational, and only rational numbers have terminating or repeating decimals (Activity 7.2).</div></li>
+      <li>Rational between 12.0345691 and 12.0345692? (12.03456915) · Rational between 3.14159 and 3.14159001? (3.141590001) · Irrational between 5.7 and 5.72? (5.7010010001…) · Irrational between 0.0001 and 0.00010001? (0.000100001000001…)</li>
+      <li>A number looks like 10.0398_ _ _ _ (four hidden digits). Smallest? Largest? (10.03980000 and 10.03989999)</li>
+    </ol>
+  </div>
+</section>
+
+<section class="page" id="pg-quiz" hidden aria-labelledby="h-quiz">
+  <h2 id="h-quiz">Chapter 9 Self-Study Quiz</h2>
+  <p class="lede">Practice for self-study. Answer, check, then open the detailed solution. Type square roots as √13 or sqrt13.</p>
+  <div id="w-quiz"></div>
+</section>
+
+<section class="page" id="pg-practice" hidden aria-labelledby="h-practice">
+  <h2 id="h-practice">Chapter 9 Practice Lab</h2>
+  <p class="lede">New problems every time: classify numbers, simplify square roots, Pythagorean lengths, equations, inequalities and closure.</p>
+  <div id="w-practice"></div>
+</section>
+    <!--cn:pager--><nav class="cn-pager" id="cn-pager" aria-label="Previous and next"></nav><!--/cn-->
+</main>
+  </div>
+
+  <footer class="osu-foot"><span><b>Oregon State University</b> · Department of Mathematics · MTH 212 Foundations of Elementary Mathematics</span><span>Chapter 9 Teaching Outline · © 2026 Dr. Murat Kol</span></footer>
+</div>
+<script>
+/* MTH 212 teaching outlines: shared library (routing, fractions, quizzes, practice lab, SVG helpers). */
+const K = (() => {
+  const $ = (id) => document.getElementById(id);
+  const rand = (k) => Math.floor(Math.random() * k);
+  const rint = (a, b) => a + rand(b - a + 1);
+  const pick = (a) => a[rand(a.length)];
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
+  const lcm = (a, b) => Math.abs(a * b) / gcd(a, b);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const round = (x, d = 2) => { const p = 10 ** d; return Math.round((x + Number.EPSILON) * p) / p; };
+  const fmt = (x, d = 2) => { const r = round(x, d); return r.toLocaleString('en-US', { maximumFractionDigits: d }); };
+  function el(tag, attrs, html) { const e = document.createElement(tag); if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
+  const NS = 'http://www.w3.org/2000/svg';
+  const VARPROPS = { fill: 1, stroke: 1, 'font-family': 1, 'stop-color': 1 };
+  function S(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag); let st = '';
+    if (attrs) for (const k in attrs) {
+      const v = attrs[k];
+      if (k === 'text') e.textContent = v;
+      else if (VARPROPS[k] && String(v).includes('var(')) st += `${k}:${v};`;
+      else e.setAttribute(k, v);
+    }
+    if (st) e.setAttribute('style', st + (e.getAttribute('style') || ''));
+    if (parent) parent.appendChild(e); return e;
+  }
+  function svg(w, h, label) { const s = S('svg', { viewBox: `0 0 ${w} ${h}`, role: 'img', 'aria-label': label || 'diagram' }); return s; }
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, reduceMotion ? 0 : ms));
+
+  /* ---------- fractions (exact rational arithmetic) ---------- */
+  function F(n, d = 1) { if (d === 0) throw new Error('zero denominator'); if (d < 0) { n = -n; d = -d; } const g = gcd(n, d); return { n: n / g, d: d / g }; }
+  const add = (a, b) => F(a.n * b.d + b.n * a.d, a.d * b.d);
+  const sub = (a, b) => F(a.n * b.d - b.n * a.d, a.d * b.d);
+  const mul = (a, b) => F(a.n * b.n, a.d * b.d);
+  const div = (a, b) => F(a.n * b.d, a.d * b.n);
+  const val = (a) => a.n / a.d;
+  const eq = (a, b) => a.n * b.d === b.n * a.d;
+  /* parse "3/4", "2 1/3", "-1 1/2", "5", "0.25" */
+  function parse(s) {
+    s = String(s).trim().replace(/−/g, '-').replace(/\s+/g, ' ');
+    let m;
+    if ((m = s.match(/^(-?)(\d+) (\d+)\/(\d+)$/))) { const w = +m[2], n = +m[3], d = +m[4]; if (!d) return null; const f = F(w * d + n, d); return m[1] ? F(-f.n, f.d) : f; }
+    if ((m = s.match(/^(-?\d+)\/(-?\d+)$/))) { if (+m[2] === 0) return null; return F(+m[1], +m[2]); }
+    if ((m = s.match(/^-?\d+$/))) return F(+s, 1);
+    if ((m = s.match(/^(-?)(\d*)\.(\d+)$/))) { const d = 10 ** m[3].length; const f = F(+(m[2] || 0) * d + +m[3], d); return m[1] ? F(-f.n, f.d) : f; }
+    return null;
+  }
+  function html(f, mixed = true) {
+    if (f.d === 1) return `${f.n < 0 ? '−' : ''}${Math.abs(f.n)}`;
+    const neg = f.n < 0, n = Math.abs(f.n);
+    if (mixed && n > f.d) { const w = Math.floor(n / f.d), r = n % f.d; return `<span class="mx">${neg ? '−' : ''}${w}<span class="fr"><b>${r}</b><b>${f.d}</b></span></span>`; }
+    return `${neg ? '−' : ''}<span class="fr"><b>${n}</b><b>${f.d}</b></span>`;
+  }
+  const fr = (n, d) => `<span class="fr"><b>${n}</b><b>${d}</b></span>`;
+  function txt(f, mixed = true) {
+    if (f.d === 1) return String(f.n);
+    const neg = f.n < 0, n = Math.abs(f.n);
+    if (mixed && n > f.d) return `${neg ? '-' : ''}${Math.floor(n / f.d)} ${n % f.d}/${f.d}`;
+    return `${neg ? '-' : ''}${n}/${f.d}`;
+  }
+
+  /* ---------- instance registry: activity buttons set up tools ---------- */
+  const inst = {};
+  function reg(id, api) { inst[id] = api; return api; }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-w]'); if (!b) return;
+    const id = b.dataset.w, api = inst[id]; if (!api) return;
+    let args = {}; try { args = JSON.parse(b.dataset.set || '{}'); } catch (err) {}
+    if (api.set) api.set(args);
+    const host = $(id); if (!host) return;
+    const box = host.closest('.card') || host;
+    box.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash');
+  });
+  /* reveal-answer buttons: <button class="ans-btn" data-reveal="id"> */
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-reveal]'); if (!b) return;
+    const t = $(b.dataset.reveal); if (!t) return;
+    t.hidden = !t.hidden; b.setAttribute('aria-expanded', String(!t.hidden));
+    b.textContent = t.hidden ? (b.dataset.show || 'Show answer') : (b.dataset.hide || 'Hide answer');
+  });
+
+  /* ---------- segmented control ---------- */
+  function seg(host, opts, cur, onchange) {
+    host.classList.add('seg'); host.setAttribute('role', 'group'); host.innerHTML = '';
+    opts.forEach(([v, label]) => { const b = el('button', { type: 'button', 'data-v': v, 'aria-pressed': String(v === cur) }, label); host.appendChild(b); });
+    host.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; set(b.dataset.v); onchange(b.dataset.v); };
+    function set(v) { host.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.v === v))); }
+    return { set };
+  }
+
+  /* ---------- tabs inside a widget ---------- */
+  function tabs(host, list, onchange) {
+    const bar = el('div', { class: 'tabs', role: 'tablist' });
+    list.forEach(([v, label], i) => bar.appendChild(el('button', { type: 'button', role: 'tab', 'data-v': v, 'aria-selected': String(i === 0) }, label)));
+    host.prepend(bar);
+    bar.onclick = (e) => { const b = e.target.closest('[role=tab]'); if (b) { set(b.dataset.v); onchange(b.dataset.v); } };
+    function set(v) { bar.querySelectorAll('[role=tab]').forEach((x) => x.setAttribute('aria-selected', String(x.dataset.v === v))); }
+    return { set };
+  }
+
+  /* ---------- classifier (choose from select boxes, then check) ---------- */
+  function classifier(id, items, fields) {
+    const host = $(id); if (!host) return; host.innerHTML = ''; host.classList.add('tf');
+    items.forEach((it, i) => {
+      const box = el('div', { class: 'cls-item' });
+      box.appendChild(el('p', null, `<b>${i + 1}.</b> ${it.q}`));
+      const row = el('div', { class: 'row' });
+      const sels = fields.map((f) => {
+        const lab = el('label', { style: 'display:flex;gap:6px;align-items:center;font-size:.9rem' });
+        if (f.name) lab.appendChild(document.createTextNode(f.name));
+        const sel = el('select'); sel.appendChild(el('option', { value: '' }, 'choose'));
+        f.opts.forEach((o) => sel.appendChild(el('option', { value: o }, o)));
+        lab.appendChild(sel); row.appendChild(lab); return sel;
+      });
+      const btn = el('button', { type: 'button', class: 'go' }, 'Check'); row.appendChild(btn);
+      const fb = el('p', { class: 'fb', 'aria-live': 'polite' });
+      box.appendChild(row); box.appendChild(fb);
+      btn.onclick = () => {
+        if (sels.some((s) => !s.value)) { fb.className = 'fb warn'; fb.textContent = 'Choose an answer for each box first.'; return; }
+        const ok = sels.every((s, j) => s.value === it.a[j]);
+        fb.className = 'fb ' + (ok ? 'good' : 'warn'); fb.innerHTML = (ok ? 'Correct. ' : 'Not quite. ') + it.why;
+      };
+      sels.forEach((s) => { s.onchange = () => { fb.textContent = ''; }; });
+      host.appendChild(box);
+    });
+  }
+
+  /* ---------- practice lab: generators return {text, ans, check?(s), opts?, show()} ---------- */
+  function practice(id, topics) {
+    const host = $(id); if (!host) return;
+    host.innerHTML = `<div class="card"><div class="row"><label for="${id}-t" class="label">Topic</label><select id="${id}-t"><option value="mix">Mix of all topics</option>${Object.entries(topics).map(([k, t]) => `<option value="${k}">${t.name}</option>`).join('')}</select><button type="button" class="primary" id="${id}-n">New problem</button><span class="pill" id="${id}-sc">0 correct out of 0</span></div>
+      <div class="prob"><div id="${id}-q" class="prose" style="font-size:1.05rem"></div><div id="${id}-a"></div><p class="fb" id="${id}-fb" aria-live="polite"></p><div id="${id}-x" class="out"></div></div></div>`;
+    let Q = null, n = 0, ok = 0;
+    const T = $(id + '-t');
+    function make() {
+      let t = T.value; if (t === 'mix') t = pick(Object.keys(topics));
+      Q = topics[t].gen(); Q.done = false;
+      $(id + '-q').innerHTML = `<div>${Q.text}</div>`; $(id + '-fb').textContent = ''; $(id + '-x').innerHTML = '';
+      $(id + '-a').innerHTML = Q.opts
+        ? `<div class="pick" role="group" aria-label="Answer choices">${Q.opts.map((o) => `<button type="button" data-o="${esc(o)}">${o}</button>`).join('')}</div>`
+        : `<form class="row" id="${id}-f"><label for="${id}-in">Answer</label><input type="text" id="${id}-in" class="mono" style="width:12em" autocomplete="off"><button type="submit" class="primary">Check</button><button type="button" data-showsol="1">Show the solution</button></form>`;
+    }
+    function fin(r) {
+      if (!Q.done) { n++; if (r) ok++; Q.done = true; }
+      $(id + '-sc').textContent = `${ok} correct out of ${n}`;
+      const fb = $(id + '-fb'); fb.className = 'fb ' + (r ? 'good' : 'warn');
+      fb.innerHTML = r ? 'Correct!' : `The answer is <b>${Q.ansHTML || Q.ans}</b>.`;
+      $(id + '-x').innerHTML = Q.show ? Q.show() : '';
+    }
+    $(id + '-a').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-o]'); if (b) { $(id + '-a').querySelectorAll('[data-o]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); fin(b.dataset.o === String(Q.ans)); }
+      if (e.target.closest('[data-showsol]')) fin(false);
+    });
+    $(id + '-a').addEventListener('submit', (e) => { e.preventDefault(); const s = $(id + '-in').value.trim(); if (!s) return; fin(Q.check ? Q.check(s) : s.replace(/\s+/g, '') === String(Q.ans).replace(/\s+/g, '')); });
+    $(id + '-n').onclick = make; T.onchange = make; make();
+  }
+  /* ---------- self-study quiz: fixed questions with detailed solutions ----------
+     item: {q, opts?:[...], ans (string; for opts the exact option text), check?(s)->bool, sol (HTML), topic?} */
+  function quiz(id, items) {
+    const host = $(id); if (!host) return;
+    const done = new Array(items.length).fill(null);
+    host.innerHTML = `<div class="card quiz-top"><div class="row"><span class="pill" id="${id}-sc">Score: 0 / ${items.length}</span><span class="help" id="${id}-pr">0 of ${items.length} answered</span><button type="button" id="${id}-all">Show all solutions</button><button type="button" id="${id}-rs">Reset quiz</button></div></div><ol class="quizlist" id="${id}-l"></ol>`;
+    const list = $(id + '-l');
+    items.forEach((it, i) => {
+      const li = el('li', { class: 'card qz' });
+      const inp = it.opts
+        ? `<div class="pick" role="group" aria-label="Answer choices for question ${i + 1}">${it.opts.map((o) => `<button type="button" data-o="${esc(o)}">${o}</button>`).join('')}</div>`
+        : `<form class="row" data-f="${i}"><label class="sr" for="${id}-i${i}">Your answer</label><input type="text" id="${id}-i${i}" class="mono" style="width:13em" autocomplete="off" placeholder="your answer"><button type="submit" class="primary">Check</button></form>`;
+      li.innerHTML = `<div class="qz-h"><span class="prob-num">Q${i + 1}</span>${it.topic ? `<span class="pill">${it.topic}</span>` : ''}<span class="qz-st" id="${id}-s${i}"></span></div><div class="prose"><div>${it.q}</div></div>${inp}<p class="fb" id="${id}-fb${i}" aria-live="polite"></p><div><button type="button" class="ans-btn" data-reveal="${id}-sol${i}" data-show="Show detailed solution" data-hide="Hide solution" aria-expanded="false">Show detailed solution</button></div><div class="reveal-a prose" id="${id}-sol${i}" hidden><div><b>Answer:</b> ${it.ansHTML || it.ans}</div>${it.sol}</div>`;
+      list.appendChild(li);
+      const fin = (ok) => {
+        if (done[i] === null) done[i] = ok;
+        const fb = $(`${id}-fb${i}`); fb.className = 'fb ' + (ok ? 'good' : 'warn');
+        fb.innerHTML = ok ? 'Correct! Read the solution to compare your reasoning.' : 'Not quite. Try again, or open the detailed solution.';
+        $(`${id}-s${i}`).innerHTML = done[i] ? '<span class="pill ok">✓ first try</span>' : '<span class="pill no">review</span>';
+        const n = done.filter((x) => x !== null).length, c = done.filter((x) => x).length;
+        $(id + '-sc').textContent = `Score: ${c} / ${items.length}`; $(id + '-pr').textContent = `${n} of ${items.length} answered` + (n === items.length ? ' · finished!' : '');
+      };
+      li.addEventListener('click', (e) => { const b = e.target.closest('[data-o]'); if (!b) return; li.querySelectorAll('[data-o]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); fin(b.dataset.o === it.ans); });
+      li.addEventListener('submit', (e) => { e.preventDefault(); const s = $(`${id}-i${i}`).value.trim(); if (!s) return; fin(it.check ? it.check(s) : s.replace(/\s+/g, '').toLowerCase() === String(it.ans).replace(/\s+/g, '').toLowerCase()); });
+    });
+    $(id + '-all').onclick = () => { const show = list.querySelector('.reveal-a[hidden]') !== null; list.querySelectorAll('.reveal-a').forEach((x) => { x.hidden = !show; }); list.querySelectorAll('[data-reveal]').forEach((b) => { b.textContent = show ? 'Hide solution' : 'Show detailed solution'; }); $(id + '-all').textContent = show ? 'Hide all solutions' : 'Show all solutions'; };
+    $(id + '-rs').onclick = () => quiz(id, items);
+  }
+
+  /* answer checkers */
+  const chkFrac = (target) => (s) => { const f = parse(s.replace(/,/g, '')); return !!f && eq(f, target); };
+  const chkNum = (target, tol = 0.011) => (s) => { const x = parseFloat(s.replace(/[$,%\s]/g, '')); return isFinite(x) && Math.abs(x - target) <= tol; };
+
+  /* ---------- page routing ---------- */
+  function route(key) {
+    const pages = [...document.querySelectorAll('section.page')].map((s) => s.id.slice(3));
+    const shown = {};
+    function go(focus) {
+      let id = location.hash.slice(1); if (!pages.includes(id)) id = 'overview';
+      pages.forEach((p) => { $('pg-' + p).hidden = p !== id; });
+      document.querySelectorAll('.pnav a').forEach((a) => { if (a.dataset.page === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      if (!shown[id]) { shown[id] = true; document.dispatchEvent(new CustomEvent('pageshown', { detail: id })); }
+      Object.values(inst).forEach((x) => x.redraw && x.redraw());
+      try { localStorage.setItem(key, id); } catch (e) {}
+      if (focus) { const h = $('h-' + id); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); window.scrollTo({ top: Math.max(0, $('main').offsetTop - 12) }); }
+    }
+    window.addEventListener('hashchange', () => go(true));
+    if (!location.hash) { try { const s = localStorage.getItem(key); if (s && pages.includes(s)) history.replaceState(null, '', '#' + s); } catch (e) {} }
+    go(false);
+    /* theme toggle */
+    const tt = $('themeT');
+    if (tt) {
+      const cur = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      try { const s = localStorage.getItem('mth212-theme'); if (s) document.documentElement.dataset.theme = s; } catch (e) {}
+      const lab = () => { tt.textContent = cur() === 'dark' ? 'Light mode' : 'Dark mode'; };
+      lab();
+      tt.onclick = () => { const t = cur() === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('mth212-theme', t); } catch (e) {} lab(); };
+    }
+  }
+
+  /* ---------- small SVG helpers ---------- */
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  function text(p, x, y, s, attrs = {}) { return S('text', Object.assign({ x, y, 'text-anchor': 'middle', 'font-size': 14, fill: 'var(--ink)', 'font-family': 'var(--body)', text: s }, attrs), p); }
+  /* stacked fraction inside SVG */
+  function svgFrac(p, x, y, f, size = 13, color = 'var(--ink)') {
+    if (f.d === 1) return text(p, x, y + size * 0.35, String(f.n), { 'font-size': size + 2, fill: color, 'font-weight': 700 });
+    const g = S('g', null, p); const neg = f.n < 0; let n = Math.abs(f.n), w = 0;
+    if (n > f.d) { w = Math.floor(n / f.d); n = n % f.d; }
+    let cx = x;
+    if (w) { text(g, x - size * 0.55, y + size * 0.4, (neg ? '−' : '') + w, { 'font-size': size + 2, fill: color, 'font-weight': 700 }); cx = x + size * 0.35; }
+    else if (neg) text(g, x - size * 0.8, y + size * 0.4, '−', { 'font-size': size + 2, fill: color, 'font-weight': 700 });
+    text(g, cx, y - 2, String(n), { 'font-size': size, fill: color, 'font-weight': 700 });
+    S('line', { x1: cx - size * 0.6, x2: cx + size * 0.6, y1: y + 1, y2: y + 1, stroke: color, 'stroke-width': 1.4 }, g);
+    text(g, cx, y + size + 1, String(f.d), { 'font-size': size, fill: color, 'font-weight': 700 });
+    return g;
+  }
+
+  return { $, el, S, svg, rand, rint, pick, shuffle, gcd, lcm, esc, round, fmt, sleep, reduceMotion,
+    F, add, sub, mul, div, val, eq, parse, html, fr, txt, reg, inst, seg, tabs, classifier, practice, quiz, chkFrac, chkNum, route, css, text, svgFrac };
+})();
+
+</script>
+<script>
+/* ===== Chapter 9: Rational Numbers, Real Numbers, and Algebra — virtual manipulatives ===== */
+(() => {
+const { $, el, S, svg, F, parse, html, fr, gcd, rint, pick, reg, seg, text, fmt, val, div, sub, mul } = K;
+const sgn = (n) => (n < 0 ? `−${-n}` : `${n}`);
+
+/* ---------- 1. Number systems Venn sorter ---------- */
+const REG = {
+  C: { name: 'Counting numbers', desc: 'counting, whole, integer, fraction, rational, real' },
+  W0: { name: 'Whole, not counting', desc: 'whole, integer, fraction, rational, real' },
+  Zn: { name: 'Integers, not whole', desc: 'integer, rational, real' },
+  Fo: { name: 'Fractions, not integers', desc: 'fraction, rational, real' },
+  Qo: { name: 'Rational only', desc: 'rational, real (negative non-integers)' },
+  Irr: { name: 'Irrational', desc: 'irrational, real' },
+  None: { name: 'Not a real number', desc: 'none of the sets' },
+};
+const NUMS96 = [
+  ['−5', 'Zn', '−5 is an integer that is not a whole number.'], ['−37/59', 'Qo', 'A ratio of integers, but negative, so not a fraction.'], ['−√256', 'Zn', '√256 = 16, so −√256 = −16.'],
+  ['∛8', 'C', '∛8 = 2.'], ['2.67<span class="ov">89</span>', 'Fo', 'A repeating decimal is rational; it is positive and not an integer.'], ['π', 'Irr', 'Non-terminating, non-repeating.'],
+  ['5/√64', 'Fo', '√64 = 8, so 5/8.'], ['√5/6', 'Irr', '√5 is irrational; dividing by 6 keeps it irrational.'], ['√−16', 'None', 'No real number squared is −16.'],
+  ['25/7', 'Fo', 'A fraction that is not an integer.'], ['√169', 'C', '√169 = 13.'], ['√99', 'Irr', '99 is not a perfect square.'], ['178', 'C', 'A counting number.'],
+  ['2.5', 'Fo', '2.5 = 5/2.'], ['2.0100100010000…', 'Irr', 'The pattern never repeats a fixed block.'], ['∛−12', 'Irr', 'A real number (cube roots of negatives exist), but −12 is not a perfect cube.'],
+  ['∛−64', 'Zn', '(−4)³ = −64.'], ['0', 'W0', 'A whole number that is not a counting number.'],
+];
+function venn(id, nums = NUMS96) {
+  const host = $(id); if (!host) return;
+  host.innerHTML = `<div class="wbox"><p class="help">Click a number, then click the region where it belongs. Click “Check” to see which placements are right.</p><div class="ttray" id="${id}-tray" data-empty="All numbers are placed."></div><div class="stage" id="${id}-st"></div><div class="ctrl"><button type="button" class="primary" id="${id}-ck">Check</button><button type="button" id="${id}-sh">Show all answers</button><button type="button" id="${id}-rs">Reset</button><label><input type="checkbox" id="${id}-lab" checked> region labels</label></div><div class="out" id="${id}-o"></div></div>`;
+  let place = {}, selected = null, checked = false;
+  const AREA = { C: [250, 215, 70, 30], W0: [250, 160, 60, 22], Zn: [118, 200, 60, 80], Fo: [392, 200, 60, 80], Qo: [250, 300, 150, 22], Irr: [600, 180, 70, 120], None: [600, 360, 80, 18] };
+  function draw() {
+    const sv = svg(720, 400, 'Venn diagram of number systems');
+    S('rect', { x: 8, y: 8, width: 704, height: 384, rx: 10, fill: 'var(--paper)', stroke: 'var(--muted)', 'stroke-dasharray': '6 4' }, sv);
+    const R = S('rect', { x: 30, y: 30, width: 660, height: 310, rx: 14, fill: 'color-mix(in srgb, var(--pen2) 6%, var(--paper))', stroke: 'var(--ink)', 'stroke-width': 2 }, sv);
+    S('rect', { x: 50, y: 60, width: 420, height: 270, rx: 12, fill: 'color-mix(in srgb, var(--pen3) 8%, var(--paper))', stroke: 'var(--pen3)', 'stroke-width': 2 }, sv);
+    S('ellipse', { cx: 205, cy: 200, rx: 135, ry: 95, fill: 'none', stroke: 'var(--pen1)', 'stroke-width': 2.2 }, sv);
+    S('ellipse', { cx: 305, cy: 200, rx: 135, ry: 95, fill: 'none', stroke: 'var(--pen2)', 'stroke-width': 2.2 }, sv);
+    S('ellipse', { cx: 255, cy: 205, rx: 62, ry: 64, fill: 'none', stroke: 'var(--pen4)', 'stroke-width': 2 }, sv);
+    S('ellipse', { cx: 255, cy: 222, rx: 44, ry: 38, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.6 }, sv);
+    const lab = $(id + '-lab').checked;
+    text(sv, 676, 52, 'R real numbers', { 'text-anchor': 'end', 'font-weight': 700 }); text(sv, 60, 80, 'Q rational', { 'text-anchor': 'start', 'font-weight': 700, fill: 'var(--pen3)' });
+    text(sv, 95, 135, 'Z integers', { 'text-anchor': 'start', 'font-weight': 700, fill: 'var(--pen1)' }); text(sv, 420, 135, 'F fractions', { 'text-anchor': 'end', 'font-weight': 700, fill: 'var(--pen2)' });
+    text(sv, 255, 150, 'W whole', { 'font-size': 12, 'font-weight': 700, fill: 'var(--pen4)' }); text(sv, 255, 196, 'C counting', { 'font-size': 11, 'font-weight': 700 });
+    text(sv, 590, 80, 'irrational', { 'font-weight': 700 }); text(sv, 470, 384, 'not real numbers', { 'font-size': 12, fill: 'var(--muted)' });
+    if (lab) { text(sv, 140, 300, 'e.g. negative integers', { 'font-size': 10.5, fill: 'var(--muted)' }); text(sv, 370, 300, 'e.g. ½, 2.5', { 'font-size': 10.5, fill: 'var(--muted)' }); text(sv, 260, 325, 'negative non-integers: −⅜', { 'font-size': 10.5, fill: 'var(--muted)' }); }
+    /* click targets */
+    const hit = (k, d) => { const p = S('path', { d, fill: 'transparent', 'fill-rule': 'evenodd', class: 'chipc', 'data-r': k }, sv); return p; };
+    hit('None', 'M8 8 H712 V392 H8 Z M30 30 V340 H690 V30 Z'); hit('Irr', 'M470 30 H690 V340 H470 Z');
+    hit('Qo', 'M50 60 H470 V330 H50 Z'); hit('Zn', 'M70 200 a135 95 0 1 0 270 0 a135 95 0 1 0 -270 0'); hit('Fo', 'M170 200 a135 95 0 1 0 270 0 a135 95 0 1 0 -270 0');
+    hit('W0', 'M193 205 a62 64 0 1 0 124 0 a62 64 0 1 0 -124 0'); hit('C', 'M211 222 a44 38 0 1 0 88 0 a44 38 0 1 0 -88 0');
+    /* intersection Z∩F (outside W) is impossible: every non-negative integer is whole. Clicking it counts as whole */
+    const placed = {}; Object.entries(place).forEach(([i, r]) => { (placed[r] = placed[r] || []).push(+i); });
+    Object.entries(placed).forEach(([r, list]) => { const [cx, cy, w, h] = AREA[r]; list.forEach((i, j) => { const n = list.length, cols = Math.min(n, r === 'Irr' ? 1 : r === 'Qo' || r === 'None' ? 4 : 2); const x = cx - w / 2 + (w * ((j % cols) + 0.5)) / cols, y = cy - h / 2 + Math.floor(j / cols) * 24; const ok = nums[i][1] === r; const g = S('g', { class: 'chipc', 'data-n': i }, sv); S('rect', { x: x - 36, y: y - 11, width: 72, height: 22, rx: 11, fill: checked ? (ok ? 'var(--good-bg)' : 'var(--warn-bg)') : 'var(--panel)', stroke: checked ? (ok ? 'var(--good)' : 'var(--warn)') : 'var(--ink)', 'stroke-width': 1.5 }, g); const t = text(g, x, y + 4, nums[i][0].replace(/<[^>]+>/g, ''), { 'font-size': 11, 'font-family': 'var(--mono)', 'font-weight': 700 }); }); });
+    const st = $(id + '-st'); st.innerHTML = ''; st.appendChild(sv);
+    sv.onclick = (e) => { const n = e.target.closest('[data-n]'); if (n) { delete place[n.dataset.n]; checked = false; draw(); tray(); return; } const r = e.target.closest('[data-r]'); if (r && selected != null) { let k = r.dataset.r; if (k === 'Zn' && e.target.closest('[data-r]') && false) k = 'Zn'; place[selected] = k; selected = null; checked = false; draw(); tray(); } };
+  }
+  function tray() { const t = $(id + '-tray'); t.innerHTML = ''; nums.forEach(([lab], i) => { if (place[i] != null) return; const b = el('button', { type: 'button', class: 'tok mono', 'aria-pressed': String(selected === i) }, lab); b.onclick = () => { selected = selected === i ? null : i; tray(); }; t.appendChild(b); }); }
+  $(id + '-ck').onclick = () => { checked = true; draw(); const ks = Object.keys(place); const ok = ks.filter((i) => nums[i][1] === place[i]).length; $(id + '-o').innerHTML = `${ok} of ${ks.length} placed correctly.` + ks.filter((i) => nums[i][1] !== place[i]).map((i) => `<div><b>${nums[i][0]}</b>: ${REG[nums[i][1]].name} (${REG[nums[i][1]].desc}). ${nums[i][2]}</div>`).join(''); };
+  $(id + '-sh').onclick = () => { nums.forEach((n, i) => { place[i] = n[1]; }); checked = true; draw(); tray(); $(id + '-o').innerHTML = `<div class="tbl"><table><thead><tr><th>Number</th><th>Belongs to</th><th>Why</th></tr></thead><tbody>${nums.map(([l, r, w]) => `<tr><td class="mono">${l}</td><td>${REG[r].desc}</td><td>${w}</td></tr>`).join('')}</tbody></table></div>`; };
+  $(id + '-rs').onclick = () => { place = {}; selected = null; checked = false; $(id + '-o').innerHTML = ''; draw(); tray(); };
+  $(id + '-lab').onchange = draw;
+  draw(); tray();
+  return reg(id, { set() { place = {}; selected = null; checked = false; $(id + '-o').innerHTML = ''; draw(); tray(); } });
+}
+
+/* ---------- 2. Geoboard ---------- */
+const rad = (n) => { let out = 1, inn = n; for (let k = 2; k * k <= inn; k++) while (inn % (k * k) === 0) { inn /= k * k; out *= k; } return inn === 1 ? `${out}` : `${out > 1 ? out : ''}√${inn}`; };
+function geoboard(id) {
+  const host = $(id); if (!host) return;
+  host.innerHTML = `<div class="wbox"><p class="help">Click two pegs to stretch a band between them. The tool finds the length with the Pythagorean theorem and keeps a list of the different lengths you have found (there are 14).</p><div class="row" style="align-items:flex-start;gap:16px"><div class="stage" id="${id}-st" style="flex:0 1 330px"></div><div class="out" id="${id}-o" style="flex:1 1 280px"></div></div><div class="ctrl"><button type="button" id="${id}-c">Clear bands</button><button type="button" id="${id}-all">Show all 14 lengths</button></div><div id="${id}-l"></div></div>`;
+  let first = null, segs = [], found = new Set();
+  function draw() {
+    const sv = svg(320, 320, '5 by 5 geoboard'); const P = (i) => 40 + i * 60;
+    S('rect', { x: 10, y: 10, width: 300, height: 300, rx: 16, fill: '#e8dcc4', stroke: '#8a7350', 'stroke-width': 2 }, sv);
+    segs.forEach(([a, b, c, d], k) => { const last = k === segs.length - 1; if (last && a !== c && b !== d) { S('line', { x1: P(a), y1: P(b), x2: P(c), y2: P(b), stroke: 'var(--pen2)', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, sv); S('line', { x1: P(c), y1: P(b), x2: P(c), y2: P(d), stroke: 'var(--pen3)', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, sv); } S('line', { x1: P(a), y1: P(b), x2: P(c), y2: P(d), stroke: last ? 'var(--osu-orange)' : 'var(--pen4)', 'stroke-width': last ? 5 : 3, 'stroke-linecap': 'round', 'stroke-opacity': last ? 1 : 0.6 }, sv); });
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) { const on = first && first[0] === i && first[1] === j; S('circle', { cx: P(i), cy: P(j), r: on ? 10 : 7, fill: on ? 'var(--osu-orange)' : '#3b3b3b', stroke: '#fff', 'stroke-width': 1.5, class: 'chipc', 'data-p': `${i},${j}` }, sv); }
+    const st = $(id + '-st'); st.innerHTML = ''; st.appendChild(sv);
+    sv.onclick = (e) => { const t = e.target.closest('[data-p]'); if (!t) return; const [i, j] = t.dataset.p.split(',').map(Number); if (!first) first = [i, j]; else { if (first[0] !== i || first[1] !== j) { segs.push([first[0], first[1], i, j]); const dx = Math.abs(first[0] - i), dy = Math.abs(first[1] - j); found.add(dx * dx + dy * dy); } first = null; } draw(); };
+    const L = segs[segs.length - 1];
+    let msg = 'Click a peg to start a band.';
+    if (L) { const dx = Math.abs(L[0] - L[2]), dy = Math.abs(L[1] - L[3]), s = dx * dx + dy * dy, r = Math.sqrt(s); msg = `<div>Horizontal leg ${dx}, vertical leg ${dy}.</div><div>${dx && dy ? `c² = ${dx}² + ${dy}² = ${s}, so c = √${s}` : `length ${dx || dy}`}${dx && dy && rad(s) !== `√${s}` ? ` = ${rad(s)}` : ''}${Number.isInteger(r) ? '' : ` ≈ ${r.toFixed(3)}`}</div><div><span class="pill ${Number.isInteger(r) ? 'ok' : 'no'}">${Number.isInteger(r) ? 'rational' : 'irrational'}</span></div>`; }
+    if (first) msg += '<div>Now click a second peg.</div>';
+    $(id + '-o').innerHTML = msg + `<div style="margin-top:8px"><b>Found ${found.size} of 14:</b> ${[...found].sort((a, b) => a - b).map((s) => Number.isInteger(Math.sqrt(s)) ? Math.sqrt(s) : `√${s}`).join(', ') || '—'}</div>`;
+  }
+  $(id + '-c').onclick = () => { segs = []; first = null; draw(); };
+  $(id + '-all').onclick = () => { const all = []; for (let a = 0; a <= 4; a++) for (let b = 0; b <= a; b++) if (a) all.push(a * a + b * b); all.sort((x, y) => x - y); $(id + '-l').innerHTML = `<div class="out"><div><b>All 14 lengths, smallest to largest:</b> ${all.map((s) => Number.isInteger(Math.sqrt(s)) ? `${Math.sqrt(s)}` : `√${s}${rad(s) !== '√' + s ? ` (= ${rad(s)})` : ''}`).join(', ')}.</div><div>Irrational: √2, √5, √8, √10, √13, √17, √18, √20, √32. To place whole numbers among them, write them as square roots: 2 = √4, 3 = √9, 4 = √16, 5 = √25.</div></div>`; };
+  draw();
+  return reg(id, { set(a) { if (a.seg) { segs = [a.seg]; const dx = Math.abs(a.seg[0] - a.seg[2]), dy = Math.abs(a.seg[1] - a.seg[3]); found.add(dx * dx + dy * dy); } draw(); } });
+}
+
+/* ---------- 3. Balance scale for equations and inequalities ---------- */
+const REL = { '=': '=', '<': '&lt;', '>': '&gt;', '<=': '≤', '>=': '≥' };
+const FLIP = { '<': '>', '>': '<', '<=': '>=', '>=': '<=', '=': '=' };
+function balance(id) {
+  const host = $(id); if (!host) return;
+  host.innerHTML = `<div class="wbox"><form class="ctrl" id="${id}-f"><label>Left: <input type="number" id="${id}-a" value="3" min="0" max="8">x +</label><input type="number" id="${id}-b" value="5" min="-15" max="25"><select id="${id}-r"><option value="=">=</option><option value="<">&lt;</option><option value=">">&gt;</option><option value="<=">≤</option><option value=">=">≥</option></select><label>Right: <input type="number" id="${id}-c" value="0" min="0" max="8">x +</label><input type="number" id="${id}-d" value="14" min="-15" max="25"><button type="submit" class="primary">Set up</button></form>
+  <div class="ctrl" id="${id}-acts"><span class="label">Do the same to both sides</span><button type="button" data-act="rbox">remove 1 box</button><button type="button" data-act="rblack">remove 1 black chip</button><button type="button" data-act="ablack">add 1 black chip</button><button type="button" data-act="ared">add 1 red chip</button><button type="button" data-act="rred">remove 1 red chip</button><button type="button" data-act="split" class="primary">share into piles, one per box</button><button type="button" data-act="undo">undo</button></div>
+  <div class="stage" id="${id}-st"></div><ol class="steps" id="${id}-log"></ol><div class="out" id="${id}-o"></div></div>`;
+  let s, hist;
+  const eqtxt = (q) => { const side = (x, k) => `${x ? (x === 1 ? 'x' : x + 'x') : ''}${x && k ? (k > 0 ? ' + ' + k : ' − ' + -k) : !x ? sgn(k) : ''}`; return `${side(q.a, q.b)} ${REL[q.r]} ${side(q.c, q.d)}`; };
+  function setup() { s = { a: +$(id + '-a').value, b: +$(id + '-b').value, c: +$(id + '-c').value, d: +$(id + '-d').value, r: $(id + '-r').value }; hist = [{ q: Object.assign({}, s), t: `Set up: ${eqtxt(s)}` }]; draw(); }
+  function act(k) {
+    const q = Object.assign({}, s); let t = '';
+    if (k === 'undo') { if (hist.length > 1) { hist.pop(); s = Object.assign({}, hist[hist.length - 1].q); } draw(); return; }
+    if (k === 'rbox') { if (!(q.a > 0 && q.c > 0)) return msg('There must be a box on each side to remove one from both.'); q.a--; q.c--; t = 'Remove one box (x) from each side.'; }
+    if (k === 'rblack') { if (!(q.b > 0 && q.d > 0)) return msg('Each side needs a black chip to remove.'); q.b--; q.d--; t = 'Remove one black chip from each side.'; }
+    if (k === 'rred') { if (!(q.b < 0 && q.d < 0)) return msg('Each side needs a red chip to remove.'); q.b++; q.d++; t = 'Remove one red chip from each side.'; }
+    if (k === 'ablack') { q.b++; q.d++; t = 'Add one black chip to each side (a black and a red chip on the same side make a zero pair and are removed).'; }
+    if (k === 'ared') { q.b--; q.d--; t = 'Add one red chip to each side (zero pairs are removed).'; }
+    if (k === 'split') {
+      if (q.a > 0 && q.b === 0 && q.c === 0) { if (q.d % q.a) return msg(`${sgn(q.d)} chips can not be shared equally into ${q.a} piles; the solution is not an integer: x ${REL[q.r]} ${fr(q.d, q.a)}.`); q.d /= q.a; q.a = 1; t = 'Share the chips into equal piles, one pile for each box.'; }
+      else if (q.c > 0 && q.d === 0 && q.a === 0) { if (q.b % q.c) return msg('The chips can not be shared equally.'); q.b /= q.c; q.c = 1; t = 'Share the chips into equal piles, one pile for each box.'; }
+      else return msg('First get all the boxes alone on one side and all the chips on the other.');
+    }
+    s = q; hist.push({ q: Object.assign({}, q), t: `${t} → ${eqtxt(q)}` }); draw();
+  }
+  function msg(m) { $(id + '-o').innerHTML = m; }
+  function drawSide(sv, cx, y, x, k) {
+    let items = []; for (let i = 0; i < x; i++) items.push('box'); for (let i = 0; i < Math.abs(k); i++) items.push(k > 0 ? 'b' : 'r');
+    const per = 6, W = 28; items.forEach((it, i) => { const col = i % per, row = Math.floor(i / per); const n = Math.min(per, items.length); const px = cx - (n * W) / 2 + col * W + W / 2, py = y - 16 - row * W; if (it === 'box') { S('rect', { x: px - 12, y: py - 12, width: 24, height: 24, rx: 3, fill: '#c89b5a', stroke: 'var(--ink)', 'stroke-width': 1.4 }, sv); text(sv, px, py + 5, 'x', { 'font-size': 13, 'font-weight': 700, fill: '#2b1d0e' }); } else { S('circle', { cx: px, cy: py, r: 11, fill: it === 'b' ? 'var(--chip-black)' : 'var(--chip-red)', stroke: 'var(--ink)', 'stroke-width': 1.1 }, sv); text(sv, px, py + 5, it === 'b' ? '+' : '−', { 'font-size': 13, fill: it === 'b' ? 'var(--panel)' : '#fff', 'font-weight': 700 }); } });
+  }
+  function draw() {
+    const sv = svg(720, 300, 'Balance scale'); const tilt = { '=': 0, '<': 1, '<=': 0.5, '>': -1, '>=': -0.5 }[s.r] * 14;
+    S('polygon', { points: '360,170 330,280 390,280', fill: 'var(--muted)' }, sv);
+    const yL = 170 - tilt, yR = 170 + tilt;
+    S('line', { x1: 140, y1: yL, x2: 580, y2: yR, stroke: 'var(--ink)', 'stroke-width': 6, 'stroke-linecap': 'round' }, sv);
+    [[180, yL], [540, yR]].forEach(([cx, y]) => { S('path', { d: `M${cx - 110},${y + 4} L${cx + 110},${y + 4} L${cx + 90},${y + 22} L${cx - 90},${y + 22} Z`, fill: 'var(--paper)', stroke: 'var(--ink)', 'stroke-width': 2 }, sv); });
+    drawSide(sv, 180, yL + 4, s.a, s.b); drawSide(sv, 540, yR + 4, s.c, s.d);
+    text(sv, 360, 30, eqtxt(s).replace(/&lt;/g, '<').replace(/&gt;/g, '>'), { 'font-size': 20, 'font-weight': 800, 'font-family': 'var(--mono)' });
+    if (s.r !== '=') text(sv, 360, 52, 'For an inequality the scale is not balanced: the heavier side is lower.', { 'font-size': 11, fill: 'var(--muted)' });
+    const st = $(id + '-st'); st.innerHTML = ''; st.appendChild(sv);
+    $(id + '-log').innerHTML = hist.map((h) => `<li>${h.t}</li>`).join('');
+    const solved = (s.a === 1 && s.b === 0 && s.c === 0) || (s.c === 1 && s.d === 0 && s.a === 0);
+    $(id + '-o').innerHTML = solved ? `<div class="big">${eqtxt(s)}</div><div>${s.r === '=' ? 'Check: put that many chips in each box, or substitute into the original equation.' : 'Every value that keeps the scale tipped this way is a solution.'}</div>` : 'Use the buttons to keep the scale in the same state (balanced, or tipped the same way) until a box is alone on one side.';
+  }
+  $(id + '-acts').onclick = (e) => { const b = e.target.closest('[data-act]'); if (b) act(b.dataset.act); };
+  $(id + '-f').onsubmit = (e) => { e.preventDefault(); setup(); };
+  setup();
+  return reg(id, { set(x) { ['a', 'b', 'c', 'd'].forEach((k) => { if (x[k] != null) $(id + '-' + k).value = x[k]; }); $(id + '-r').value = x.r || '='; setup(); } });
+}
+
+/* ---------- 4. Work-backward diagram for equations m·x + b = c ---------- */
+function eqBack(id) {
+  const host = $(id); if (!host) return;
+  host.innerHTML = `<div class="wbox"><form class="ctrl" id="${id}-f"><label>Multiply x by <input type="text" id="${id}-m" value="3/4"></label><label>then add <input type="text" id="${id}-b" value="-17"></label><label>result <input type="text" id="${id}-c" value="-2"></label><button type="submit" class="primary">Draw</button><button type="button" id="${id}-u">Undo one step ◀</button></form><div class="stage" id="${id}-st"></div><div class="out" id="${id}-o"></div></div>`;
+  let k = 0;
+  function draw() {
+    const m = parse($(id + '-m').value), b = parse($(id + '-b').value), c = parse($(id + '-c').value); if (!m || !b || !c || m.n === 0) return;
+    const mx = sub(c, b), x = div(mx, m);
+    const sv = svg(720, 180, 'Work backward diagram'); const bx = [40, 290, 540], W = 140;
+    const labs = ['x', `${K.txt(m)}·x`, `${K.txt(m)}·x ${b.n < 0 ? '−' : '+'} ${K.txt(F(Math.abs(b.n), b.d))}`]; const vals = [x, mx, c];
+    labs.forEach((l, i) => { S('rect', { x: bx[i], y: 30, width: W, height: 40, rx: 8, fill: 'var(--paper)', stroke: 'var(--ink)', 'stroke-width': 1.5 }, sv); text(sv, bx[i] + W / 2, 56, l, { 'font-family': 'var(--mono)', 'font-size': 13 }); const known = i === 2 || i >= 2 - k; S('rect', { x: bx[i], y: 110, width: W, height: 40, rx: 8, fill: known ? 'var(--answer)' : 'var(--paper)', 'fill-opacity': known ? 0.35 : 1, stroke: 'var(--ink)', 'stroke-width': 1.5 }, sv); text(sv, bx[i] + W / 2, 136, known ? K.txt(vals[i]) : '?', { 'font-size': 16, 'font-weight': 800 }); text(sv, bx[i] + W / 2, 94, '=', { 'font-size': 18 }); });
+    [[0, `× ${K.txt(m)}`, `÷ ${K.txt(m)}`], [1, `${b.n < 0 ? '−' : '+'} ${K.txt(F(Math.abs(b.n), b.d))}`, `${b.n < 0 ? '+' : '−'} ${K.txt(F(Math.abs(b.n), b.d))}`]].forEach(([i, f, inv]) => { const x1 = bx[i] + W + 6, x2 = bx[i + 1] - 6; S('line', { x1, x2, y1: 50, y2: 50, stroke: 'var(--pen2)', 'stroke-width': 2 }, sv); S('polygon', { points: `${x2},50 ${x2 - 7},46 ${x2 - 7},54`, fill: 'var(--pen2)' }, sv); text(sv, (x1 + x2) / 2, 42, f, { 'font-size': 12, fill: 'var(--pen2)', 'font-weight': 700 }); if (i >= 2 - k - 0 && k >= 2 - i) { S('line', { x1: x2, x2: x1, y1: 130, y2: 130, stroke: 'var(--pen1)', 'stroke-width': 2 }, sv); S('polygon', { points: `${x1},130 ${x1 + 7},126 ${x1 + 7},134`, fill: 'var(--pen1)' }, sv); text(sv, (x1 + x2) / 2, 122, inv, { 'font-size': 12, fill: 'var(--pen1)', 'font-weight': 700 }); } });
+    const st = $(id + '-st'); st.innerHTML = ''; st.appendChild(sv);
+    $(id + '-o').innerHTML = k >= 2 ? `<div class="big">x = ${html(x)}</div><div>Check: ${html(m)} · ${html(x)} ${b.n < 0 ? '−' : '+'} ${html(F(Math.abs(b.n), b.d))} = ${html(mx)} ${b.n < 0 ? '−' : '+'} ${html(F(Math.abs(b.n), b.d))} = ${html(c)} ✓</div>` : 'Undo the last operation first: work from the result back to x.';
+  }
+  $(id + '-f').onsubmit = (e) => { e.preventDefault(); k = 0; draw(); }; $(id + '-u').onclick = () => { if (k < 2) k++; draw(); };
+  draw();
+  return reg(id, { set(a) { ['m', 'b', 'c'].forEach((q) => { if (a[q] != null) $(id + '-' + q).value = a[q]; }); k = 0; draw(); } });
+}
+
+/* ---------- mount ---------- */
+venn('w-venn'); venn('w-venn2'); geoboard('w-geo'); geoboard('w-geo2'); balance('w-bal'); balance('w-bal2'); eqBack('w-eqb');
+
+K.classifier('w-rat78', [
+  { q: `${fr('−7', 8)}`, a: ['Equal to −7/8'], why: 'A negative numerator over a positive denominator.' },
+  { q: `${fr(7, '−8')}`, a: ['Equal to −7/8'], why: '7 ÷ (−8) = −7/8.' },
+  { q: `−${fr(7, 8)}`, a: ['Equal to −7/8'], why: 'The opposite of 7/8.' },
+  { q: `${fr('−7', '−8')}`, a: ['Not equal'], why: '(−7) ÷ (−8) = 7/8, which is positive.' },
+  { q: `−${fr('−7', 8)}`, a: ['Not equal'], why: 'The opposite of −7/8 is 7/8.' },
+  { q: `−${fr('−7', '−8')}`, a: ['Equal to −7/8'], why: '(−7)/(−8) = 7/8, and its opposite is −7/8.' },
+], [{ name: '', opts: ['Equal to −7/8', 'Not equal'] }]);
+const CL = [['Counting numbers', ['Closed', 'Closed', 'Not closed: 4 − 5 = −1', 'Not closed: 4 ÷ 5 = 4/5']], ['Whole numbers', ['Closed', 'Closed', 'Not closed: 4 − 5 = −1', 'Not closed: 4 ÷ 5 = 4/5']], ['Fractions', ['Closed', 'Closed', 'Not closed: 4 − 5 = −1', 'Not closed: 4 ÷ 0 is undefined']], ['Integers', ['Closed', 'Closed', 'Closed', 'Not closed: 4 ÷ 5 = 4/5']], ['Rational numbers', ['Closed', 'Closed', 'Closed', 'Not closed: 4 ÷ 0 is undefined']], ['Irrational numbers', ['Not closed: √2 + (−√2) = 0', 'Not closed: √2 · √2 = 2', 'Not closed: √2 − √2 = 0', 'Not closed: √2 ÷ √2 = 1']], ['Real numbers', ['Closed', 'Closed', 'Closed', 'Not closed: 4 ÷ 0 is undefined']]];
+const OPS = ['addition', 'multiplication', 'subtraction', 'division'];
+K.classifier('w-closure', CL.flatMap(([set, r]) => r.map((x, i) => ({ q: `${set} under ${OPS[i]}`, a: [x.startsWith('Closed') ? 'Closed' : 'Not closed'], why: x.startsWith('Closed') ? 'Any two numbers of the set give a result in the set.' : `Counterexample: ${x.replace('Not closed: ', '')}.` }))), [{ name: '', opts: ['Closed', 'Not closed'] }]);
+
+/* ---------- practice lab ---------- */
+const POOL = [['√49', 'Counting'], ['−√36', 'Integer, not whole'], ['0', 'Whole, not counting'], ['√7', 'Irrational'], ['3/11', 'Fraction, not integer'], ['−0.25', 'Rational only (negative non-integer)'], ['√−9', 'Not real'], ['0.<span class="ov">45</span>', 'Fraction, not integer'], ['π/2', 'Irrational'], ['−12/4', 'Integer, not whole'], ['∛27', 'Counting'], ['1.414', 'Fraction, not integer'], ['√(9/16)', 'Fraction, not integer'], ['−√2', 'Irrational'], ['0.121121112…', 'Irrational'], ['−2 1/3', 'Rational only (negative non-integer)']];
+const OPTS = ['Counting', 'Whole, not counting', 'Integer, not whole', 'Fraction, not integer', 'Rational only (negative non-integer)', 'Irrational', 'Not real'];
+K.practice('w-practice', {
+  cls: { name: 'Classify a number', gen() { const [n, a] = pick(POOL); return { text: `Which is the <b>smallest</b> set that contains <span class="mono">${n}</span>?`, opts: OPTS, ans: a, show: () => `${n}: ${a}. Simplify first (perfect squares and cubes), then ask: integer? non-negative? repeating decimal?` }; } },
+  sqrt: { name: 'Simplify square roots', gen() { const k = rint(2, 6), m = pick([2, 3, 5, 6, 7]); const n = k * k * m; return { text: `Simplify √${n}.`, ans: `${k}√${m}`, check: (s) => s.replace(/\s|\*/g, '') === `${k}√${m}` || s.replace(/\s|\*/g, '') === `${k}sqrt${m}` || s.replace(/\s|\*/g, '') === `${k}sqrt(${m})`, show: () => `${n} = ${k * k} · ${m}, so √${n} = √${k * k} · √${m} = ${k}√${m}. Type answers like 3√2 or 3sqrt2.` }; } },
+  geo: { name: 'Pythagorean lengths', gen() { const a = rint(1, 6), b = rint(1, 6); const s = a * a + b * b; return { text: `A segment on dot paper goes ${a} right and ${b} up. How long is it? (Type √n or a whole number.)`, ans: Number.isInteger(Math.sqrt(s)) ? String(Math.sqrt(s)) : `√${s}`, check: (x) => { x = x.replace(/\s/g, '').replace('sqrt', '√').replace(/[()]/g, ''); return x === `√${s}` || (Number.isInteger(Math.sqrt(s)) && +x === Math.sqrt(s)) || x === rad(s); }, show: () => `c² = ${a}² + ${b}² = ${s}, so c = √${s}${rad(s) !== '√' + s ? ` = ${rad(s)}` : ''}.` }; } },
+  eq: { name: 'Solve equations', gen() { const x = rint(-6, 9), a = rint(2, 6), c = rint(0, a - 1), b = rint(-12, 12), d = (a - c) * x + b; return { text: `Solve ${a}x ${b < 0 ? '− ' + -b : '+ ' + b} = ${c ? c + 'x + ' : ''}${d}.`.replace('+ -', '− '), ans: String(x), ansHTML: sgn(x), check: (s) => +s.replace('x=', '').replace('−', '-') === x, show: () => `${c ? `Remove ${c} box${c > 1 ? 'es' : ''} from each side: ${a - c}x ${b < 0 ? '− ' + -b : '+ ' + b} = ${d}. ` : ''}${b < 0 ? `Add ${-b} to each side` : `Subtract ${b} from each side`}: ${a - c}x = ${d - b}. Share into ${a - c} equal piles: x = ${sgn(x)}.` }; } },
+  ineq: { name: 'Solve inequalities', gen() { const a = rint(2, 5), b = rint(1, 9), x = rint(1, 8); const c = a * x + b; const r = pick(['<', '>', '≤', '≥']); return { text: `Solve ${a}x + ${b} ${r} ${c}.`, opts: [`x ${r} ${x}`, `x ${({ '<': '>', '>': '<', '≤': '≥', '≥': '≤' })[r]} ${x}`, `x = ${x}`], ans: `x ${r} ${x}`, show: () => `Subtract ${b} from each side: ${a}x ${r} ${c - b}. Divide by the positive number ${a}; the inequality keeps its direction: x ${r} ${x}.` }; } },
+  clo: { name: 'Closure', gen() { const [set, r] = pick(CL); const i = rint(0, 3); const x = r[i]; return { text: `Is the set of ${set.toLowerCase()} closed under ${OPS[i]}?`, opts: ['Closed', 'Not closed'], ans: x.startsWith('Closed') ? 'Closed' : 'Not closed', show: () => x.startsWith('Closed') ? 'Yes: the result is always in the set.' : `No. Counterexample: ${x.replace('Not closed: ', '')}.` }; } },
+});
+
+/* ---------- 9.10 skills quiz practice (as a quiz) ---------- */
+const { chkFrac, chkNum } = K;
+const nchk = (v) => (s) => Math.abs(+s.replace(/−/g, '-').replace(/[,\s]/g, '') - v) < 1e-9;
+K.quiz('w-skills', [
+  { q: 'Multiply: 276 × 28', ans: '7728', check: nchk(7728), sol: '<p>276 × 8 = 2208; 276 × 20 = 5520; 2208 + 5520 = 7728.</p>' },
+  { q: 'Subtract: 4002 − 298', ans: '3704', check: nchk(3704), sol: '<p>Regroup across the zeros: 4002 = 3 thousands, 9 hundreds, 9 tens, 12 ones. 12 − 8 = 4, 9 − 9 = 0, 9 − 2 = 7, 3 − 0 = 3: 3704.</p>' },
+  { q: 'Find the whole-number quotient and remainder: 30613 ÷ 38. Type the quotient.', ans: '805', check: nchk(805), sol: '<p>38 × 8 = 304, so 306 ÷ 38 gives 8 remainder 2. Bring down 1: 21 ÷ 38 = 0. Bring down 3: 213 ÷ 38 = 5 remainder 23.</p><p>Quotient 805, remainder 23. Check: 38 × 805 + 23 = 30,590 + 23 = 30,613.</p>' },
+  { q: `Keep mixed numbers: 45${fr(3, 8)} − 29${fr(7, 12)}`, ans: '15 19/24', ansHTML: `15${fr(19, 24)}`, check: chkFrac(F(379, 24)), sol: `<p>Common denominator 24: 45${fr(9, 24)} − 29${fr(14, 24)}.</p><p>Exchange one whole: 44${fr(33, 24)} − 29${fr(14, 24)} = 15${fr(19, 24)}.</p>` },
+  { q: `Without changing to an improper fraction: ${fr(6, 25)} × 5${fr(5, 12)}`, ans: '1 3/10', ansHTML: `1${fr(3, 10)}`, check: chkFrac(F(13, 10)), sol: `<p>Distributive property: ${fr(6, 25)} × (5 + ${fr(5, 12)}) = ${fr(6, 25)} × 5 + ${fr(6, 25)} × ${fr(5, 12)} = ${fr(30, 25)} + ${fr(30, 300)} = ${fr(6, 5)} + ${fr(1, 10)} = ${fr(13, 10)} = 1${fr(3, 10)}.</p>` },
+  { q: `Any method: 5${fr(7, 9)} ÷ 6${fr(2, 3)}`, ans: '13/15', ansHTML: fr(13, 15), check: chkFrac(F(13, 15)), sol: `<p>${fr(52, 9)} ÷ ${fr(20, 3)} = ${fr(52, 9)} × ${fr(3, 20)} = ${fr(156, 180)} = ${fr(13, 15)}.</p>` },
+  { q: 'Multiply: 2.275 × 0.31', ans: '0.70525', check: nchk(0.70525), sol: '<p>2275 × 31 = 70525. The factors have 3 + 2 = 5 decimal places, so 0.70525.</p>' },
+  { q: 'Subtract: 7.95 − 2.784', ans: '5.166', check: nchk(5.166), sol: '<p>Annex a zero and line up the decimal points: 7.950 − 2.784 = 5.166.</p>' },
+  { q: 'Divide: 2.7898 ÷ 0.26', ans: '10.73', check: nchk(10.73), sol: '<p>Multiply dividend and divisor by 100: 278.98 ÷ 26 = 10.73 (26 × 10 = 260, remainder 18.98; 26 × 0.73 = 18.98).</p>' },
+  { q: '−8 + (+12)', ans: '4', check: nchk(4), sol: '<p>8 red and 12 black chips: remove 8 zero pairs, 4 black remain.</p>' },
+  { q: '10 − 15', ans: '-5', ansHTML: '−5', check: nchk(-5), sol: '<p>10 + (−15) = −5.</p>' },
+  { q: '−7 − 24', ans: '-31', ansHTML: '−31', check: nchk(-31), sol: '<p>−7 + (−24) = −31.</p>' },
+  { q: '(−6)(−2)', ans: '12', check: nchk(12), sol: '<p>A negative times a negative is positive: 12.</p>' },
+  { q: '2(−3)(4)', ans: '-24', ansHTML: '−24', check: nchk(-24), sol: '<p>2(−3) = −6, and (−6)(4) = −24.</p>' },
+  { q: '(−49) ÷ 7', ans: '-7', ansHTML: '−7', check: nchk(-7), sol: '<p>Sharing 49 red chips into 7 groups: −7 in each.</p>' },
+  { q: '(−64) ÷ (−8)', ans: '8', check: nchk(8), sol: '<p>Measurement: groups of 8 red chips from 64 red chips: 8 groups.</p>' },
+]);
+
+/* ---------- self-study quiz ---------- */
+K.quiz('w-quiz', [
+  { topic: 'Rational numbers', q: 'Show that 0.<span class="ov">23</span> is rational by writing it as a/b with integers a and b.', ans: '23/99', ansHTML: fr(23, 99), check: chkFrac(F(23, 99)), sol: '<p>x = 0.2323…; 100x = 23.2323…; subtract: 99x = 23, so x = 23/99 (a = 23, b = 99).</p>' },
+  { topic: 'Rational numbers', q: 'Find a rational number that is <b>not</b> an integer and not a fraction.', ans: '-3/8', ansHTML: 'for example −3/8', check: (s) => { const f = parse(s); return !!f && f.n < 0 && f.d !== 1; }, sol: '<p>It must be negative (so it is not a fraction) and not a whole multiple of 1 (so not an integer). Example: −3/8 = (−3)/8 with integers −3 and 8.</p>' },
+  { topic: 'Number systems', q: 'Which is the smallest set that contains −√256?', opts: ['Integers (not whole)', 'Whole numbers', 'Irrational numbers', 'Rational only'], ans: 'Integers (not whole)', sol: '<p>√256 = 16 because 16² = 256, so −√256 = −16: an integer that is not a whole number.</p>' },
+  { topic: 'Number systems', q: 'Is ∛−12 a real number? Rational or irrational?', opts: ['Real and irrational', 'Real and rational', 'Not real', 'An integer'], ans: 'Real and irrational', sol: '<p>Cube roots of negative numbers are real (∛−8 = −2). −12 is not a perfect cube, so ∛−12 ≈ −2.289 is irrational. (Compare √−16, which is not real.)</p>' },
+  { topic: 'Number systems', q: '“If a number has an unending decimal expansion then it must be irrational.” True or false?', opts: ['False', 'True'], ans: 'False', sol: '<p>False. 1/3 = 0.333… is unending but repeating, so it is rational. Irrational numbers are exactly the unending <i>non-repeating</i> decimals.</p>' },
+  { topic: 'Irrational', q: 'Rational + irrational is always…', opts: ['irrational', 'rational', 'sometimes rational'], ans: 'irrational', sol: '<p>Suppose r + i = q with r and q rational and i irrational. Then i = q − r, which is rational because the rationals are closed under subtraction. That is a contradiction, so the sum is irrational.</p>' },
+  { topic: 'Irrational', q: 'Find an irrational number between 5.7 and 5.72. (Describe the pattern; for example 5.7101001000…)', ans: '5.70100100010000…', check: (s) => /^5\.7[01]/.test(s.replace(/\s/g, '')) && s.length > 6, sol: '<p>Start inside the interval and continue with a non-repeating pattern: 5.7010010001… or 5.7123456789101112… Any non-repeating, non-terminating decimal between them works.</p>' },
+  { topic: 'Density', q: 'Find a rational number between 12.0345691 and 12.0345692.', ans: '12.03456915', check: (s) => { const x = parseFloat(s); return x > 12.0345691 && x < 12.0345692; }, sol: '<p>Copy the smaller number and add a digit: 12.03456915. It is larger than 12.0345691 and smaller than 12.0345692.</p>' },
+  { topic: 'Geoboard', q: 'On a 5 × 5 geoboard, a band goes 3 units right and 2 units up. What is its length?', ans: '√13', check: (s) => s.replace(/\s|sqrt|\(|\)/g, (m) => (m === 'sqrt' ? '√' : '')) === '√13', sol: '<p>Pythagorean theorem: c² = 3² + 2² = 9 + 4 = 13, so c = √13 ≈ 3.606, an irrational length.</p>' },
+  { topic: 'Equations', q: 'Solve 5x − 9 = 2x + 15 with the balance model.', ans: '8', check: (s) => +s.replace('x=', '') === 8, sol: '<p>Show 5x − 9 as 5 boxes and 9 red chips. Add 9 black chips to each side (the 9 zero pairs vanish): 5x = 2x + 24.</p><p>Remove 2 boxes from each side: 3x = 24. Share 24 chips into 3 piles: x = 8. Check: 40 − 9 = 31 = 16 + 15.</p>' },
+  { topic: 'Equations', q: `Use the work-backward diagram to solve ${fr(3, 4)}x − 17 = −2.`, ans: '20', check: (s) => +s.replace('x=', '') === 20, sol: `<p>Forward: x → × ${fr(3, 4)} → − 17 → −2. Backward: −2 + 17 = 15, then 15 ÷ ${fr(3, 4)} = 20.</p><p>Check: ${fr(3, 4)} · 20 − 17 = 15 − 17 = −2 ✓.</p>` },
+  { topic: 'Inequalities', q: 'Ricardo has $19. Entrance is $3 and each ride costs $2. What is the greatest number of rides he can take?', ans: '8', check: (s) => +s === 8, sol: '<p>3 + 2x ≤ 19. Remove 3 from each side: 2x ≤ 16. Share into 2 piles: x ≤ 8. He can take at most 8 rides (0 to 8 rides).</p>' },
+  { topic: 'Closure', q: 'Are the irrational numbers closed under multiplication?', opts: ['No', 'Yes'], ans: 'No', sol: '<p>No: √2 · √2 = 2, which is rational. One counterexample is enough to show a set is not closed.</p>' },
+]);
+})();
+
+K.route('mth212-ch9-page');
+</script>
+<!--cn:js--><script id="cn-js">
+(() => {
+  const NAV = {"prev": {"href": "Chapter8-Integers.html", "label": "Chapter 8: Integers"}, "next": {"href": "Chapter10-Statistics.html", "label": "Chapter 10: Statistics"}};
+  const host = document.getElementById('cn-pager'); if (!host) return;
+  const links = []; const seen = new Set();
+  document.querySelectorAll('.pnav a[href^="#"]').forEach((a) => {
+    const h = a.getAttribute('href'); if (h.length < 2 || seen.has(h)) return; seen.add(h);
+    const c = a.cloneNode(true); c.querySelectorAll('small').forEach((x) => x.remove());
+    links.push({ h, t: c.textContent.replace(/\s+/g, ' ').trim() });
+  });
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const card = (cls, href, small, label) => `<a class="${cls}" href="${href}"><small>${small}</small><b>${esc(label)}</b></a>`;
+  const draw = () => {
+    const cur = document.querySelector('.pnav a[aria-current="page"]');
+    let i = cur ? links.findIndex((l) => l.h === cur.getAttribute('href')) : links.findIndex((l) => l.h === location.hash);
+    if (i < 0) i = 0;
+    let out = '';
+    if (i > 0) out += card('prev', links[i - 1].h, '← Previous', links[i - 1].t);
+    else if (NAV.prev) out += card('prev', NAV.prev.href, '← Previous chapter', NAV.prev.label);
+    if (i < links.length - 1) out += card('next', links[i + 1].h, 'Next →', links[i + 1].t);
+    else if (NAV.next) out += card('next', NAV.next.href, 'Next chapter →', NAV.next.label);
+    host.innerHTML = out;
+  };
+  window.addEventListener('hashchange', () => setTimeout(draw, 0));
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"], .pnav a, button.go')) setTimeout(draw, 30); });
+  setTimeout(draw, 50);
+})();
+</script><!--/cn-->
+</body>
+</html>

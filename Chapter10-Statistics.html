@@ -1,0 +1,1161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MTH 212 Chapter 10: Statistics | Oregon State University</title>
+<meta name="author" content="Dr. Murat Kol">
+<meta name="description" content="MTH 212 Foundations of Elementary Mathematics, Oregon State University. Chapter 10 teaching outline with virtual manipulatives.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Barlow+Semi+Condensed:wght@600;700;800&display=swap">
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>
+
+/* Layout: a two-tab lab. Each tab is a big Venn diagram with its tools beside it (stacked on phones). */
+:root {
+  --bg: #f3f4f8;
+  --panel: #ffffff;
+  --paper: #ffffff;
+  --fg: #1f2433;
+  --muted: #5d6478;
+  --line: #d3d7e2;
+  --ink: #1f2433;
+  --accent: #3949ab;
+  --accent-ink: #ffffff;
+  --good: #2e7d4f; --good-bg: #e2f3e8;
+  --warn: #b3401a; --warn-bg: #fbe8e0;
+  --pen1: #c8372d; --pen2: #2160a8; --pen3: #2e8540; --pen4: #8a3fb0;
+  --answer: #c58b00;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "Atkinson Hyperlegible Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12141b; --panel: #1b1e28; --paper: #1f2330; --fg: #e8eaf2; --muted: #a0a6b8; --line: #343a4c; --ink: #e8eaf2;
+    --accent: #8c9cff; --accent-ink: #10131c; --good: #7fd19a; --good-bg: #1b3324; --warn: #f29a78; --warn-bg: #3a2219;
+    --pen1: #ff7b6e; --pen2: #6aa8ff; --pen3: #6fd08a; --pen4: #c88cf0; --answer: #f2c14e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12141b; --panel: #1b1e28; --paper: #1f2330; --fg: #e8eaf2; --muted: #a0a6b8; --line: #343a4c; --ink: #e8eaf2;
+  --accent: #8c9cff; --accent-ink: #10131c; --good: #7fd19a; --good-bg: #1b3324; --warn: #f29a78; --warn-bg: #3a2219;
+  --pen1: #ff7b6e; --pen2: #6aa8ff; --pen3: #6fd08a; --pen4: #c88cf0; --answer: #f2c14e;
+  color-scheme: dark;
+}
+html, body { background: var(--bg); color: var(--fg); }
+body { font-family: var(--body); font-size: 15px; line-height: 1.45; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 20px 32px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 14px; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(1.6rem, 3.6vw, 2.3rem); letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.1rem; margin: 0; }
+.byline { margin: 4px 0 0; font-size: 0.9rem; color: var(--muted); }
+.byline strong { color: var(--fg); }
+.lede { margin: 2px 0 0; color: var(--muted); max-width: 72ch; }
+.credit { text-align: center; font-size: 0.85rem; color: var(--muted); margin: 6px 0 0; }
+.label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 7px 12px; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+select, input[type="text"] { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 7px 10px; min-width: 0; }
+
+.topbar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
+.seg button { border: 0; border-radius: 0; padding: 7px 14px; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.field { display: grid; gap: 4px; }
+
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.tabs [role="tab"] { border: 1px solid transparent; border-bottom: 0; border-radius: 10px 10px 0 0; padding: 9px 16px; background: transparent; color: var(--muted); font-weight: 700; margin-bottom: -1px; }
+.tabs [role="tab"][aria-selected="true"] { background: var(--panel); border-color: var(--line); color: var(--fg); }
+
+.lab { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .lab { grid-template-columns: 1fr; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.diagram { position: relative; width: 100%; touch-action: manipulation; }
+.diagram canvas { display: block; width: 100%; border-radius: 10px; cursor: pointer; }
+.chip-layer { position: absolute; inset: 0; pointer-events: none; }
+.chip-layer .chip { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; }
+
+.sets { display: grid; gap: 4px; font-family: var(--mono); font-size: 0.98rem; overflow-wrap: anywhere; }
+.sets div b { font-family: var(--body); }
+.tray { display: flex; flex-wrap: wrap; gap: 6px; min-height: 44px; padding: 8px; border: 2px dashed var(--line); border-radius: 12px; }
+.tray:empty::before { content: "All elements are on the diagram."; color: var(--muted); font-size: 0.9rem; }
+.chip { min-width: 32px; height: 32px; padding: 0 8px; border-radius: 999px; font-family: var(--mono); font-weight: 600; font-size: 0.95rem; background: var(--panel); border: 2px solid var(--ink); touch-action: none; user-select: none; line-height: 1; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.chip.ok { border-color: var(--good); box-shadow: 0 0 0 3px var(--good-bg); }
+.chip.bad { border-color: var(--warn); box-shadow: 0 0 0 3px var(--warn-bg); }
+.chip.dragging { position: fixed !important; transform: translate(-50%, -50%); z-index: 50; pointer-events: none; box-shadow: 0 6px 14px rgba(0,0,0,.25); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.note { font-size: 0.92rem; border-radius: 10px; padding: 8px 10px; }
+.note.good { background: var(--good-bg); color: var(--good); }
+.note.warn { background: var(--warn-bg); color: var(--warn); }
+.note:empty { display: none; }
+.help { font-size: 0.88rem; color: var(--muted); margin: 0; }
+
+.qs { display: grid; gap: 10px; }
+.q { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; }
+.q .expr { font-family: var(--mono); font-weight: 600; font-size: 1.05rem; }
+.q .row input { flex: 1 1 140px; font-family: var(--mono); }
+.q .fb { font-size: 0.9rem; }
+.q .fb.good { color: var(--good); } .q .fb.warn { color: var(--warn); }
+
+.target { font-family: var(--mono); font-size: 1.35rem; font-weight: 600; overflow-wrap: anywhere; }
+.tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; }
+.tool { display: flex; align-items: center; gap: 8px; text-align: left; padding: 6px 8px; }
+.tool svg { flex: none; border-radius: 4px; border: 1px solid var(--line); }
+.tool[aria-pressed="true"] { border: 2px solid var(--accent); padding: 5px 7px; font-weight: 700; }
+.regions { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.regions button { text-align: left; font-size: 0.85rem; padding: 6px 8px; }
+.regions button small { display: block; color: var(--muted); font-size: 0.75rem; }
+.symbols { display: flex; flex-wrap: wrap; gap: 4px; }
+.symbols button { font-family: var(--mono); min-width: 38px; padding: 5px 8px; }
+details summary { cursor: pointer; font-weight: 700; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ===== Chapter 2 outline shell ===== */
+:root { --hl: #f2b632; --pv: #6d4aa8; --good: #23633a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hl: #f2c14e; --pv: #c4a4f0; } }
+:root[data-theme="dark"] { --hl: #f2c14e; --pv: #c4a4f0; }
+.shell { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .shell { grid-template-columns: 1fr; } }
+.pnav { position: sticky; top: 12px; display: grid; gap: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
+@media (max-width: 860px) { .pnav { position: static; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } .pnav .nav-h { grid-column: 1 / -1; } }
+.pnav .nav-h { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; margin: 8px 6px 2px; }
+.pnav .nav-h:first-child { margin-top: 2px; }
+.pnav a { display: block; text-decoration: none; color: var(--fg); padding: 7px 10px; border-radius: 9px; line-height: 1.25; }
+.pnav a small { display: block; color: var(--muted); font-size: 0.76rem; }
+.pnav a:hover { background: var(--bg); }
+.pnav a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.pnav a[aria-current="page"] small { color: var(--accent-ink); opacity: .85; }
+.page { display: grid; gap: 16px; min-width: 0; }
+.page > h2 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 800; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 0.8rem; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 3px 10px; }
+.tag b { color: var(--accent); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.card > h3, .card h3 { font-family: var(--display); font-weight: 600; font-size: 1.12rem; margin: 0; }
+.card h4 { margin: 0; font-size: 1rem; }
+.card p { margin: 0; }
+.prose { max-width: 78ch; display: grid; gap: 10px; }
+.prose ul, .prose ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.defn { border-left: 4px solid var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--panel)); padding: 10px 12px; border-radius: 0 10px 10px 0; }
+.defn b:first-child { color: var(--accent); }
+.ex { border-left: 4px solid var(--pen3); background: color-mix(in srgb, var(--pen3) 7%, var(--panel)); padding: 10px 12px; border-radius: 0 10px 10px 0; }
+.mono { font-family: var(--mono); }
+.ov { text-decoration: overline; text-decoration-thickness: 1.5px; }
+.teach { border: 1px dashed var(--pv); border-radius: 12px; padding: 0; }
+.teach > summary { padding: 10px 12px; color: var(--pv); }
+.teach > div { padding: 0 14px 12px; display: grid; gap: 8px; }
+.teach ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 14px; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+.tbl { overflow-x: auto; }
+.tbl table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+.tbl th, .tbl td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
+.tbl th { background: var(--bg); font-size: 0.8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.tbl tr.here td { background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+.tbl a { color: var(--accent); }
+a { color: var(--accent); }
+
+/* Venn widget */
+.vbox { position: relative; width: 100%; max-width: 520px; }
+.vbox svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.vbox svg.clickable { cursor: pointer; }
+.vbox .vlayer { position: absolute; inset: 0; pointer-events: none; }
+.vbox .vlayer > * { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; }
+.vin { width: 3.4em; text-align: center; font-family: var(--mono); font-weight: 600; padding: 3px 2px !important; border-radius: 8px !important; border: 1.5px solid var(--line); background: var(--panel); font-size: 0.95rem; }
+.vin.given { border-color: var(--accent); }
+.vin.okv { border-color: var(--good); box-shadow: 0 0 0 2px var(--good-bg); }
+.vnum { font-family: var(--mono); font-weight: 700; font-size: 1.05rem; pointer-events: none !important; }
+.vstroke { fill: none; stroke: var(--ink); stroke-width: 2; }
+.vlabel { fill: var(--ink); font-family: var(--body); font-weight: 700; }
+.reg-hl { fill: var(--hl); fill-opacity: .45; }
+.reg-ans { fill: var(--answer); fill-opacity: .55; }
+
+/* Tool rows */
+.tools2 { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tools2 button[aria-pressed="true"] { border: 2px solid var(--accent); padding: 6px 11px; font-weight: 700; }
+.tools2 svg { vertical-align: middle; margin-right: 4px; border-radius: 3px; border: 1px solid var(--line); }
+.prob { display: grid; gap: 10px; }
+.prob-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.prob-num { font-family: var(--display); font-weight: 800; font-size: 1.25rem; color: var(--accent); }
+.prob-expr { font-family: var(--mono); font-size: 1.35rem; font-weight: 600; }
+.steps-out { display: grid; gap: 6px; }
+.steps-out ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.qline { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; }
+.qline .row input[type="text"] { flex: 1 1 120px; }
+.fb { font-size: 0.9rem; }
+.fb.good { color: var(--good); } .fb.warn { color: var(--warn); }
+.clues { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.clues li { display: flex; gap: 8px; align-items: baseline; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line); font-size: 0.93rem; }
+.clues li .st { flex: none; width: 1.4em; text-align: center; font-weight: 700; }
+.clues li.met { border-color: var(--good); background: var(--good-bg); color: var(--good); }
+.clues li.off .st { color: var(--warn); }
+.clues li .have { margin-left: auto; font-family: var(--mono); font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
+.clues li.met .have { color: var(--good); }
+.tok { min-width: 34px; height: 34px; padding: 0 10px; border-radius: 999px; font-family: var(--body); font-weight: 700; font-size: 0.9rem; background: var(--panel); border: 2px solid var(--ink); touch-action: none; user-select: none; line-height: 1; }
+.tok[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.tok.ok { border-color: var(--good); box-shadow: 0 0 0 3px var(--good-bg); }
+.tok.bad { border-color: var(--warn); box-shadow: 0 0 0 3px var(--warn-bg); }
+.tok.dragging { position: fixed !important; z-index: 60; pointer-events: none; transform: translate(-50%, -50%); }
+.tok.mono { font-family: var(--mono); }
+.ttray { display: flex; flex-wrap: wrap; gap: 6px; min-height: 46px; padding: 8px; border: 2px dashed var(--line); border-radius: 12px; }
+.ttray:empty::before { content: attr(data-empty); color: var(--muted); font-size: 0.9rem; align-self: center; }
+.pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.pick button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+.tf { display: grid; gap: 8px; }
+.tf .item { display: grid; gap: 6px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.tf .stmt { font-family: var(--mono); font-size: 1.05rem; }
+.match { display: grid; gap: 8px; }
+.match svg { width: 100%; height: auto; display: block; }
+.mtok { cursor: pointer; }
+.mtok circle { fill: var(--panel); stroke: var(--ink); stroke-width: 2; }
+.mtok.sel circle { fill: var(--accent); stroke: var(--accent); }
+.mtok.sel text { fill: var(--accent-ink); }
+.mtok.done circle { stroke: var(--good); stroke-width: 3; }
+.mtok text { fill: var(--ink); font-family: var(--mono); font-weight: 600; font-size: 15px; pointer-events: none; }
+.mtok:focus { outline: none; }
+.mtok:focus-visible circle { stroke: var(--accent); stroke-width: 4; }
+.mline { stroke: var(--pen2); stroke-width: 2.5; }
+.mleft circle { stroke: var(--warn); stroke-dasharray: 4 3; stroke-width: 3; }
+.subsets { display: flex; flex-wrap: wrap; gap: 6px; }
+.subsets span { font-family: var(--mono); border: 1px solid var(--line); border-radius: 8px; padding: 3px 8px; background: var(--bg); }
+.subsets span.proper { border-color: var(--accent); }
+.subsets span.cur { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.prod { border-collapse: collapse; }
+.prod th, .prod td { border: 1px solid var(--line); padding: 6px 9px; text-align: center; font-family: var(--mono); font-size: 0.88rem; }
+.prod th { background: var(--bg); font-family: var(--body); }
+.prod td.on { background: var(--accent); color: var(--accent-ink); }
+.big2 { font-family: var(--display); font-weight: 800; font-size: 1.5rem; }
+.dots { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-height: 34px; }
+.dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--ink); display: inline-grid; place-items: center; font-size: .7rem; font-weight: 700; }
+.dot.a { background: color-mix(in srgb, var(--pen1) 30%, var(--panel)); }
+.dot.b { background: color-mix(in srgb, var(--pen2) 30%, var(--panel)); }
+.dot.left { border-color: var(--warn); border-style: dashed; }
+.slider { display: grid; grid-template-columns: 9em 1fr 3ch; gap: 8px; align-items: center; }
+.slider input { width: 100%; accent-color: var(--accent); }
+.slider output { font-family: var(--mono); font-weight: 700; }
+.kbd-regions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.kbd-regions button { font-size: 0.8rem; padding: 4px 8px; }
+.lab-wrap { display: grid; gap: 14px; }
+.lab-wrap .topbar { margin-top: 2px; }
+@media print { .pnav, .teach > summary::marker { display: none; } .shell { grid-template-columns: 1fr; } }
+
+.page > h2:focus { outline: none; }
+.card, .page, .prob { grid-template-columns: minmax(0, 1fr); }
+
+.embed { min-height: 60px; border-radius: 12px; background: var(--bg); }
+.go { font-size: 0.85rem; padding: 3px 10px; border-radius: 999px; }
+.pilebox { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-end; min-height: 120px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.pone { display: inline-block; line-height: 0; }
+.pone.left { outline: 2px dashed var(--warn); outline-offset: 2px; border-radius: 3px; }
+.pgrp { display: inline-flex; gap: 2px; align-items: flex-end; padding: 4px; border: 2px dashed var(--accent); border-radius: 10px; line-height: 0; }
+.cncol { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-width: 2.2em; min-height: 2.2em; padding: 6px; border: 1.5px solid var(--line); border-radius: 10px; font-size: 1.5rem; line-height: 1.1; background: var(--paper); }
+.cnrow { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; margin-top: 8px; }
+.cnfig { margin: 0; display: grid; justify-items: center; gap: 6px; }
+.cnfig figcaption { font-size: .85rem; color: var(--muted); }
+.cnbtn { font-size: 1.15rem; padding: 4px 9px; }
+td.cn { font-size: 1.3rem; }
+.embed { min-height: 60px; border-radius: 12px; background: var(--bg); }
+.go { font-size: 0.85rem; padding: 3px 10px; border-radius: 999px; margin-left: 4px; }
+.quick { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.dgroups { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.dgroup { border: 1.5px solid var(--line); border-radius: 10px; padding: 6px 8px; display: grid; gap: 4px; max-width: 220px; }
+.dgroup.left { border-style: dashed; border-color: var(--warn); }
+.dgroup .dot { width: 18px; height: 18px; }
+.prod td.on { background: var(--accent); color: var(--accent-ink); }
+.stmt { font-family: var(--mono); }
+.go2 { font-size: 0.85rem; padding: 3px 10px; border-radius: 999px; }
+.ppath { margin: 6px 0 0; padding-left: 1.4em; display: grid; gap: 4px; }
+.ppath li { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+.ppath .why { font-size: 0.85rem; color: var(--pv); font-style: italic; }
+table.alg { border-collapse: collapse; font-family: var(--mono); font-size: 1.15rem; margin: 6px 0; }
+table.alg td { padding: 2px 6px; text-align: right; min-width: 1.2em; }
+table.alg tr.carry td { font-size: 0.8rem; color: var(--pen1); }
+table.alg tr.under td { border-bottom: 2px solid var(--ink); }
+table.alg tr.over td { border-top: 2px solid var(--ink); }
+table.alg s { color: var(--muted); }
+table.alg.inter td:nth-child(2) { text-align: left; font-family: var(--body); }
+table.alg.scaf td { text-align: left; padding: 3px 10px; }
+.muted { color: var(--muted); }
+.rects { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin-top: 8px; }
+.rect { margin: 0; display: grid; gap: 4px; justify-items: center; }
+.rect figcaption { font-family: var(--mono); font-size: .85rem; color: var(--muted); }
+.arr { display: grid; gap: 2px; }
+.arr span { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in srgb, var(--pen2) 55%, var(--panel)); border: 1px solid var(--ink); }
+.sieve { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; max-width: 460px; margin: 8px 0; }
+.sv { display: grid; place-items: center; font-family: var(--mono); font-size: .85rem; padding: 6px 0; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.sv.x { background: color-mix(in srgb, var(--c) 18%, var(--panel)); color: var(--muted); text-decoration: line-through; text-decoration-color: var(--c); text-decoration-thickness: 2px; }
+.sv.p { background: var(--good-bg); color: var(--good); font-weight: 700; border-color: var(--good); }
+.sv.one { color: var(--muted); border-style: dashed; }
+.ftree { font-family: var(--mono); overflow-x: auto; padding: 4px 0; }
+.tnode { display: inline-flex; flex-direction: column; align-items: center; margin: 0 4px; }
+.tval { padding: 2px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.tkids { display: flex; gap: 6px; align-items: flex-start; margin-top: 10px; position: relative; padding-top: 4px; border-top: 1.5px solid var(--muted); }
+.tleaf { display: inline-block; padding: 2px 8px; border: 2px solid var(--good); border-radius: 999px; color: var(--good); font-weight: 700; margin: 0 4px; }
+.pchip { fill: color-mix(in srgb, var(--answer) 35%, var(--panel)); stroke: var(--ink); stroke-width: 1.5; }
+.cupview { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
+.chipn { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--ink); font-family: var(--mono); font-weight: 700; background: var(--paper); }
+b.yes { color: var(--good); } b.no { color: var(--warn); }
+
+.fig{margin:4px 0;display:grid;gap:6px}
+.fig figcaption{font-size:.86rem;color:var(--muted);text-align:center}
+.figrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-items:end}
+.worked{border-left:4px solid var(--pen3);background:color-mix(in srgb,var(--pen3) 7%,var(--panel));padding:10px 12px;border-radius:0 10px 10px 0}
+.worked>div,.worked>.tbl{margin-top:6px}
+.worked .steps{font-family:var(--mono);font-size:.95rem;display:grid;grid-template-columns:auto 1fr;gap:2px 16px}
+.worked .steps span:nth-child(2n){color:var(--muted);font-family:var(--body);font-size:.85rem;align-self:center}
+.newtag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.02em;border-radius:999px;padding:1px 8px;margin-left:6px;background:color-mix(in srgb,var(--pen4) 16%,var(--panel));color:var(--pen4);vertical-align:middle}
+.ft-grid{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:2px;max-width:460px;font-family:var(--mono);font-size:.8rem}
+.ft-grid div{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:3px;background:var(--panel);min-width:0}
+.ft-grid .hd{background:color-mix(in srgb,var(--fg) 8%,var(--panel));font-weight:700}
+.ft-grid .sh{background:color-mix(in srgb,var(--fg) 14%,var(--panel));color:transparent}
+.ft-status{font-size:.95rem}
+.ft-status b{font-family:var(--mono)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.84rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line)}
+.cls-item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px}
+.cls-item p{margin:0}
+.cls-item .fb{font-size:.9rem}
+.cls-item .fb.bad{color:var(--warn)}
+.cls-item .fb.ok{color:var(--good)}
+.grid22{table-layout:fixed;width:100%}.grid22 th:first-child{width:22%}
+.scaffold{font-family:var(--mono);font-size:.95rem;line-height:1.35;display:inline-grid;grid-template-columns:auto auto;column-gap:14px}
+.scaffold .r{text-align:right}
+
+.cls-item{min-width:0}.cls-item label{flex-wrap:wrap;max-width:100%}.cls-item select{max-width:100%;min-width:0}
+.card .figrow{align-items:start}
+.fgrid td,.fgrid th{text-align:center;font-family:var(--mono)}
+
+/* ===== Oregon State University theme for the MTH 212 teaching outlines =====
+   Primary: Beaver Orange #D73F09 and Black. Secondary accents from the OSU palette:
+   Stratosphere #006A8E, Pine Stand #4A773C, Luminance #FFB500, High Tide #0D5257, Seafoam #B8DDE1. */
+:root {
+  --osu-orange: #D73F09; --osu-black: #000000; --osu-strat: #006A8E; --osu-pine: #4A773C; --osu-lum: #FFB500; --osu-tide: #0D5257;
+  --bg: #f6f4f1; --panel: #ffffff; --paper: #ffffff; --fg: #1b1b1b; --muted: #5a5753; --line: #ddd8d1; --ink: #1b1b1b;
+  --accent: #D73F09; --accent-ink: #ffffff; --accent-text: #A8370A;
+  --good: #2f6b2a; --good-bg: #e5f0df; --warn: #b3261e; --warn-bg: #fbe6e3;
+  --pen1: #D73F09; --pen2: #006A8E; --pen3: #4A773C; --pen4: #7a4f9a; --answer: #FFB500;
+  --hl: #FFB500; --pv: #0D5257;
+  --chip-red: #c62828; --chip-black: #1b1b1b;
+  --display: "Barlow Semi Condensed", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "Atkinson Hyperlegible Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111111; --panel: #1b1b1b; --paper: #202020; --fg: #f1eeea; --muted: #b0aaa3; --line: #3a3632; --ink: #f1eeea;
+    --accent: #ff6a2b; --accent-ink: #140800; --accent-text: #ff8a55;
+    --good: #8fd18a; --good-bg: #1d3320; --warn: #ff8f84; --warn-bg: #3d1f1c;
+    --pen1: #ff6a2b; --pen2: #4fb3d9; --pen3: #8cc97f; --pen4: #c59be6; --answer: #FFB500; --hl: #FFB500; --pv: #7fd0c8;
+    --chip-red: #ff6b6b; --chip-black: #e9e9e9;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111111; --panel: #1b1b1b; --paper: #202020; --fg: #f1eeea; --muted: #b0aaa3; --line: #3a3632; --ink: #f1eeea;
+  --accent: #ff6a2b; --accent-ink: #140800; --accent-text: #ff8a55;
+  --good: #8fd18a; --good-bg: #1d3320; --warn: #ff8f84; --warn-bg: #3d1f1c;
+  --pen1: #ff6a2b; --pen2: #4fb3d9; --pen3: #8cc97f; --pen4: #c59be6; --answer: #FFB500; --hl: #FFB500; --pv: #7fd0c8;
+  --chip-red: #ff6b6b; --chip-black: #e9e9e9;
+  color-scheme: dark;
+}
+a, .tbl a { color: var(--accent-text); }
+.tag b { color: var(--accent-text); }
+.defn b:first-child { color: var(--accent-text); }
+.prob-num { color: var(--accent-text); }
+h1, h2, .card h3, .page > h2 { font-family: var(--display); }
+.page > h2 { font-weight: 700; letter-spacing: .005em; }
+
+/* --- Brand bar --- */
+.osu-bar { background: #000; color: #fff; border-radius: 14px; overflow: hidden; display: grid; }
+.osu-bar .top { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; justify-content: space-between; padding: 12px 18px; }
+.osu-word { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+.osu-mark { width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--osu-orange); display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 1.05rem; color: #fff; letter-spacing: .02em; }
+.osu-name { display: grid; line-height: 1.05; }
+.osu-name b { font-family: var(--display); font-weight: 800; font-size: 1.15rem; letter-spacing: .09em; text-transform: uppercase; }
+.osu-name span { font-size: .8rem; color: #d9d4ce; letter-spacing: .03em; }
+.osu-course { text-align: right; font-size: .85rem; color: #e8e3dc; line-height: 1.25; }
+.osu-course b { color: var(--osu-lum); font-family: var(--display); font-size: 1.05rem; letter-spacing: .03em; }
+.osu-bar .stripe { height: 6px; background: var(--osu-orange); }
+.hero { display: grid; gap: 6px; padding: 18px 18px 16px; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 14px 14px; background: var(--panel); margin-top: -14px; padding-top: 28px; }
+.hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem, 3.8vw, 2.5rem); letter-spacing: .005em; }
+.hero .kicker { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: .82rem; color: var(--accent-text); }
+.hero .byline { margin: 0; }
+.hero .lede { margin: 0; }
+.osu-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: center; font-size: .83rem; color: var(--muted); border-top: 4px solid var(--osu-orange); padding-top: 10px; margin-top: 8px; }
+.osu-foot b { color: var(--fg); font-family: var(--display); letter-spacing: .06em; text-transform: uppercase; }
+@media (max-width: 640px) { .osu-course { text-align: left; } }
+
+/* --- Navigation and cards in OSU style --- */
+.pnav { border-top: 4px solid var(--osu-orange); }
+.pnav a[aria-current="page"] { background: var(--osu-black); color: #fff; box-shadow: inset 4px 0 0 var(--osu-orange); }
+:root[data-theme="dark"] .pnav a[aria-current="page"] { background: #2c2c2c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pnav a[aria-current="page"] { background: #2c2c2c; } }
+.pnav .nav-h { color: var(--accent-text); }
+.card > h3, .card h3 { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.wk { display: inline-block; font-family: var(--display); font-weight: 700; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; background: var(--osu-black); color: #fff; border-radius: 999px; padding: 2px 9px; }
+.wk.o { background: var(--osu-orange); }
+.manip-h { font-family: var(--display); font-weight: 700; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-text); }
+.teach { border-color: var(--pv); background: color-mix(in srgb, var(--pv) 5%, var(--panel)); }
+.teach > summary { color: var(--pv); }
+button.primary { background: var(--osu-orange); border-color: var(--osu-orange); color: #fff; }
+.seg button[aria-pressed="true"], .pick button[aria-pressed="true"] { background: var(--osu-black); color: #fff; border-color: var(--osu-black); box-shadow: inset 0 -3px 0 var(--osu-orange); }
+:root[data-theme="dark"] .seg button[aria-pressed="true"], :root[data-theme="dark"] .pick button[aria-pressed="true"] { background: #333; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .seg button[aria-pressed="true"], :root:not([data-theme="light"]) .pick button[aria-pressed="true"] { background: #333; } }
+.go { border-color: var(--osu-orange); color: var(--accent-text); font-weight: 700; background: color-mix(in srgb, var(--osu-orange) 6%, var(--panel)); }
+.go:hover { background: var(--osu-orange); color: #fff; }
+.tabs [role="tab"][aria-selected="true"] { box-shadow: inset 0 3px 0 var(--osu-orange); }
+.theme-t { margin-left: auto; font-size: .8rem; padding: 4px 10px; border-radius: 999px; background: #1f1f1f; color: #fff; border-color: #444; }
+
+/* --- Stacked fractions --- */
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .82em; line-height: 1.05; margin: 0 .08em; }
+.fr > b { font-weight: inherit; display: block; padding: 0 .12em; }
+.fr > b:first-child { border-bottom: 1.4px solid currentColor; }
+.mx { white-space: nowrap; }
+
+/* --- Widgets shared by all chapters --- */
+.wbox { display: grid; gap: 10px; min-width: 0; }
+.wbox svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.wbox .ctrl { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.wbox .ctrl label { display: inline-flex; gap: 6px; align-items: center; font-size: .92rem; }
+.wbox input[type="text"], .wbox input[type="number"] { width: 6.5em; font-family: var(--mono); border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 6px 8px; }
+.wbox input[type="number"] { width: 5em; }
+.wbox input[type="range"] { accent-color: var(--osu-orange); }
+.out { font-size: .95rem; border-radius: 10px; padding: 9px 12px; background: var(--bg); border: 1px solid var(--line); display: block; }
+.out > * + * { margin-top: 5px; }
+.out:empty { display: none; }
+.out .big { font-family: var(--mono); font-weight: 700; font-size: 1.15rem; }
+.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.steps li.now { font-weight: 700; }
+.steps li.later { color: var(--muted); }
+.stage { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); padding: 8px; min-width: 0; overflow-x: auto; }
+.legend2 { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .84rem; color: var(--muted); }
+.legend2 i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 5px; vertical-align: -2px; border: 1px solid var(--ink); }
+.reveal-a { border-left: 4px solid var(--osu-lum); background: color-mix(in srgb, var(--osu-lum) 10%, var(--panel)); padding: 8px 12px; border-radius: 0 10px 10px 0; }
+.ans-btn { font-size: .82rem; padding: 3px 10px; border-radius: 999px; }
+.qlist { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; }
+.qlist > li > .go { margin-left: 6px; }
+.flash { animation: flash 1.2s ease-out; }
+@keyframes flash { from { box-shadow: 0 0 0 4px var(--osu-orange); } to { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .flash { animation: none; } }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; font-size: .93rem; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; font-family: var(--mono); font-weight: 700; }
+.chipc { cursor: pointer; }
+.sel-ring { stroke: var(--osu-orange) !important; stroke-width: 3.5 !important; }
+.pill { display: inline-block; font-size: .78rem; border-radius: 999px; padding: 1px 8px; border: 1px solid var(--line); background: var(--bg); }
+.pill.ok { border-color: var(--good); color: var(--good); background: var(--good-bg); }
+.pill.no { border-color: var(--warn); color: var(--warn); background: var(--warn-bg); }
+.calrow td:first-child { white-space: nowrap; font-weight: 700; }
+.ext { font-size: .85rem; }
+.ext a { font-weight: 700; }
+@media print { .osu-bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .go, .theme-t { display: none; } }
+
+/* --- Self-study quiz --- */
+.quizlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.qz { border-left: 5px solid var(--osu-orange); }
+.qz-h { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.qz-st { margin-left: auto; }
+.quiz-top { position: sticky; top: 8px; z-index: 5; border-top: 4px solid var(--osu-orange); }
+.reveal-a .tbl { margin-top: 6px; }
+
+</style>
+<!--cn:css--><style id="cn-css">
+.cnav { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px 12px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: .88rem; }
+.cnav a { text-decoration: none; color: var(--fg); }
+.cnav .cn-side { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.cnav .cn-side.r { justify-content: flex-end; text-align: right; }
+.cnav .cn-side a { display: inline-flex; gap: 6px; align-items: center; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); max-width: 100%; }
+.cnav .cn-side a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cnav .cn-side a:hover, .cnav .cn-pills a:hover { border-color: var(--osu-orange, #D73F09); color: var(--accent-text); }
+.cnav .cn-pills { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+.cnav .cn-pills a { min-width: 30px; height: 30px; padding: 0 8px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--line); font-family: var(--display); font-weight: 700; }
+.cnav .cn-pills a.home { padding: 0 12px; }
+.cnav .cn-pills a[aria-current="page"] { background: #000; color: #fff; border-color: #000; box-shadow: inset 0 -3px 0 var(--osu-orange, #D73F09); }
+.cn-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
+.cn-pager a { display: grid; gap: 2px; text-decoration: none; color: var(--fg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--panel); }
+.cn-pager a:hover { border-color: var(--osu-orange, #D73F09); }
+.cn-pager a.next { text-align: right; grid-column: 2; }
+.cn-pager small { font-family: var(--display); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .72rem; color: var(--accent-text); }
+.cn-pager b { font-weight: 700; }
+@media (max-width: 720px) { .cnav { grid-template-columns: 1fr 1fr; } .cnav .cn-pills { grid-column: 1 / -1; order: -1; } .cn-pager { grid-template-columns: 1fr; } .cn-pager a.next { grid-column: 1; } }
+</style><!--/cn-->
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="osu-bar">
+      <div class="top">
+        <div class="osu-word"><span class="osu-mark" aria-hidden="true">212</span><span class="osu-name"><b>Oregon State University</b><span>College of Science · Department of Mathematics</span></span></div>
+        <div class="osu-course"><b>MTH 212</b> · Foundations of Elementary Mathematics<br><button type="button" class="theme-t" id="themeT">Dark mode</button></div>
+      </div>
+      <div class="stripe"></div>
+    </div>
+    <div class="hero">
+      <div class="kicker">Chapter 10 · Teaching outline with virtual manipulatives</div>
+      <h1>Chapter 10: Statistics</h1>
+      <p class="byline">By <strong>Dr. Murat Kol</strong> · Department of Mathematics, Oregon State University</p>
+      <p class="lede">A teaching outline for Chapter 10 (statistical problem solving; analyzing and interpreting data; misleading graphs and statistics). Chapter notes, the MTH 212 activities in a suggested order, built-in virtual manipulatives, and a practice lab.</p>
+    </div>
+  </header>
+<!--cn:bar--><nav class="cnav" aria-label="Course chapters"><div class="cn-side"><a href="Chapter9-Rational%20Numbers%2C%20Real%20Numbers%2C%20and%20Algebra.html" title="Chapter 9: Rational Numbers, Real Numbers, and Algebra">←<span>Chapter 9: Rational Numbers, Real Numbers, and Algebra</span></a></div><div class="cn-pills"><a class="home" href="index.html">⌂ All chapters</a><a href="Chapter6-Fractions.html" title="Chapter 6: Fractions">6</a><a href="Chapter7-Decimals%2C%20Ratio%2C%20Proportion%2C%20and%20Percent.html" title="Chapter 7: Decimals, Ratio, Proportion, and Percent">7</a><a href="Chapter8-Integers.html" title="Chapter 8: Integers">8</a><a href="Chapter9-Rational%20Numbers%2C%20Real%20Numbers%2C%20and%20Algebra.html" title="Chapter 9: Rational Numbers, Real Numbers, and Algebra">9</a><a href="Chapter10-Statistics.html" title="Chapter 10: Statistics" aria-current="page">10</a><a href="Chapter11-Probability.html" title="Chapter 11: Probability">11</a><a href="MTH212-Final-Exam-Review.html" title="Final Exam Review">★</a></div><div class="cn-side r"><a href="Chapter11-Probability.html" title="Chapter 11: Probability"><span>Chapter 11: Probability</span>→</a></div></nav><!--/cn-->
+
+  <div class="shell">
+    <nav class="pnav" aria-label="Pages">
+      <div class="nav-h">Start here</div>
+      <a href="#overview" data-page="overview">Chapter 10 overview<small>Sequence, big idea, tools</small></a>
+      <div class="nav-h">Chapter notes</div>
+      <a href="#n1" data-page="n1">Notes (1) Introduction to Statistics</a>
+      <a href="#n2" data-page="n2">Notes (2) Analyzing and Interpreting Data</a>
+      <div class="nav-h">Activities</div>
+      <a href="#a101" data-page="a101">10.1 Interpretations of the Mean</a>
+      <a href="#a102" data-page="a102">10.2 Measures of Central Tendency</a>
+      <a href="#a103" data-page="a103">10.3 Measures of Dispersion</a>
+      <a href="#a105" data-page="a105">10.5 True/False Practice, Ch. 9 and 10<small>Review</small></a>
+      <a href="#a106" data-page="a106">10.6 Chapter 10 Extra Practice<small>Review</small></a>
+      <div class="nav-h">Practice for self-study</div>
+      <a href="#quiz" data-page="quiz">Chapter 10 Self-Study Quiz<small>Questions with detailed solutions</small></a>
+      <a href="#practice" data-page="practice">Chapter 10 Practice Lab<small>New problems every time</small></a>
+    </nav>
+    <main id="main">
+
+<section class="page" id="pg-overview" aria-labelledby="h-overview">
+  <h2 id="h-overview">Chapter 10 overview</h2>
+  <div class="meta"><span class="tag"><b>Chapter</b> 10</span><span class="tag"><b>Topics</b> Statistical problem solving · Analyzing and interpreting data · Misleading graphs and statistics</span></div>
+  <div class="card prose">
+    <p><b>Big idea.</b> Statistics is a problem-solving process: ask a question that anticipates variability, collect data, analyze it, and interpret the results. The mean is a “fair share” or balance point, the median is the middle, and measures of dispersion (range, interquartile range, variance, standard deviation) describe how spread out the data are.</p>
+    <p><b>Why it matters for teachers.</b> Children first meet the mean as leveling stacks of cubes, long before the formula. Teachers need to explain what each measure tells us, when changing a value changes it, and how graphs can mislead.</p>
+    <p><b>How to use this file.</b> Orange buttons open each tool already set up. For self-study: the <a href="#quiz">Self-Study Quiz</a>, the <a href="#a105">10.5 True/False Practice</a> and the <a href="#practice">Practice Lab</a>.</p>
+  </div>
+  <div class="card">
+    <h3>Suggested sequence for Chapter 10</h3>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">Step</th><th scope="col">Activities and discussions</th><th scope="col">In this file</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Activity 10.1 Interpretations of the Mean</td><td><a href="#n1">Notes (1)</a> · <a href="#a101">10.1</a></td></tr>
+        <tr><td>2</td><td>Activity 10.2 Central Tendency · Activity 10.3 Dispersion</td><td><a href="#n2">Notes (2)</a> · <a href="#a102">10.2</a> · <a href="#a103">10.3</a></td></tr>
+        <tr><td>3</td><td>Review activities 10.5 and 10.6</td><td><a href="#a105">10.5</a> · <a href="#a106">10.6</a></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="card">
+    <h3>Virtual manipulatives in this file</h3>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Where</th></tr></thead>
+      <tbody>
+        <tr><td>Cube stacks</td><td>Find the mean by leveling (one cube at a time) or by combining and redistributing; find the next score needed for a target mean.</td><td><a href="#a101">10.1</a></td></tr>
+        <tr><td>Data explorer</td><td>A dot plot with the mean as a balance point, the median, a box plot, distances from the mean, every measure and a stem-and-leaf plot. Click to add or remove values and see which measures change.</td><td><a href="#n2">Notes (2)</a> · <a href="#a102">10.2</a> · <a href="#a103">10.3</a> · <a href="#a106">10.6</a></td></tr>
+        <tr><td>Variance builder</td><td>The deviation table with squares drawn to scale: the variance is their average area.</td><td><a href="#a103">10.3</a></td></tr>
+        <tr><td>Misleading graphs</td><td>Cropped axes and two-dimensional pictographs, side by side with honest versions.</td><td><a href="#n1">Notes (1)</a></td></tr>
+      </tbody>
+    </table></div>
+    <p class="ext">Also explore: <a href="https://phet.colorado.edu/sims/html/center-and-variability/latest/center-and-variability_all.html" target="_blank" rel="noopener">PhET Center and Variability</a> · <a href="http://nlvm.usu.edu/en/nav/frames_asid_190_g_3_t_5.html" target="_blank" rel="noopener">NLVM histogram</a> · <a href="http://nlvm.usu.edu/en/nav/frames_asid_200_g_4_t_5.html" target="_blank" rel="noopener">NLVM box plot</a></p>
+  </div>
+</section>
+
+<section class="page" id="pg-n1" hidden aria-labelledby="h-n1">
+  <h2 id="h-n1">Chapter 10 Notes (1): Introduction to Statistics</h2>
+  <div class="meta"><span class="tag"><b>Topic</b> Statistical problem solving; misleading graphs</span><span class="tag"><b>Leads to</b> Activity 10.1</span></div>
+  <div class="card prose">
+    <h3>Four steps for statistical problem solving</h3>
+    <ol>
+      <li><b>Formulate questions.</b> A statistical question anticipates variability in the answers (“How long do students in our class sleep?” not “How long did I sleep?”).</li>
+      <li><b>Collect data.</b> The <b>population</b> is the whole group of interest; a <b>sample</b> is the part actually measured. A good sample is random and representative (watch for bias).</li>
+      <li><b>Analyze the data.</b> Organize and display it: line plot / dot plot, stem-and-leaf plot, histogram, bar graph, line graph, circle graph (pie chart), pictograph, scatterplot, box plot.</li>
+      <li><b>Interpret the results.</b> Answer the original question in context, with the limits of the data in mind.</li>
+    </ol>
+  </div>
+  <div class="card"><h3>Check yourself: choose a graph</h3><div id="w-graph"></div></div>
+  <div class="card"><h3>How graphs can mislead <span class="wk o">manipulative</span></h3><div id="w-mis"></div></div>
+</section>
+
+<section class="page" id="pg-n2" hidden aria-labelledby="h-n2">
+  <h2 id="h-n2">Chapter 10 Notes (2): Analyzing and Interpreting Data</h2>
+  <div class="meta"><span class="tag"><b>Topic</b> Measures of central tendency and dispersion</span><span class="tag"><b>Leads to</b> Activities 10.2, 10.3</span></div>
+  <div class="card prose">
+    <h3>Measures of central tendency</h3>
+    <div class="defn"><b>Mean.</b> The sum of the data divided by the number of values: x̄ = (x₁ + x₂ + … + xₙ) ÷ n. It is the leveling point and the balance point of a dot plot.</div>
+    <div class="defn"><b>Median.</b> The middle value when the data are in order (for an even number of values, the mean of the two middle values).</div>
+    <div class="defn"><b>Mode.</b> The value(s) occurring most often. A data set may have no mode, one mode or several.</div>
+    <h3>Other measures</h3>
+    <p><b>Quartiles:</b> Q1 (lower quartile) is the median of the lower half, Q2 is the median, Q3 (upper quartile) is the median of the upper half. <b>Percentiles:</b> the p-th percentile is a value with p% of the data at or below it; Q1, Q2 and Q3 are the 25th, 50th and 75th percentiles.</p>
+    <h3>Measures of dispersion</h3>
+    <ul><li><b>Range</b> = largest − smallest. <b>Interquartile range</b> = Q3 − Q1.</li><li><b>Variance</b> = the mean of the squared differences from the mean. <b>Standard deviation</b> = √variance. (In MTH 212 we divide by n.)</li></ul>
+  </div>
+  <div class="card"><h3>Data explorer <span class="wk o">manipulative</span></h3><div id="w-ex1"></div></div>
+</section>
+
+<section class="page" id="pg-a101" hidden aria-labelledby="h-a101">
+  <h2 id="h-a101">Activity 10.1: Interpretations of the Mean</h2>
+  <div class="meta"><span class="tag"><b>Manipulative</b> cube stacks</span></div>
+  <div class="card prose">
+    <p>The mean is a “leveling off” point: if a teacher totaled the class’s quiz points and redistributed them equally, every student would have the mean.</p>
+    <ol class="qlist">
+      <li>Sophia has 9 stickers, Danny 5 and Ellen 10. Using stacks of cubes and no calculations, how can you find how many each has after sharing equally? Draw and describe exactly what you did. <button type="button" class="go" data-w="w-cubes" data-set='{"v":"9, 5, 10"}'>Build the stacks</button></li>
+      <li>Find a second way to use the cubes. <button type="button" class="go" data-w="w-cubes" data-set='{"v":"9, 5, 10","comb":true}'>Combine and redistribute</button></li>
+    </ol>
+    <p><i>Stop: consult your instructor or TA.</i> Method 1, <b>leveling</b>: move cubes one at a time from taller to shorter stacks. Method 2, <b>combining and redistributing</b>: put all cubes in one stack and deal them back out.</p>
+    <ol class="qlist" start="3">
+      <li>Annie’s quiz scores are 6, 8, 9 and 7 (out of 10). a. What does she need on the next quiz for a mean of 8? <button type="button" class="go" data-w="w-cubes" data-set='{"v":"6, 8, 9, 7","t":8,"need":true}'>Model</button> b. What does she need on each of the next two quizzes for a mean of 8 over six quizzes? Find more than one possibility. <button type="button" class="go" data-w="w-cubes" data-set='{"v":"6, 8, 9, 7","t":8}'>Model</button></li>
+      <li>Find three different sets of 4 scores with a mean of 10 out of 15. <button type="button" class="go" data-w="w-cubes" data-set='{"v":"10, 10, 10, 10"}'>Start level at 10</button></li>
+    </ol>
+  </div>
+  <div class="card"><h3>Cube stacks <span class="wk o">manipulative</span></h3><div id="w-cubes"></div></div>
+  <details class="teach"><summary>Answers: Activity 10.1</summary><div><ul><li>#1–2: 8 stickers each. #3a: 10 (total 40 needed, 30 so far). #3b: the two scores must total 18: 9 and 9, 8 and 10. #4: any four scores from 0 to 15 with total 40, e.g. 10, 10, 10, 10; 8, 9, 11, 12; 5, 5, 15, 15.</li></ul></div></details>
+</section>
+
+<section class="page" id="pg-a102" hidden aria-labelledby="h-a102">
+  <h2 id="h-a102">Activity 10.2: Measures of Central Tendency</h2>
+  <div class="meta"><span class="tag"><b>Notes</b> Notes (2)</span><span class="tag"><b>Manipulative</b> data explorer</span></div>
+  <div class="card prose">
+    <ol class="qlist">
+      <li>The frequency bar graph shows quiz scores for a group of MTH 212 students (scores 2: 4, 4: 3, 5: 5, 6: 4, 7: 2, 8: 2, 9: 1, 11: 1, 12: 2). a. How many students? b. Mode? c. Median: is it a data value? d. Mean: is it a data value? <button type="button" class="go" data-w="w-ex2" data-set='{"p":"quiz"}'>Open the quiz scores</button></li>
+      <li>Can the mean, median and mode all be the same? Sketch a frequency bar graph where they are. <button type="button" class="go" data-w="w-ex2" data-set='{"p":"c"}'>Try a symmetric set</button></li>
+      <li>When does changing one value change the <b>mean</b>? When not?</li>
+      <li>When does changing one value change the <b>mode</b>? When not?</li>
+      <li>When does changing one value change the <b>median</b>? When not?</li>
+      <li>When does changing one value change the <b>range</b>? When not? <span class="help">(For #3–6, click dots in the explorer to remove or add values; the “changed” and “same” tags show what happened.)</span></li>
+      <li>Think, do not calculate: the mean of a test is 65 and the teacher adds 5 points to every score. What happens to the mean?</li>
+    </ol>
+  </div>
+  <div class="card"><h3>Data explorer <span class="wk o">manipulative</span></h3><div id="w-ex2"></div></div>
+  <details class="teach"><summary>Answers: Activity 10.2</summary><div><ul><li>#1: 24 students; mode 5; median 5.5 (not a data value); mean 143 ÷ 24 ≈ 5.96 (not a data value). #2: yes, any symmetric single-peaked distribution, e.g. 3, 4, 4, 5, 5, 5, 6, 6, 7.</li><li>#3: any change changes the total, so it always changes the mean. #4: the mode changes only if the change affects which value is most frequent. #5: the median changes only if a value crosses the middle (or the middle value itself changes). #6: the range changes only if the change affects the smallest or largest value. #7: the mean becomes 70.</li></ul></div></details>
+</section>
+
+<section class="page" id="pg-a103" hidden aria-labelledby="h-a103">
+  <h2 id="h-a103">Activity 10.3: Measures of Dispersion</h2>
+  <div class="meta"><span class="tag"><b>Notes</b> Notes (2)</span><span class="tag"><b>Manipulatives</b> data explorer, variance builder</span></div>
+  <div class="card prose">
+    <ol class="qlist">
+      <li>Compute the range of Set 1 (values 1–5 with 3 occurring six times) and Set 2 (1 and 4 four times each, 2 and 3 once). <button type="button" class="go" data-w="w-ex3" data-set='{"p":"set1"}'>Set 1</button> <button type="button" class="go" data-w="w-ex3" data-set='{"p":"set2"}'>Set 2</button></li>
+      <li>Fill in the table to compute the variance and standard deviation of a. {3, 3, 3, 5, 6} <button type="button" class="go" data-w="w-var" data-set='{"v":"3, 3, 3, 5, 6"}'>Table</button> b. {1, 3, 4, 7, 10} <button type="button" class="go" data-w="w-var" data-set='{"v":"1, 3, 4, 7, 10"}'>Table</button></li>
+      <li>Find the mean of {3, 3, 3, 5, 6}, {4, 4, 4, 4, 4} and {0, 0, 1, 9, 10}. Without more calculation, which has the highest standard deviation? The lowest? <span class="quick"><button type="button" class="go" data-w="w-ex3" data-set='{"p":"a","dv":true}'>a</button><button type="button" class="go" data-w="w-ex3" data-set='{"p":"c","dv":true}'>b</button><button type="button" class="go" data-w="w-ex3" data-set='{"p":"dd","dv":true}'>c</button></span></li>
+      <li>Means of Set 1 and Set 2? Which has the higher standard deviation? <button type="button" class="go" data-w="w-ex3" data-set='{"p":"set2","dv":true}'>Set 2 with distances</button></li>
+      <li>The mean of 10 data points is 7 and the standard deviation is 0. What are the scores?</li>
+      <li>Find the variance of the 10.2 quiz scores (round the mean to the nearest whole number first). <button type="button" class="go" data-w="w-ex3" data-set='{"p":"quiz"}'>Quiz scores</button></li>
+      <li>Find the standard deviation.</li>
+      <li>Think, do not calculate: what happens to the variance and standard deviation when the teacher adds 5 points to each score?</li>
+    </ol>
+  </div>
+  <div class="card"><h3>Data explorer <span class="wk o">manipulative</span></h3><div id="w-ex3"></div></div>
+  <div class="card"><h3>Variance builder <span class="wk o">manipulative</span></h3><div id="w-var"></div></div>
+  <details class="teach"><summary>Answers: Activity 10.3</summary><div><ul><li>#1: Set 1 range 5 − 1 = 4; Set 2 range 4 − 1 = 3. The range says nothing about the values in between. #2a: mean 4, squares 1, 1, 1, 1, 4, variance 1.6, SD ≈ 1.26. #2b: mean 5, variance 10, SD ≈ 3.16.</li><li>#3: all means are 4; highest SD {0, 0, 1, 9, 10}, lowest {4, 4, 4, 4, 4} (SD 0). #4: Set 1 mean 3, Set 2 mean 2.5; Set 2 has the higher SD (most values far from the mean). #5: all ten are 7. #6–7: using mean 6, the squared differences total 197, so the variance is 197 ÷ 24 ≈ 8.21 and SD ≈ 2.86 (the exact mean 5.96 gives nearly the same: 8.21 and 2.86). #8: no change.</li></ul></div></details>
+</section>
+
+<section class="page" id="pg-a105" hidden aria-labelledby="h-a105">
+  <h2 id="h-a105">Activity 10.5: True/False Practice, Chapters 9 and 10</h2>
+  <div class="meta"></div>
+  <p class="lede">Decide whether each statement is true or false, then open the explanation. Your score is kept at the top.</p>
+  <div id="w-tf"></div>
+</section>
+
+<section class="page" id="pg-a106" hidden aria-labelledby="h-a106">
+  <h2 id="h-a106">Activity 10.6: Chapter 10 Extra Practice</h2>
+  <div class="meta"><span class="tag"><b>Manipulative</b> data explorer</span></div>
+  <div class="card prose">
+    <p>Scores on a 30-point quiz: 15 (3 students), 18 (1), 19 (5), 20 (4), 25 (3), 29 (1), 30 (2).</p>
+    <ol class="qlist">
+      <li>How many students took the quiz?</li>
+      <li>Make a stem-and-leaf plot with the tens digits as stems.</li>
+      <li>Find the mode, median, mean, variance, standard deviation and interquartile range.</li>
+      <li>Think: the mean of a set of test scores is 65. What happens to the mean if 5 points are added to each score? Explain.</li>
+      <li>What happens to the variance and standard deviation? Explain.</li>
+      <li>The mean of 10 data points is 6 and the standard deviation is 0. What can you say about the scores?</li>
+    </ol>
+    <button type="button" class="go" data-w="w-ex4" data-set='{"p":"q106","bx":true}'>Open the data in the explorer</button>
+  </div>
+  <div class="card"><h3>Data explorer <span class="wk o">manipulative</span></h3><div id="w-ex4"></div></div>
+  <details class="teach"><summary>Answers: Activity 10.6</summary><div><ul><li>1. 19. 2. Stems 1 | 5 5 5 8 9 9 9 9 9; 2 | 0 0 0 0 5 5 5 9; 3 | 0 0. 3. Mode 19, median 20, mean 402 ÷ 19 ≈ 21, variance ≈ 22 (using 21), SD ≈ 4.7; IQR: Q1 = 19, Q3 = 25, IQR = 6.</li><li>4. The total increases by 5n, so the mean increases by 5. 5. No change: the spread is the same. 6. All ten scores are 6.</li></ul></div></details>
+</section>
+
+<section class="page" id="pg-quiz" hidden aria-labelledby="h-quiz">
+  <h2 id="h-quiz">Chapter 10 Self-Study Quiz</h2>
+  <p class="lede">Practice for self-study. Answer, check, then open the detailed solution.</p>
+  <div id="w-quiz"></div>
+</section>
+
+<section class="page" id="pg-practice" hidden aria-labelledby="h-practice">
+  <h2 id="h-practice">Chapter 10 Practice Lab</h2>
+  <p class="lede">New data every time: mean, median, mode, IQR, variance, target means and shifted data.</p>
+  <div id="w-practice"></div>
+</section>
+    <!--cn:pager--><nav class="cn-pager" id="cn-pager" aria-label="Previous and next"></nav><!--/cn-->
+</main>
+  </div>
+
+  <footer class="osu-foot"><span><b>Oregon State University</b> · Department of Mathematics · MTH 212 Foundations of Elementary Mathematics</span><span>Chapter 10 Teaching Outline · © 2026 Dr. Murat Kol</span></footer>
+</div>
+<script>
+/* MTH 212 teaching outlines: shared library (routing, fractions, quizzes, practice lab, SVG helpers). */
+const K = (() => {
+  const $ = (id) => document.getElementById(id);
+  const rand = (k) => Math.floor(Math.random() * k);
+  const rint = (a, b) => a + rand(b - a + 1);
+  const pick = (a) => a[rand(a.length)];
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
+  const lcm = (a, b) => Math.abs(a * b) / gcd(a, b);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const round = (x, d = 2) => { const p = 10 ** d; return Math.round((x + Number.EPSILON) * p) / p; };
+  const fmt = (x, d = 2) => { const r = round(x, d); return r.toLocaleString('en-US', { maximumFractionDigits: d }); };
+  function el(tag, attrs, html) { const e = document.createElement(tag); if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
+  const NS = 'http://www.w3.org/2000/svg';
+  const VARPROPS = { fill: 1, stroke: 1, 'font-family': 1, 'stop-color': 1 };
+  function S(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag); let st = '';
+    if (attrs) for (const k in attrs) {
+      const v = attrs[k];
+      if (k === 'text') e.textContent = v;
+      else if (VARPROPS[k] && String(v).includes('var(')) st += `${k}:${v};`;
+      else e.setAttribute(k, v);
+    }
+    if (st) e.setAttribute('style', st + (e.getAttribute('style') || ''));
+    if (parent) parent.appendChild(e); return e;
+  }
+  function svg(w, h, label) { const s = S('svg', { viewBox: `0 0 ${w} ${h}`, role: 'img', 'aria-label': label || 'diagram' }); return s; }
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, reduceMotion ? 0 : ms));
+
+  /* ---------- fractions (exact rational arithmetic) ---------- */
+  function F(n, d = 1) { if (d === 0) throw new Error('zero denominator'); if (d < 0) { n = -n; d = -d; } const g = gcd(n, d); return { n: n / g, d: d / g }; }
+  const add = (a, b) => F(a.n * b.d + b.n * a.d, a.d * b.d);
+  const sub = (a, b) => F(a.n * b.d - b.n * a.d, a.d * b.d);
+  const mul = (a, b) => F(a.n * b.n, a.d * b.d);
+  const div = (a, b) => F(a.n * b.d, a.d * b.n);
+  const val = (a) => a.n / a.d;
+  const eq = (a, b) => a.n * b.d === b.n * a.d;
+  /* parse "3/4", "2 1/3", "-1 1/2", "5", "0.25" */
+  function parse(s) {
+    s = String(s).trim().replace(/−/g, '-').replace(/\s+/g, ' ');
+    let m;
+    if ((m = s.match(/^(-?)(\d+) (\d+)\/(\d+)$/))) { const w = +m[2], n = +m[3], d = +m[4]; if (!d) return null; const f = F(w * d + n, d); return m[1] ? F(-f.n, f.d) : f; }
+    if ((m = s.match(/^(-?\d+)\/(-?\d+)$/))) { if (+m[2] === 0) return null; return F(+m[1], +m[2]); }
+    if ((m = s.match(/^-?\d+$/))) return F(+s, 1);
+    if ((m = s.match(/^(-?)(\d*)\.(\d+)$/))) { const d = 10 ** m[3].length; const f = F(+(m[2] || 0) * d + +m[3], d); return m[1] ? F(-f.n, f.d) : f; }
+    return null;
+  }
+  function html(f, mixed = true) {
+    if (f.d === 1) return `${f.n < 0 ? '−' : ''}${Math.abs(f.n)}`;
+    const neg = f.n < 0, n = Math.abs(f.n);
+    if (mixed && n > f.d) { const w = Math.floor(n / f.d), r = n % f.d; return `<span class="mx">${neg ? '−' : ''}${w}<span class="fr"><b>${r}</b><b>${f.d}</b></span></span>`; }
+    return `${neg ? '−' : ''}<span class="fr"><b>${n}</b><b>${f.d}</b></span>`;
+  }
+  const fr = (n, d) => `<span class="fr"><b>${n}</b><b>${d}</b></span>`;
+  function txt(f, mixed = true) {
+    if (f.d === 1) return String(f.n);
+    const neg = f.n < 0, n = Math.abs(f.n);
+    if (mixed && n > f.d) return `${neg ? '-' : ''}${Math.floor(n / f.d)} ${n % f.d}/${f.d}`;
+    return `${neg ? '-' : ''}${n}/${f.d}`;
+  }
+
+  /* ---------- instance registry: activity buttons set up tools ---------- */
+  const inst = {};
+  function reg(id, api) { inst[id] = api; return api; }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-w]'); if (!b) return;
+    const id = b.dataset.w, api = inst[id]; if (!api) return;
+    let args = {}; try { args = JSON.parse(b.dataset.set || '{}'); } catch (err) {}
+    if (api.set) api.set(args);
+    const host = $(id); if (!host) return;
+    const box = host.closest('.card') || host;
+    box.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash');
+  });
+  /* reveal-answer buttons: <button class="ans-btn" data-reveal="id"> */
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-reveal]'); if (!b) return;
+    const t = $(b.dataset.reveal); if (!t) return;
+    t.hidden = !t.hidden; b.setAttribute('aria-expanded', String(!t.hidden));
+    b.textContent = t.hidden ? (b.dataset.show || 'Show answer') : (b.dataset.hide || 'Hide answer');
+  });
+
+  /* ---------- segmented control ---------- */
+  function seg(host, opts, cur, onchange) {
+    host.classList.add('seg'); host.setAttribute('role', 'group'); host.innerHTML = '';
+    opts.forEach(([v, label]) => { const b = el('button', { type: 'button', 'data-v': v, 'aria-pressed': String(v === cur) }, label); host.appendChild(b); });
+    host.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; set(b.dataset.v); onchange(b.dataset.v); };
+    function set(v) { host.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.v === v))); }
+    return { set };
+  }
+
+  /* ---------- tabs inside a widget ---------- */
+  function tabs(host, list, onchange) {
+    const bar = el('div', { class: 'tabs', role: 'tablist' });
+    list.forEach(([v, label], i) => bar.appendChild(el('button', { type: 'button', role: 'tab', 'data-v': v, 'aria-selected': String(i === 0) }, label)));
+    host.prepend(bar);
+    bar.onclick = (e) => { const b = e.target.closest('[role=tab]'); if (b) { set(b.dataset.v); onchange(b.dataset.v); } };
+    function set(v) { bar.querySelectorAll('[role=tab]').forEach((x) => x.setAttribute('aria-selected', String(x.dataset.v === v))); }
+    return { set };
+  }
+
+  /* ---------- classifier (choose from select boxes, then check) ---------- */
+  function classifier(id, items, fields) {
+    const host = $(id); if (!host) return; host.innerHTML = ''; host.classList.add('tf');
+    items.forEach((it, i) => {
+      const box = el('div', { class: 'cls-item' });
+      box.appendChild(el('p', null, `<b>${i + 1}.</b> ${it.q}`));
+      const row = el('div', { class: 'row' });
+      const sels = fields.map((f) => {
+        const lab = el('label', { style: 'display:flex;gap:6px;align-items:center;font-size:.9rem' });
+        if (f.name) lab.appendChild(document.createTextNode(f.name));
+        const sel = el('select'); sel.appendChild(el('option', { value: '' }, 'choose'));
+        f.opts.forEach((o) => sel.appendChild(el('option', { value: o }, o)));
+        lab.appendChild(sel); row.appendChild(lab); return sel;
+      });
+      const btn = el('button', { type: 'button', class: 'go' }, 'Check'); row.appendChild(btn);
+      const fb = el('p', { class: 'fb', 'aria-live': 'polite' });
+      box.appendChild(row); box.appendChild(fb);
+      btn.onclick = () => {
+        if (sels.some((s) => !s.value)) { fb.className = 'fb warn'; fb.textContent = 'Choose an answer for each box first.'; return; }
+        const ok = sels.every((s, j) => s.value === it.a[j]);
+        fb.className = 'fb ' + (ok ? 'good' : 'warn'); fb.innerHTML = (ok ? 'Correct. ' : 'Not quite. ') + it.why;
+      };
+      sels.forEach((s) => { s.onchange = () => { fb.textContent = ''; }; });
+      host.appendChild(box);
+    });
+  }
+
+  /* ---------- practice lab: generators return {text, ans, check?(s), opts?, show()} ---------- */
+  function practice(id, topics) {
+    const host = $(id); if (!host) return;
+    host.innerHTML = `<div class="card"><div class="row"><label for="${id}-t" class="label">Topic</label><select id="${id}-t"><option value="mix">Mix of all topics</option>${Object.entries(topics).map(([k, t]) => `<option value="${k}">${t.name}</option>`).join('')}</select><button type="button" class="primary" id="${id}-n">New problem</button><span class="pill" id="${id}-sc">0 correct out of 0</span></div>
+      <div class="prob"><div id="${id}-q" class="prose" style="font-size:1.05rem"></div><div id="${id}-a"></div><p class="fb" id="${id}-fb" aria-live="polite"></p><div id="${id}-x" class="out"></div></div></div>`;
+    let Q = null, n = 0, ok = 0;
+    const T = $(id + '-t');
+    function make() {
+      let t = T.value; if (t === 'mix') t = pick(Object.keys(topics));
+      Q = topics[t].gen(); Q.done = false;
+      $(id + '-q').innerHTML = `<div>${Q.text}</div>`; $(id + '-fb').textContent = ''; $(id + '-x').innerHTML = '';
+      $(id + '-a').innerHTML = Q.opts
+        ? `<div class="pick" role="group" aria-label="Answer choices">${Q.opts.map((o) => `<button type="button" data-o="${esc(o)}">${o}</button>`).join('')}</div>`
+        : `<form class="row" id="${id}-f"><label for="${id}-in">Answer</label><input type="text" id="${id}-in" class="mono" style="width:12em" autocomplete="off"><button type="submit" class="primary">Check</button><button type="button" data-showsol="1">Show the solution</button></form>`;
+    }
+    function fin(r) {
+      if (!Q.done) { n++; if (r) ok++; Q.done = true; }
+      $(id + '-sc').textContent = `${ok} correct out of ${n}`;
+      const fb = $(id + '-fb'); fb.className = 'fb ' + (r ? 'good' : 'warn');
+      fb.innerHTML = r ? 'Correct!' : `The answer is <b>${Q.ansHTML || Q.ans}</b>.`;
+      $(id + '-x').innerHTML = Q.show ? Q.show() : '';
+    }
+    $(id + '-a').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-o]'); if (b) { $(id + '-a').querySelectorAll('[data-o]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); fin(b.dataset.o === String(Q.ans)); }
+      if (e.target.closest('[data-showsol]')) fin(false);
+    });
+    $(id + '-a').addEventListener('submit', (e) => { e.preventDefault(); const s = $(id + '-in').value.trim(); if (!s) return; fin(Q.check ? Q.check(s) : s.replace(/\s+/g, '') === String(Q.ans).replace(/\s+/g, '')); });
+    $(id + '-n').onclick = make; T.onchange = make; make();
+  }
+  /* ---------- self-study quiz: fixed questions with detailed solutions ----------
+     item: {q, opts?:[...], ans (string; for opts the exact option text), check?(s)->bool, sol (HTML), topic?} */
+  function quiz(id, items) {
+    const host = $(id); if (!host) return;
+    const done = new Array(items.length).fill(null);
+    host.innerHTML = `<div class="card quiz-top"><div class="row"><span class="pill" id="${id}-sc">Score: 0 / ${items.length}</span><span class="help" id="${id}-pr">0 of ${items.length} answered</span><button type="button" id="${id}-all">Show all solutions</button><button type="button" id="${id}-rs">Reset quiz</button></div></div><ol class="quizlist" id="${id}-l"></ol>`;
+    const list = $(id + '-l');
+    items.forEach((it, i) => {
+      const li = el('li', { class: 'card qz' });
+      const inp = it.opts
+        ? `<div class="pick" role="group" aria-label="Answer choices for question ${i + 1}">${it.opts.map((o) => `<button type="button" data-o="${esc(o)}">${o}</button>`).join('')}</div>`
+        : `<form class="row" data-f="${i}"><label class="sr" for="${id}-i${i}">Your answer</label><input type="text" id="${id}-i${i}" class="mono" style="width:13em" autocomplete="off" placeholder="your answer"><button type="submit" class="primary">Check</button></form>`;
+      li.innerHTML = `<div class="qz-h"><span class="prob-num">Q${i + 1}</span>${it.topic ? `<span class="pill">${it.topic}</span>` : ''}<span class="qz-st" id="${id}-s${i}"></span></div><div class="prose"><div>${it.q}</div></div>${inp}<p class="fb" id="${id}-fb${i}" aria-live="polite"></p><div><button type="button" class="ans-btn" data-reveal="${id}-sol${i}" data-show="Show detailed solution" data-hide="Hide solution" aria-expanded="false">Show detailed solution</button></div><div class="reveal-a prose" id="${id}-sol${i}" hidden><div><b>Answer:</b> ${it.ansHTML || it.ans}</div>${it.sol}</div>`;
+      list.appendChild(li);
+      const fin = (ok) => {
+        if (done[i] === null) done[i] = ok;
+        const fb = $(`${id}-fb${i}`); fb.className = 'fb ' + (ok ? 'good' : 'warn');
+        fb.innerHTML = ok ? 'Correct! Read the solution to compare your reasoning.' : 'Not quite. Try again, or open the detailed solution.';
+        $(`${id}-s${i}`).innerHTML = done[i] ? '<span class="pill ok">✓ first try</span>' : '<span class="pill no">review</span>';
+        const n = done.filter((x) => x !== null).length, c = done.filter((x) => x).length;
+        $(id + '-sc').textContent = `Score: ${c} / ${items.length}`; $(id + '-pr').textContent = `${n} of ${items.length} answered` + (n === items.length ? ' · finished!' : '');
+      };
+      li.addEventListener('click', (e) => { const b = e.target.closest('[data-o]'); if (!b) return; li.querySelectorAll('[data-o]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); fin(b.dataset.o === it.ans); });
+      li.addEventListener('submit', (e) => { e.preventDefault(); const s = $(`${id}-i${i}`).value.trim(); if (!s) return; fin(it.check ? it.check(s) : s.replace(/\s+/g, '').toLowerCase() === String(it.ans).replace(/\s+/g, '').toLowerCase()); });
+    });
+    $(id + '-all').onclick = () => { const show = list.querySelector('.reveal-a[hidden]') !== null; list.querySelectorAll('.reveal-a').forEach((x) => { x.hidden = !show; }); list.querySelectorAll('[data-reveal]').forEach((b) => { b.textContent = show ? 'Hide solution' : 'Show detailed solution'; }); $(id + '-all').textContent = show ? 'Hide all solutions' : 'Show all solutions'; };
+    $(id + '-rs').onclick = () => quiz(id, items);
+  }
+
+  /* answer checkers */
+  const chkFrac = (target) => (s) => { const f = parse(s.replace(/,/g, '')); return !!f && eq(f, target); };
+  const chkNum = (target, tol = 0.011) => (s) => { const x = parseFloat(s.replace(/[$,%\s]/g, '')); return isFinite(x) && Math.abs(x - target) <= tol; };
+
+  /* ---------- page routing ---------- */
+  function route(key) {
+    const pages = [...document.querySelectorAll('section.page')].map((s) => s.id.slice(3));
+    const shown = {};
+    function go(focus) {
+      let id = location.hash.slice(1); if (!pages.includes(id)) id = 'overview';
+      pages.forEach((p) => { $('pg-' + p).hidden = p !== id; });
+      document.querySelectorAll('.pnav a').forEach((a) => { if (a.dataset.page === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      if (!shown[id]) { shown[id] = true; document.dispatchEvent(new CustomEvent('pageshown', { detail: id })); }
+      Object.values(inst).forEach((x) => x.redraw && x.redraw());
+      try { localStorage.setItem(key, id); } catch (e) {}
+      if (focus) { const h = $('h-' + id); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); window.scrollTo({ top: Math.max(0, $('main').offsetTop - 12) }); }
+    }
+    window.addEventListener('hashchange', () => go(true));
+    if (!location.hash) { try { const s = localStorage.getItem(key); if (s && pages.includes(s)) history.replaceState(null, '', '#' + s); } catch (e) {} }
+    go(false);
+    /* theme toggle */
+    const tt = $('themeT');
+    if (tt) {
+      const cur = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      try { const s = localStorage.getItem('mth212-theme'); if (s) document.documentElement.dataset.theme = s; } catch (e) {}
+      const lab = () => { tt.textContent = cur() === 'dark' ? 'Light mode' : 'Dark mode'; };
+      lab();
+      tt.onclick = () => { const t = cur() === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('mth212-theme', t); } catch (e) {} lab(); };
+    }
+  }
+
+  /* ---------- small SVG helpers ---------- */
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  function text(p, x, y, s, attrs = {}) { return S('text', Object.assign({ x, y, 'text-anchor': 'middle', 'font-size': 14, fill: 'var(--ink)', 'font-family': 'var(--body)', text: s }, attrs), p); }
+  /* stacked fraction inside SVG */
+  function svgFrac(p, x, y, f, size = 13, color = 'var(--ink)') {
+    if (f.d === 1) return text(p, x, y + size * 0.35, String(f.n), { 'font-size': size + 2, fill: color, 'font-weight': 700 });
+    const g = S('g', null, p); const neg = f.n < 0; let n = Math.abs(f.n), w = 0;
+    if (n > f.d) { w = Math.floor(n / f.d); n = n % f.d; }
+    let cx = x;
+    if (w) { text(g, x - size * 0.55, y + size * 0.4, (neg ? '−' : '') + w, { 'font-size': size + 2, fill: color, 'font-weight': 700 }); cx = x + size * 0.35; }
+    else if (neg) text(g, x - size * 0.8, y + size * 0.4, '−', { 'font-size': size + 2, fill: color, 'font-weight': 700 });
+    text(g, cx, y - 2, String(n), { 'font-size': size, fill: color, 'font-weight': 700 });
+    S('line', { x1: cx - size * 0.6, x2: cx + size * 0.6, y1: y + 1, y2: y + 1, stroke: color, 'stroke-width': 1.4 }, g);
+    text(g, cx, y + size + 1, String(f.d), { 'font-size': size, fill: color, 'font-weight': 700 });
+    return g;
+  }
+
+  return { $, el, S, svg, rand, rint, pick, shuffle, gcd, lcm, esc, round, fmt, sleep, reduceMotion,
+    F, add, sub, mul, div, val, eq, parse, html, fr, txt, reg, inst, seg, tabs, classifier, practice, quiz, chkFrac, chkNum, route, css, text, svgFrac };
+})();
+
+</script>
+<script>
+/* ===== Chapter 10: Statistics — virtual manipulatives ===== */
+(() => {
+const { $, el, S, svg, rint, pick, reg, seg, text, fmt, fr, shuffle } = K;
+
+/* ---------- statistics helpers (population variance, as in class) ---------- */
+const sum = (a) => a.reduce((s, x) => s + x, 0);
+const mean = (a) => sum(a) / a.length;
+const sorted = (a) => a.slice().sort((x, y) => x - y);
+function median(a) { const s = sorted(a), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; }
+function quartiles(a) { const s = sorted(a), n = s.length; const lo = s.slice(0, Math.floor(n / 2)), hi = s.slice(Math.ceil(n / 2)); return [lo.length ? median(lo) : s[0], median(s), hi.length ? median(hi) : s[n - 1]]; }
+function modes(a) { const c = {}; a.forEach((x) => { c[x] = (c[x] || 0) + 1; }); const m = Math.max(...Object.values(c)); if (m === 1) return []; return Object.keys(c).filter((k) => c[k] === m).map(Number).sort((x, y) => x - y); }
+const variance = (a) => { const m = mean(a); return mean(a.map((x) => (x - m) ** 2)); };
+function stemLeaf(a) { const s = sorted(a).filter((x) => Number.isInteger(x) && x >= 0); if (!s.length) return ''; const st = {}; s.forEach((x) => { const k = Math.floor(x / 10); (st[k] = st[k] || []).push(x % 10); }); const ks = Object.keys(st).map(Number); const lo = Math.min(...ks), hi = Math.max(...ks); let r = ''; for (let k = lo; k <= hi; k++) r += `<tr><td class="mono">${k}</td><td class="mono">${(st[k] || []).join(' ')}</td></tr>`; return `<div class="tbl"><table style="width:auto"><thead><tr><th>Stem</th><th>Leaves</th></tr></thead><tbody>${r}</tbody></table></div>`; }
+const fromFreq = (f) => Object.entries(f).flatMap(([v, n]) => Array(n).fill(+v));
+const DATA = {
+  quiz: { label: 'Activity 10.2 quiz scores', d: fromFreq({ 2: 4, 4: 3, 5: 5, 6: 4, 7: 2, 8: 2, 9: 1, 11: 1, 12: 2 }), lo: 0, hi: 12 },
+  set1: { label: '10.3 Set 1', d: fromFreq({ 1: 1, 2: 1, 3: 6, 4: 1, 5: 1 }), lo: 0, hi: 6 },
+  set2: { label: '10.3 Set 2', d: fromFreq({ 1: 4, 2: 1, 3: 1, 4: 4 }), lo: 0, hi: 6 },
+  a: { label: '{3, 3, 3, 5, 6}', d: [3, 3, 3, 5, 6], lo: 0, hi: 10 },
+  b: { label: '{1, 3, 4, 7, 10}', d: [1, 3, 4, 7, 10], lo: 0, hi: 10 },
+  c: { label: '{4, 4, 4, 4, 4}', d: [4, 4, 4, 4, 4], lo: 0, hi: 10 },
+  dd: { label: '{0, 0, 1, 9, 10}', d: [0, 0, 1, 9, 10], lo: 0, hi: 10 },
+  q106: { label: 'Activity 10.6 quiz (30 points)', d: fromFreq({ 15: 3, 18: 1, 19: 5, 20: 4, 25: 3, 29: 1, 30: 2 }), lo: 10, hi: 30 },
+};
+
+/* ---------- 1. Cube stacks: the mean as leveling ---------- */
+function cubes(id) {
+  const host = $(id); if (!host) return;
+  host.innerHTML = `<div class="wbox"><div class="ctrl"><label>Stacks <input type="text" id="${id}-v" value="9, 5, 10" style="width:12em"></label><button type="button" class="primary" id="${id}-set">Build</button><button type="button" id="${id}-one">Level: move one cube</button><button type="button" id="${id}-all">Level all</button><button type="button" id="${id}-comb">Combine and redistribute</button><label><input type="checkbox" id="${id}-line"> show the mean line</label></div><div class="ctrl"><span class="label">Target mean</span><input type="number" id="${id}-t" value="8" style="width:5em"><button type="button" id="${id}-need">What must the next stack be?</button></div><div class="stage" id="${id}-st"></div><div class="out" id="${id}-o"></div></div>`;
+  let st = [9, 5, 10], orig = st.slice(), msg = '', ghost = null, pile = null;
+  function draw() {
+    const n = st.length + (ghost != null ? 1 : 0); const maxH = Math.max(...st, ghost || 0, 1, pile || 0); const U = Math.min(22, 230 / Math.max(maxH, 1)), W = Math.min(70, 640 / Math.max(n, 1));
+    const sv = svg(720, 290, 'Cube stacks'); const base = 260;
+    S('line', { x1: 20, x2: 700, y1: base, y2: base, stroke: 'var(--ink)', 'stroke-width': 2 }, sv);
+    if (pile != null) { for (let j = 0; j < pile; j++) S('rect', { x: 30, y: base - (j + 1) * U, width: 40, height: U - 2, fill: 'var(--pen3)', stroke: 'var(--ink)', 'stroke-width': 1 }, sv); text(sv, 50, base + 20, `all ${pile}`, { 'font-size': 12 }); }
+    const x0 = pile != null ? 110 : 40;
+    st.forEach((h, i) => { const x = x0 + i * (W + 10); for (let j = 0; j < h; j++) { const moved = j >= orig[i] && orig[i] != null; S('rect', { x, y: base - (j + 1) * U, width: W, height: U - 2, rx: 2, fill: moved ? 'var(--osu-lum)' : 'var(--pen2)', 'fill-opacity': moved ? 0.9 : 0.7, stroke: 'var(--ink)', 'stroke-width': 1 }, sv); } text(sv, x + W / 2, base + 20, String(h), { 'font-weight': 700 }); });
+    if (ghost != null) { const x = x0 + st.length * (W + 10); for (let j = 0; j < ghost; j++) S('rect', { x, y: base - (j + 1) * U, width: W, height: U - 2, fill: 'var(--pen1)', 'fill-opacity': 0.5, stroke: 'var(--pen1)', 'stroke-dasharray': '4 3' }, sv); text(sv, x + W / 2, base + 20, `${ghost}?`, { 'font-weight': 700, fill: 'var(--pen1)' }); }
+    if ($(id + '-line').checked && st.length) { const m = mean(ghost != null ? st.concat([ghost]) : st); const y = base - m * U; S('line', { x1: 20, x2: 700, y1: y, y2: y, stroke: 'var(--osu-orange)', 'stroke-width': 2.5, 'stroke-dasharray': '8 5' }, sv); text(sv, 690, y - 6, `mean ${fmt(m, 2)}`, { 'text-anchor': 'end', fill: 'var(--accent-text)', 'font-weight': 700, 'font-size': 12 }); }
+    const s = $(id + '-st'); s.innerHTML = ''; s.appendChild(sv);
+    $(id + '-o').innerHTML = msg;
+  }
+  function parse() { const v = $(id + '-v').value.split(/[,\s]+/).map(Number).filter((x) => Number.isFinite(x) && x >= 0 && x <= 30).map(Math.round); return v.slice(0, 10); }
+  $(id + '-set').onclick = () => { st = parse(); orig = st.slice(); ghost = null; pile = null; msg = `Total ${sum(st)} cubes in ${st.length} stacks.`; draw(); };
+  $(id + '-one').onclick = () => { if (pile != null) return; const hi = st.indexOf(Math.max(...st)), lo = st.indexOf(Math.min(...st)); if (st[hi] - st[lo] <= 1) { msg = st[hi] === st[lo] ? `Level! Every stack has ${st[0]}: the mean is ${st[0]}.` : `The stacks differ by at most one cube: the mean is between ${st[lo]} and ${st[hi]} (${fmt(mean(st), 2)}).`; draw(); return; } st[hi]--; st[lo]++; orig = orig.map((o, i) => Math.min(o, st[i])); msg = `Moved one cube from a stack of ${st[hi] + 1} to a stack of ${st[lo] - 1}. The total stays ${sum(st)}.`; draw(); };
+  $(id + '-all').onclick = () => { let g = 0; while (g++ < 500) { const hi = st.indexOf(Math.max(...st)), lo = st.indexOf(Math.min(...st)); if (st[hi] - st[lo] <= 1) break; st[hi]--; st[lo]++; } $(id + '-one').click(); };
+  $(id + '-comb').onclick = () => { const tot = sum(st), n = st.length; pile = tot; const q = Math.floor(tot / n), r = tot % n; st = st.map((_, i) => q + (i < r ? 1 : 0)); orig = st.map(() => 0); msg = `Combine all ${tot} cubes into one pile, then deal them out one at a time into ${n} stacks: each gets ${q}${r ? `, with ${r} left over (${fr(r, n)} of a cube each), so the mean is ${q}${fr(r, n)} = ${fmt(tot / n, 3)}` : `, so the mean is ${q}`}. Mean = total ÷ number of stacks.`; draw(); };
+  $(id + '-need').onclick = () => { st = parse(); orig = st.slice(); pile = null; const t = +$(id + '-t').value; const need = t * (st.length + 1) - sum(st); ghost = Math.max(0, need); $(id + '-line').checked = true; msg = `For a mean of ${t} with ${st.length + 1} stacks, the level line must be at ${t}, so the total must be ${t} × ${st.length + 1} = ${t * (st.length + 1)}. The stacks have ${sum(st)}, so the new stack needs ${need}.${need > 10 ? ' (Is that possible on a 10-point quiz?)' : ''} Leveling view: the new stack must fill every gap below the line and add ${t} of its own.`; draw(); };
+  $(id + '-line').onchange = draw;
+  draw();
+  return reg(id, { set(a) { if (a.v) $(id + '-v').value = a.v; if (a.t != null) $(id + '-t').value = a.t; $(id + '-set').click(); if (a.need) $(id + '-need').click(); if (a.comb) $(id + '-comb').click(); } });
+}
+
+/* ---------- 2. Dot plot data explorer ---------- */
+function explorer(id, start = 'quiz') {
+  const host = $(id); if (!host) return;
+  host.innerHTML = `<div class="wbox"><div class="ctrl"><label>Data set <select id="${id}-p">${Object.entries(DATA).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('')}<option value="custom">my own data</option></select></label><label>Values <input type="text" id="${id}-v" style="width:20em"></label><button type="button" class="primary" id="${id}-go">Plot</button></div>
+  <div class="ctrl"><label><input type="checkbox" id="${id}-mn" checked> mean (balance point)</label><label><input type="checkbox" id="${id}-md" checked> median</label><label><input type="checkbox" id="${id}-bx"> box plot</label><label><input type="checkbox" id="${id}-dv"> distances from the mean</label></div>
+  <p class="help">Click a dot to remove it; click above the axis to add a value there. Watch which measures change.</p>
+  <div class="stage" id="${id}-st"></div><div class="row" style="align-items:flex-start;gap:16px"><dl class="kv" id="${id}-k" style="flex:1 1 260px"></dl><div id="${id}-sl" style="flex:0 1 220px"></div></div><div class="out" id="${id}-o"></div></div>`;
+  let data = [], lo = 0, hi = 12, prev = null;
+  function load(k) { const D = DATA[k]; if (!D) return; data = D.d.slice(); lo = D.lo; hi = D.hi; $(id + '-v').value = data.join(', '); prev = null; draw(); }
+  function draw() {
+    const sv = svg(720, 300, 'Dot plot'); const X = (v) => 40 + ((v - lo) * 640) / (hi - lo || 1); const base = 230;
+    S('rect', { x: 0, y: 0, width: 720, height: base, fill: 'transparent', class: 'chipc', 'data-add': 1 }, sv);
+    S('line', { x1: 30, x2: 690, y1: base, y2: base, stroke: 'var(--ink)', 'stroke-width': 2 }, sv);
+    const step = hi - lo > 30 ? 5 : hi - lo > 15 ? 2 : 1; for (let v = lo; v <= hi; v += step) { S('line', { x1: X(v), x2: X(v), y1: base, y2: base + 6, stroke: 'var(--ink)' }, sv); text(sv, X(v), base + 22, String(v), { 'font-size': 12 }); }
+    const cnt = {}; const n = data.length; const R = Math.min(9, 600 / (hi - lo + 1) / 2.4);
+    if (n) {
+      const m = mean(data);
+      if ($(id + '-dv').checked) data.forEach((x, i) => { const y = base - 8 - i * (180 / Math.max(n, 1)); S('line', { x1: X(m), x2: X(x), y1: y, y2: y, stroke: x >= m ? 'var(--pen3)' : 'var(--pen1)', 'stroke-width': 1.5, 'stroke-opacity': 0.7 }, sv); });
+      sorted(data).forEach((x) => { cnt[x] = (cnt[x] || 0) + 1; const y = base - R - 2 - (cnt[x] - 1) * (2 * R + 2); S('circle', { cx: X(x), cy: y, r: R, fill: 'var(--pen2)', stroke: 'var(--ink)', 'stroke-width': 1, class: 'chipc', 'data-x': x }, sv); });
+      if ($(id + '-mn').checked) { S('polygon', { points: `${X(m)},${base + 2} ${X(m) - 10},${base + 18} ${X(m) + 10},${base + 18}`, fill: 'var(--osu-orange)' }, sv); text(sv, X(m), base + 34, `mean ${fmt(m, 2)}`, { 'font-size': 12, fill: 'var(--accent-text)', 'font-weight': 700 }); }
+      if ($(id + '-md').checked) { const md = median(data); S('line', { x1: X(md), x2: X(md), y1: 10, y2: base, stroke: 'var(--pen3)', 'stroke-width': 2, 'stroke-dasharray': '6 4' }, sv); text(sv, X(md) + 6, 22, `median ${fmt(md, 2)}`, { 'font-size': 12, fill: 'var(--pen3)', 'font-weight': 700, 'text-anchor': 'start' }); }
+      if ($(id + '-bx').checked) { const [q1, q2, q3] = quartiles(data), s = sorted(data); const y = 270; S('line', { x1: X(s[0]), x2: X(q1), y1: y, y2: y, stroke: 'var(--ink)', 'stroke-width': 2 }, sv); S('line', { x1: X(q3), x2: X(s[n - 1]), y1: y, y2: y, stroke: 'var(--ink)', 'stroke-width': 2 }, sv); S('rect', { x: X(q1), y: y - 12, width: Math.max(1, X(q3) - X(q1)), height: 24, fill: 'var(--osu-lum)', 'fill-opacity': 0.5, stroke: 'var(--ink)', 'stroke-width': 2 }, sv); S('line', { x1: X(q2), x2: X(q2), y1: y - 12, y2: y + 12, stroke: 'var(--ink)', 'stroke-width': 2.5 }, sv); [s[0], s[n - 1]].forEach((v) => S('line', { x1: X(v), x2: X(v), y1: y - 7, y2: y + 7, stroke: 'var(--ink)', 'stroke-width': 2 }, sv)); }
+    }
+    const st = $(id + '-st'); st.innerHTML = ''; st.appendChild(sv);
+    sv.onclick = (e) => { const d = e.target.closest('[data-x]'); if (d) { const v = +d.dataset.x; prev = stats(); data.splice(data.indexOf(v), 1); $(id + '-v').value = data.join(', '); draw(); return; } if (e.target.closest('[data-add]')) { const r = sv.getBoundingClientRect(); const vx = ((e.clientX - r.left) / r.width) * 720; const v = Math.round(lo + ((vx - 40) * (hi - lo)) / 640); if (v >= lo && v <= hi) { prev = stats(); data.push(v); $(id + '-v').value = data.join(', '); draw(); } } };
+    const S2 = stats(); const k = $(id + '-k');
+    if (!n) { k.innerHTML = '<dt>No data</dt><dd></dd>'; return; }
+    const ch = (key) => (prev && prev[key] !== S2[key] ? ' <span class="pill no">changed</span>' : '');
+    k.innerHTML = [['n', S2.n], ['Mean', S2.mean], ['Median', S2.median], ['Mode', S2.mode], ['Range', S2.range], ['Q1, Q3', S2.q], ['IQR', S2.iqr], ['Variance', S2.vr], ['Standard deviation', S2.sd]].map(([a, b]) => `<dt>${a}</dt><dd>${b}${ch(a)}</dd>`).join('');
+    $(id + '-sl').innerHTML = data.every((x) => Number.isInteger(x) && x >= 0) && hi >= 10 ? stemLeaf(data) : '';
+    $(id + '-o').innerHTML = `Mean = ${sum(data)} ÷ ${n} = ${fmt(mean(data), 3)}. Variance = average of the squared distances from the mean (divide by n). Standard deviation = √variance.`;
+    function stats() { return {}; }
+  }
+  function stats() { const n = data.length; if (!n) return { n: 0 }; const s = sorted(data), [q1, q2, q3] = quartiles(data), md = modes(data), v = variance(data); return { n, mean: fmt(mean(data), 3), median: fmt(q2, 2), mode: md.length ? md.join(', ') : 'none', range: `${s[n - 1]} − ${s[0]} = ${s[n - 1] - s[0]}`, q: `${fmt(q1, 2)}, ${fmt(q3, 2)}`, iqr: fmt(q3 - q1, 2), vr: fmt(v, 3), sd: fmt(Math.sqrt(v), 3) }; }
+  const keyMap = { n: 'n', Mean: 'mean', Median: 'median', Mode: 'mode', Range: 'range', 'Q1, Q3': 'q', IQR: 'iqr', Variance: 'vr', 'Standard deviation': 'sd' };
+  /* patch change markers to use real stats */
+  const origDraw = draw; draw = function () { origDraw(); if (!data.length) return; const S2 = stats(); $(id + '-k').innerHTML = Object.entries(keyMap).map(([a, b]) => `<dt>${a}</dt><dd>${S2[b]}${prev && prev[b] !== S2[b] ? ' <span class="pill no">changed</span>' : prev ? ' <span class="pill ok">same</span>' : ''}</dd>`).join(''); };
+  $(id + '-p').onchange = () => { const k = $(id + '-p').value; if (k !== 'custom') load(k); };
+  $(id + '-go').onclick = () => { const v = $(id + '-v').value.split(/[,\s]+/).map(Number).filter(Number.isFinite); if (!v.length) return; prev = null; data = v.slice(0, 80); lo = Math.min(0, Math.floor(Math.min(...data))); hi = Math.max(10, Math.ceil(Math.max(...data))); $(id + '-p').value = 'custom'; draw(); };
+  ['mn', 'md', 'bx', 'dv'].forEach((k) => { $(id + '-' + k).onchange = draw; });
+  $(id + '-p').value = start; load(start);
+  return reg(id, { set(a) { if (a.p) { $(id + '-p').value = a.p; load(a.p); } ['mn', 'md', 'bx', 'dv'].forEach((k) => { if (a[k] != null) $(id + '-' + k).checked = a[k]; }); draw(); } });
+}
+
+/* ---------- 3. Variance builder ---------- */
+function varBuild(id) {
+  const host = $(id); if (!host) return;
+  host.innerHTML = `<div class="wbox"><form class="ctrl" id="${id}-f"><label>Data <input type="text" id="${id}-v" value="3, 3, 3, 5, 6" style="width:14em"></label><button type="submit" class="primary">Build the table</button></form><div class="stage" id="${id}-st"></div><div id="${id}-t"></div><div class="out" id="${id}-o"></div></div>`;
+  function run() {
+    const d = $(id + '-v').value.split(/[,\s]+/).map(Number).filter(Number.isFinite).slice(0, 12); if (!d.length) return;
+    const m = mean(d), devs = d.map((x) => x - m), sq = devs.map((x) => x * x), v = mean(sq);
+    const lo = Math.min(...d, m) - 1, hi = Math.max(...d, m) + 1; const U = Math.min(60, 640 / (hi - lo)); const X = (x) => 40 + (x - lo) * U;
+    const sv = svg(720, 40 + Math.max(...sq.map(Math.sqrt), 1) * U + 60, 'Squared deviations'); const base = 30 + Math.max(...devs.map(Math.abs), 1) * U;
+    S('line', { x1: 20, x2: 700, y1: base, y2: base, stroke: 'var(--ink)', 'stroke-width': 2 }, sv);
+    for (let t = Math.ceil(lo); t <= hi; t++) text(sv, X(t), base + 20, String(t), { 'font-size': 12 });
+    d.forEach((x, i) => { const dv = x - m; const w = Math.abs(dv) * U; if (w > 0.5) S('rect', { x: Math.min(X(x), X(m)), y: base - w, width: w, height: w, fill: dv > 0 ? 'var(--pen3)' : 'var(--pen1)', 'fill-opacity': 0.18, stroke: dv > 0 ? 'var(--pen3)' : 'var(--pen1)', 'stroke-width': 1.5 }, sv); S('circle', { cx: X(x), cy: base, r: 6, fill: 'var(--pen2)' }, sv); });
+    S('line', { x1: X(m), x2: X(m), y1: 10, y2: base + 6, stroke: 'var(--osu-orange)', 'stroke-width': 2.5, 'stroke-dasharray': '6 4' }, sv); text(sv, X(m), base + 38, `mean ${fmt(m, 2)}`, { 'font-weight': 700, fill: 'var(--accent-text)' });
+    const s = $(id + '-st'); s.innerHTML = ''; s.appendChild(sv);
+    $(id + '-t').innerHTML = `<div class="tbl"><table><thead><tr><th>Data value</th><th>Value − mean</th><th>Square of difference</th></tr></thead><tbody>${d.map((x, i) => `<tr><td>${x}</td><td>${fmt(devs[i], 3)}</td><td>${fmt(sq[i], 3)}</td></tr>`).join('')}<tr><td><b>Sum ${sum(d)}</b></td><td>${fmt(sum(devs), 3)} (always 0)</td><td><b>${fmt(sum(sq), 3)}</b></td></tr></tbody></table></div>`;
+    $(id + '-o').innerHTML = `<div>Mean = ${sum(d)} ÷ ${d.length} = ${fmt(m, 3)}. Each square in the picture has side |value − mean|; its area is the squared difference.</div><div class="big">Variance = ${fmt(sum(sq), 3)} ÷ ${d.length} = ${fmt(v, 3)} · Standard deviation = √${fmt(v, 3)} ≈ ${fmt(Math.sqrt(v), 3)}</div><div class="help">The variance is the average area of the squares.</div>`;
+  }
+  $(id + '-f').onsubmit = (e) => { e.preventDefault(); run(); }; run();
+  return reg(id, { set(a) { if (a.v) $(id + '-v').value = a.v; run(); } });
+}
+
+/* ---------- 4. Misleading graphs ---------- */
+function misleading(id) {
+  const host = $(id); if (!host) return;
+  host.innerHTML = `<div class="wbox"><div class="ctrl"><span id="${id}-m"></span></div><div class="stage" id="${id}-st"></div><div class="out" id="${id}-o"></div></div>`;
+  let mode = 'full';
+  seg($(id + '-m'), [['full', 'axis from 0'], ['crop', 'cropped axis'], ['pict', 'pictograph: 2-D scaling'], ['pictok', 'pictograph: honest']], mode, (m) => { mode = m; draw(); });
+  const V = [['2023', 52], ['2024', 55], ['2025', 58]];
+  function draw() {
+    const sv = svg(720, 280, 'Misleading graph demo'); let msg = '';
+    if (mode === 'full' || mode === 'crop') {
+      const lo = mode === 'crop' ? 50 : 0, hi = 60; const Y = (v) => 240 - ((v - lo) * 200) / (hi - lo);
+      S('line', { x1: 80, x2: 80, y1: 30, y2: 240, stroke: 'var(--ink)', 'stroke-width': 2 }, sv); S('line', { x1: 80, x2: 660, y1: 240, y2: 240, stroke: 'var(--ink)', 'stroke-width': 2 }, sv);
+      for (let t = lo; t <= hi; t += mode === 'crop' ? 2 : 10) text(sv, 66, Y(t) + 4, String(t), { 'text-anchor': 'end', 'font-size': 12 });
+      V.forEach(([l, v], i) => { const x = 140 + i * 180; S('rect', { x, y: Y(v), width: 100, height: 240 - Y(v), fill: 'var(--osu-orange)', 'fill-opacity': 0.8 }, sv); text(sv, x + 50, 262, l, { 'font-size': 13 }); text(sv, x + 50, Y(v) - 6, String(v), { 'font-weight': 700 }); });
+      msg = mode === 'crop' ? 'Starting the vertical axis at 50 makes the 2025 bar look 4 times as tall as 2023, although enrollment grew only about 12%. Cropping or compressing an axis can mislead.' : 'With the axis starting at 0, the bar heights are proportional to the data: growth from 52 to 58 looks modest, as it is.';
+    } else {
+      const big = 58 / 52; [['2023', 52, 1], ['2025', 58, big]].forEach(([l, v, k], i) => { const x = 160 + i * 260; const s = mode === 'pict' ? 110 * k * (k > 1 ? 1.9 : 1) : 110; const w = mode === 'pict' ? s : 110 * (i ? big : 1); const h = mode === 'pict' ? s : 110; S('rect', { x, y: 230 - h, width: w, height: h, rx: 10, fill: 'var(--osu-lum)', stroke: 'var(--ink)', 'stroke-width': 2 }, sv); text(sv, x + w / 2, 230 - h / 2, '🎓', { 'font-size': 30 }); text(sv, x + w / 2, 255, `${l}: ${v} students`, { 'font-size': 13 }); });
+      msg = mode === 'pict' ? 'Both the width and the height of the 2025 picture were enlarged, so its area (what the eye compares) is several times larger, though the data grew only 12%. Pictographs mislead when two dimensions change but only one represents the data.' : 'Honest version: only one dimension (the width) grows, by the same factor as the data (58 ÷ 52 ≈ 1.12).';
+    }
+    const st = $(id + '-st'); st.innerHTML = ''; st.appendChild(sv); $(id + '-o').innerHTML = msg;
+  }
+  draw();
+  return reg(id, { set(a) { if (a.mode) { mode = a.mode; host.querySelector(`[data-v="${mode}"]`).click(); } } });
+}
+
+/* ---------- mount ---------- */
+cubes('w-cubes'); explorer('w-ex1', 'quiz'); explorer('w-ex2', 'quiz'); explorer('w-ex3', 'set1'); explorer('w-ex4', 'q106'); varBuild('w-var'); misleading('w-mis');
+K.classifier('w-graph', [
+  { q: 'Daily high temperatures in Corvallis over one month', a: ['Line graph'], why: 'Data over time: a line graph shows the trend.' },
+  { q: 'How a household budget is divided among rent, food, transport and savings', a: ['Circle graph'], why: 'Parts of one whole.' },
+  { q: 'Test scores of 30 students, to see the shape and gaps', a: ['Line plot / dot plot'], why: 'One numerical variable with a small data set: every value is visible.' },
+  { q: 'Heights and arm spans of the class, to see whether they are related', a: ['Scatterplot'], why: 'Two numerical variables measured on each person.' },
+  { q: 'Number of students choosing each favorite sport', a: ['Bar graph'], why: 'Counts for categories.' },
+], [{ name: '', opts: ['Line graph', 'Circle graph', 'Line plot / dot plot', 'Scatterplot', 'Bar graph'] }]);
+
+/* ---------- practice lab ---------- */
+const gen = (n, a, b) => Array.from({ length: n }, () => rint(a, b));
+K.practice('w-practice', {
+  mean: { name: 'Mean', gen() { const d = gen(rint(4, 7), 1, 20); const m = mean(d); return { text: `Find the mean of ${d.join(', ')}.`, ans: fmt(m, 2), check: K.chkNum(m, 0.011), show: () => `Sum ${sum(d)} ÷ ${d.length} = ${fmt(m, 3)}. Leveling: if every value were ${fmt(m, 2)}, the total would be the same.` }; } },
+  med: { name: 'Median', gen() { const d = gen(rint(5, 8), 1, 30); const md = median(d); return { text: `Find the median of ${d.join(', ')}.`, ans: String(md), check: K.chkNum(md, 0.001), show: () => `Order: ${sorted(d).join(', ')}. ${d.length % 2 ? 'The middle value' : 'The mean of the two middle values'} is ${md}.` }; } },
+  mode: { name: 'Mode', gen() { const d = gen(7, 1, 8); const m = modes(d); return { text: `Find the mode(s) of ${d.join(', ')}. (Type “none” if there is none; separate several with commas.)`, ans: m.length ? m.join(', ') : 'none', check: (s) => (m.length ? s.split(/[,\s]+/).filter(Boolean).map(Number).sort((a, b) => a - b).join() === m.join() : /none/i.test(s)), show: () => `Counts: ${Object.entries(d.reduce((c, x) => ((c[x] = (c[x] || 0) + 1), c), {})).map(([k, v]) => `${k}: ${v}`).join(', ')}.` }; } },
+  rng: { name: 'Range and IQR', gen() { const d = gen(rint(7, 10), 0, 40); const [q1, , q3] = quartiles(d); return { text: `Find the interquartile range of ${d.join(', ')}.`, ans: fmt(q3 - q1, 2), check: K.chkNum(q3 - q1, 0.011), show: () => `Order: ${sorted(d).join(', ')}. Median ${median(d)}; Q1 = median of the lower half = ${q1}; Q3 = ${q3}. IQR = ${q3} − ${q1} = ${q3 - q1}. (Range = ${Math.max(...d) - Math.min(...d)}.)` }; } },
+  sd: { name: 'Variance and standard deviation', gen() { const m = rint(3, 8); const d = shuffle([m - 2, m - 1, m, m + 1, m + 2].map((x) => x + pick([0, 0, 1, -1]))); const v = variance(d); return { text: `Find the variance (divide by n) of ${d.join(', ')}.`, ans: fmt(v, 2), check: K.chkNum(v, 0.011), show: () => `Mean ${fmt(mean(d), 3)}. Squared differences: ${d.map((x) => fmt((x - mean(d)) ** 2, 3)).join(', ')}; their mean is ${fmt(v, 3)}. Standard deviation ≈ ${fmt(Math.sqrt(v), 3)}.` }; } },
+  need: { name: 'Score needed for a mean', gen() { const d = gen(4, 5, 10), t = rint(7, 9); const need = t * 5 - sum(d); return { text: `Quiz scores so far: ${d.join(', ')}. What score on the fifth quiz makes the mean exactly ${t}?`, ans: String(need), check: K.chkNum(need, 0.001), show: () => `Total needed: ${t} × 5 = ${t * 5}. Current total ${sum(d)}. Needed: ${need}${need > 10 ? ' (more than 10 is impossible on a 10-point quiz)' : ''}.` }; } },
+  shift: { name: 'Adding a constant', gen() { const k = rint(2, 9), m = rint(50, 80), sd = rint(3, 12); const which = pick(['mean', 'standard deviation']); const ans = which === 'mean' ? m + k : sd; return { text: `A data set has mean ${m} and standard deviation ${sd}. Every value is increased by ${k}. What is the new ${which}?`, ans: String(ans), check: K.chkNum(ans, 0.001), show: () => `Adding ${k} to every value moves the whole set ${k} to the right: the mean becomes ${m + k}, but the spread (distances from the mean) does not change, so the standard deviation stays ${sd}.` }; } },
+});
+
+/* ---------- 10.5 true/false practice ---------- */
+const TF = [['Every whole number is an integer.', 'T', 'W ⊂ Z.'], ['¾ is an integer.', 'F', '¾ is a fraction that is not an integer.'], ['Some real numbers are irrational.', 'T', 'For example √2 and π.'], ['All rational numbers are real.', 'T', 'Q ⊂ R.'], ['The real numbers are closed under subtraction.', 'T', 'Any difference of reals is real.'], ['The whole numbers are closed under subtraction.', 'F', '3 − 5 = −2 is not whole.'], ['The rational numbers are closed under division.', 'F', 'Division by 0 is undefined.'], ['The set of integers with 0 removed is closed under division.', 'F', '1 ÷ 2 = ½ is not an integer.'], ['The irrationals are closed under multiplication.', 'F', '√2 · √2 = 2.'], ['The whole numbers are a subset of the rational numbers.', 'T', 'n = n/1.'], ['The integers are a subset of the set of non-negative fractions.', 'F', '−3 is not a fraction.'], ['Every integer is a whole number.', 'F', '−1 is not whole.'], ['0 is a counting number.', 'F', 'Counting numbers start at 1.'], ['0 is the additive identity in the set of real numbers.', 'T', 'a + 0 = a.'], ['Every number in the set of integers has an additive inverse.', 'T', 'a + (−a) = 0.'], ['Every number in the set of integers has a multiplicative inverse.', 'F', 'The inverse of 2 is ½, not an integer; 0 has none.'], ['Addition, subtraction, multiplication and division are all commutative in the set of real numbers.', 'F', '5 − 3 ≠ 3 − 5.'], ['3/−4 = −3/4.', 'T', 'Both equal −0.75.'], ['There is only one correct representation for each rational number.', 'F', '½ = 2/4 = 0.5.'], ['Every rational number can be expressed as a terminating decimal.', 'F', '⅓ = 0.333…'], ['Some irrational numbers have repeating decimal representations.', 'F', 'Repeating decimals are rational.'], ['If a decimal terminates, it represents a rational number.', 'T', '0.25 = 25/100.'], ['All square roots are irrational numbers.', 'F', '√9 = 3.'], ['The number 0.01001000100001 is irrational.', 'F', 'It terminates (no “…”), so it is rational.'], ['When you add a rational number and an irrational number the result will never be a rational number.', 'T', 'Closure of Q under subtraction.'], ['When you add two irrational numbers the result will always be a real number.', 'T', 'R is closed under addition.'], ['The set of positive fractions is closed under division.', 'T', 'a/b ÷ c/d = ad/bc is a positive fraction.'], ['When you add a number and its additive inverse, the answer is always 1.', 'F', 'It is 0.'], ['Every real number has a multiplicative inverse.', 'F', '0 does not.'], ['The rational numbers are a subset of the integers.', 'F', 'It is the other way around.'], ['There is only one correct type of graph to use for any given set of data.', 'F', 'Several graphs may be appropriate.'], ['A line graph is useful for plotting data over a period of time to show trends.', 'T', ''], ['A line plot or dot plot is the same as a scatterplot.', 'F', 'A dot plot shows one variable; a scatterplot shows two.'], ['The regression line is the line that passes through all of the points in a scatterplot.', 'F', 'It fits the trend; usually it passes through few or none.'], ['In a scatterplot, points that are far away from the rest of the data represent outliers.', 'T', ''], ['In a box and whisker plot, the biggest box contains most of the data.', 'F', 'Each part holds about 25%; the box holds 50%.'], ['In a box and whisker plot, 25% of the data is represented by each “whisker”.', 'T', ''], ['The mean and the median of a given set of data will always be the same.', 'F', '{1, 2, 9}: mean 4, median 2.'], ['If the mean of one set of data is small, then the variance will also be small.', 'F', 'Spread is independent of center.'], ['If the mean of a set of data is 0 then the variance is also 0.', 'F', '{−5, 5} has mean 0 and variance 25.'], ['If the standard deviation of a set of data is 0, then there is no data.', 'F', 'It means all values are equal.'], ['If two sets of data have the same variance, then they have the same standard deviation.', 'T', 'SD = √variance.'], ['If two sets of data have the same median, then they have the same mean.', 'F', '{1, 2, 3} and {1, 2, 9}.'], ['If your test score is the 65th percentile that means you scored better than 65% of the test takers.', 'T', ''], ['Mean, median, and mode are examples of measures of central tendency.', 'T', ''], ['Quartiles are special examples of percentiles.', 'T', 'Q1 = 25th, Q3 = 75th percentile.'], ['The 50th percentile is always the same as the median.', 'T', ''], ['A set of data can only have one mode.', 'F', 'It can have several modes (or none).'], ['A circle graph or pie chart is useful for making direct visual comparisons over a period of time.', 'F', 'Use a line graph for change over time.'], ['The interquartile range is the difference between the upper and lower quartiles.', 'T', ''], ['The range of a set of data is found by subtracting the lowest data value from the highest data value.', 'T', ''], ['Cropping or compressing the vertical axis in a graph can lead to misrepresentation of the data.', 'T', ''], ['Statistics that give an indication of how the data are “spread out” are called measures of dispersion.', 'T', ''], ['The mode is an example of a measure of dispersion.', 'F', 'It is a measure of central tendency.'], ['If Janet’s SAT score was below 25% of the scores, then her score was in the 75th percentile.', 'T', 'She scored above 75% of the scores.'], ['Pictographs can be made misleading by displaying two dimensions when only one of the dimensions represents the data.', 'T', ''], ['If all of the data are increased by 3, the mean will increase by more than 3.', 'F', 'The mean increases by exactly 3.'], ['If all of the data are increased by 3, the standard deviation will increase by the square root of 3.', 'F', 'It does not change.']];
+K.quiz('w-tf', TF.map(([q, a, why]) => ({ q, opts: ['True', 'False'], ans: a === 'T' ? 'True' : 'False', sol: `<p><b>${a === 'T' ? 'True' : 'False'}.</b> ${why}</p>` })));
+
+/* ---------- 10.6 extra practice and the self-study quiz ---------- */
+const nchk = (v, t = 0.051) => K.chkNum(v, t);
+K.quiz('w-quiz', [
+  { topic: 'Mean as leveling', q: 'Sophia has 9 stickers, Danny 5 and Ellen 10. After sharing equally, how many does each have?', ans: '8', check: nchk(8, 0.001), sol: '<p>Leveling: move 1 from Sophia and 2 from Ellen to Danny: 8, 8, 8. Or combine all 24 and deal them into 3 stacks: 8 each. Mean = 24 ÷ 3 = 8.</p>' },
+  { topic: 'Mean', q: 'Annie’s quiz scores are 6, 8, 9 and 7. What does she need on the fifth quiz for a mean of 8?', ans: '10', check: nchk(10, 0.001), sol: '<p>For a mean of 8 over 5 quizzes the total must be 40. She has 6 + 8 + 9 + 7 = 30, so she needs 10.</p><p>Leveling view: the stacks are 2, 0, 1 above/below 8: −2 + 0 + 1 − 1 = −2, so the new stack must be 2 above 8.</p>' },
+  { topic: 'Mean', q: 'Give three different sets of 4 scores (out of 15) with mean 10. Type one set, separated by commas.', ans: '10, 10, 10, 10', check: (s) => { const d = s.split(/[,\s]+/).filter(Boolean).map(Number); return d.length === 4 && d.every((x) => x >= 0 && x <= 15) && sum(d) === 40; }, sol: '<p>Any four scores from 0 to 15 with total 40 work: 10, 10, 10, 10; 8, 12, 9, 11; 15, 15, 5, 5.</p>' },
+  { topic: 'Measures', q: 'For the Activity 10.2 quiz scores, the median is…', opts: ['5.5', '5', '6', '5.96'], ans: '5.5', sol: '<p>24 students; the 12th and 13th ordered scores are 5 and 6, so the median is 5.5, which is not a value in the data set. (Mean ≈ 5.96, mode 5.)</p>' },
+  { topic: 'Measures', q: 'Changing one data value always changes the…', opts: ['mean', 'median', 'mode', 'range'], ans: 'mean', sol: '<p>The mean uses every value through the total, so changing any value changes the total and the mean. The median, mode and range can stay the same if the change happens away from the middle, the most frequent value or the extremes.</p>' },
+  { topic: 'Dispersion', q: 'Compute the variance of {1, 3, 4, 7, 10} (divide by n).', ans: '10', check: nchk(10, 0.001), sol: '<p>Mean = 25 ÷ 5 = 5. Differences: −4, −2, −1, 2, 5. Squares: 16, 4, 1, 4, 25; sum 50.</p><p>Variance = 50 ÷ 5 = 10; standard deviation = √10 ≈ 3.16.</p>' },
+  { topic: 'Dispersion', q: 'Which set has the largest standard deviation?', opts: ['{0, 0, 1, 9, 10}', '{3, 3, 3, 5, 6}', '{4, 4, 4, 4, 4}'], ans: '{0, 0, 1, 9, 10}', sol: '<p>All three have mean 4. {4, 4, 4, 4, 4} has SD 0; {3, 3, 3, 5, 6} is close to 4; {0, 0, 1, 9, 10} is far from 4 on both sides, so its SD is largest.</p>' },
+  { topic: '10.6', q: 'A 30-point quiz: 15 (×3), 18, 19 (×5), 20 (×4), 25 (×3), 29, 30 (×2). How many students took it?', ans: '19', check: nchk(19, 0.001), sol: '<p>Add the frequencies: 3 + 1 + 5 + 4 + 3 + 1 + 2 = 19.</p>' },
+  { topic: '10.6', q: 'For the same data, find the median.', ans: '20', check: nchk(20, 0.001), sol: '<p>The 10th of 19 ordered scores. Cumulative counts: 15 → 3, 18 → 4, 19 → 9, 20 → 13. The 10th score is 20.</p>' },
+  { topic: '10.6', q: 'For the same data, find the mean (nearest whole number).', ans: '21', check: nchk(21, 0.5), sol: '<p>Total: 45 + 18 + 95 + 80 + 75 + 29 + 60 = 402. Mean = 402 ÷ 19 ≈ 21.2, about 21. Variance ≈ 22 (using 21), SD ≈ 4.7.</p>' },
+  { topic: 'Curving', q: 'The mean of a test is 65 and every score is raised 5 points. What happens to the standard deviation?', opts: ['It stays the same', 'It increases by 5', 'It increases by √5', 'It doubles'], ans: 'It stays the same', sol: '<p>The mean rises to 70: (total + 5n) ÷ n = mean + 5. The distances from the mean do not change, so the variance and standard deviation stay the same.</p>' },
+  { topic: 'Dispersion', q: 'The mean of 10 data points is 6 and the standard deviation is 0. What are the ten values?', ans: '6', ansHTML: 'all ten values are 6', check: (s) => /6/.test(s), sol: '<p>A standard deviation of 0 means no value differs from the mean, so all ten values are 6.</p>' },
+  { topic: 'Graphs', q: 'A bar graph’s vertical axis starts at 50 instead of 0. What is the effect?', opts: ['Differences look larger than they are', 'Differences look smaller', 'No effect', 'The mean changes'], ans: 'Differences look larger than they are', sol: '<p>Bar heights are no longer proportional to the values: 52 and 58 look like 2 and 8. Cropping the axis exaggerates differences.</p>' },
+]);
+})();
+
+K.route('mth212-ch10-page');
+</script>
+<!--cn:js--><script id="cn-js">
+(() => {
+  const NAV = {"prev": {"href": "Chapter9-Rational%20Numbers%2C%20Real%20Numbers%2C%20and%20Algebra.html", "label": "Chapter 9: Rational Numbers, Real Numbers, and Algebra"}, "next": {"href": "Chapter11-Probability.html", "label": "Chapter 11: Probability"}};
+  const host = document.getElementById('cn-pager'); if (!host) return;
+  const links = []; const seen = new Set();
+  document.querySelectorAll('.pnav a[href^="#"]').forEach((a) => {
+    const h = a.getAttribute('href'); if (h.length < 2 || seen.has(h)) return; seen.add(h);
+    const c = a.cloneNode(true); c.querySelectorAll('small').forEach((x) => x.remove());
+    links.push({ h, t: c.textContent.replace(/\s+/g, ' ').trim() });
+  });
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const card = (cls, href, small, label) => `<a class="${cls}" href="${href}"><small>${small}</small><b>${esc(label)}</b></a>`;
+  const draw = () => {
+    const cur = document.querySelector('.pnav a[aria-current="page"]');
+    let i = cur ? links.findIndex((l) => l.h === cur.getAttribute('href')) : links.findIndex((l) => l.h === location.hash);
+    if (i < 0) i = 0;
+    let out = '';
+    if (i > 0) out += card('prev', links[i - 1].h, '← Previous', links[i - 1].t);
+    else if (NAV.prev) out += card('prev', NAV.prev.href, '← Previous chapter', NAV.prev.label);
+    if (i < links.length - 1) out += card('next', links[i + 1].h, 'Next →', links[i + 1].t);
+    else if (NAV.next) out += card('next', NAV.next.href, 'Next chapter →', NAV.next.label);
+    host.innerHTML = out;
+  };
+  window.addEventListener('hashchange', () => setTimeout(draw, 0));
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"], .pnav a, button.go')) setTimeout(draw, 30); });
+  setTimeout(draw, 50);
+})();
+</script><!--/cn-->
+</body>
+</html>

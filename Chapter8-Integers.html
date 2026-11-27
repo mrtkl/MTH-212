@@ -1,0 +1,1244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MTH 212 Chapter 8: Integers | Oregon State University</title>
+<meta name="author" content="Dr. Murat Kol">
+<meta name="description" content="MTH 212 Foundations of Elementary Mathematics, Oregon State University. Chapter 8 teaching outline with virtual manipulatives.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Barlow+Semi+Condensed:wght@600;700;800&display=swap">
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>
+
+/* Layout: a two-tab lab. Each tab is a big Venn diagram with its tools beside it (stacked on phones). */
+:root {
+  --bg: #f3f4f8;
+  --panel: #ffffff;
+  --paper: #ffffff;
+  --fg: #1f2433;
+  --muted: #5d6478;
+  --line: #d3d7e2;
+  --ink: #1f2433;
+  --accent: #3949ab;
+  --accent-ink: #ffffff;
+  --good: #2e7d4f; --good-bg: #e2f3e8;
+  --warn: #b3401a; --warn-bg: #fbe8e0;
+  --pen1: #c8372d; --pen2: #2160a8; --pen3: #2e8540; --pen4: #8a3fb0;
+  --answer: #c58b00;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "Atkinson Hyperlegible Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12141b; --panel: #1b1e28; --paper: #1f2330; --fg: #e8eaf2; --muted: #a0a6b8; --line: #343a4c; --ink: #e8eaf2;
+    --accent: #8c9cff; --accent-ink: #10131c; --good: #7fd19a; --good-bg: #1b3324; --warn: #f29a78; --warn-bg: #3a2219;
+    --pen1: #ff7b6e; --pen2: #6aa8ff; --pen3: #6fd08a; --pen4: #c88cf0; --answer: #f2c14e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12141b; --panel: #1b1e28; --paper: #1f2330; --fg: #e8eaf2; --muted: #a0a6b8; --line: #343a4c; --ink: #e8eaf2;
+  --accent: #8c9cff; --accent-ink: #10131c; --good: #7fd19a; --good-bg: #1b3324; --warn: #f29a78; --warn-bg: #3a2219;
+  --pen1: #ff7b6e; --pen2: #6aa8ff; --pen3: #6fd08a; --pen4: #c88cf0; --answer: #f2c14e;
+  color-scheme: dark;
+}
+html, body { background: var(--bg); color: var(--fg); }
+body { font-family: var(--body); font-size: 15px; line-height: 1.45; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 20px 32px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 14px; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(1.6rem, 3.6vw, 2.3rem); letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.1rem; margin: 0; }
+.byline { margin: 4px 0 0; font-size: 0.9rem; color: var(--muted); }
+.byline strong { color: var(--fg); }
+.lede { margin: 2px 0 0; color: var(--muted); max-width: 72ch; }
+.credit { text-align: center; font-size: 0.85rem; color: var(--muted); margin: 6px 0 0; }
+.label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 7px 12px; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+select, input[type="text"] { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 7px 10px; min-width: 0; }
+
+.topbar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
+.seg button { border: 0; border-radius: 0; padding: 7px 14px; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.field { display: grid; gap: 4px; }
+
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.tabs [role="tab"] { border: 1px solid transparent; border-bottom: 0; border-radius: 10px 10px 0 0; padding: 9px 16px; background: transparent; color: var(--muted); font-weight: 700; margin-bottom: -1px; }
+.tabs [role="tab"][aria-selected="true"] { background: var(--panel); border-color: var(--line); color: var(--fg); }
+
+.lab { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .lab { grid-template-columns: 1fr; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.diagram { position: relative; width: 100%; touch-action: manipulation; }
+.diagram canvas { display: block; width: 100%; border-radius: 10px; cursor: pointer; }
+.chip-layer { position: absolute; inset: 0; pointer-events: none; }
+.chip-layer .chip { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; }
+
+.sets { display: grid; gap: 4px; font-family: var(--mono); font-size: 0.98rem; overflow-wrap: anywhere; }
+.sets div b { font-family: var(--body); }
+.tray { display: flex; flex-wrap: wrap; gap: 6px; min-height: 44px; padding: 8px; border: 2px dashed var(--line); border-radius: 12px; }
+.tray:empty::before { content: "All elements are on the diagram."; color: var(--muted); font-size: 0.9rem; }
+.chip { min-width: 32px; height: 32px; padding: 0 8px; border-radius: 999px; font-family: var(--mono); font-weight: 600; font-size: 0.95rem; background: var(--panel); border: 2px solid var(--ink); touch-action: none; user-select: none; line-height: 1; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.chip.ok { border-color: var(--good); box-shadow: 0 0 0 3px var(--good-bg); }
+.chip.bad { border-color: var(--warn); box-shadow: 0 0 0 3px var(--warn-bg); }
+.chip.dragging { position: fixed !important; transform: translate(-50%, -50%); z-index: 50; pointer-events: none; box-shadow: 0 6px 14px rgba(0,0,0,.25); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.note { font-size: 0.92rem; border-radius: 10px; padding: 8px 10px; }
+.note.good { background: var(--good-bg); color: var(--good); }
+.note.warn { background: var(--warn-bg); color: var(--warn); }
+.note:empty { display: none; }
+.help { font-size: 0.88rem; color: var(--muted); margin: 0; }
+
+.qs { display: grid; gap: 10px; }
+.q { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; }
+.q .expr { font-family: var(--mono); font-weight: 600; font-size: 1.05rem; }
+.q .row input { flex: 1 1 140px; font-family: var(--mono); }
+.q .fb { font-size: 0.9rem; }
+.q .fb.good { color: var(--good); } .q .fb.warn { color: var(--warn); }
+
+.target { font-family: var(--mono); font-size: 1.35rem; font-weight: 600; overflow-wrap: anywhere; }
+.tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; }
+.tool { display: flex; align-items: center; gap: 8px; text-align: left; padding: 6px 8px; }
+.tool svg { flex: none; border-radius: 4px; border: 1px solid var(--line); }
+.tool[aria-pressed="true"] { border: 2px solid var(--accent); padding: 5px 7px; font-weight: 700; }
+.regions { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.regions button { text-align: left; font-size: 0.85rem; padding: 6px 8px; }
+.regions button small { display: block; color: var(--muted); font-size: 0.75rem; }
+.symbols { display: flex; flex-wrap: wrap; gap: 4px; }
+.symbols button { font-family: var(--mono); min-width: 38px; padding: 5px 8px; }
+details summary { cursor: pointer; font-weight: 700; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ===== Chapter 2 outline shell ===== */
+:root { --hl: #f2b632; --pv: #6d4aa8; --good: #23633a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hl: #f2c14e; --pv: #c4a4f0; } }
+:root[data-theme="dark"] { --hl: #f2c14e; --pv: #c4a4f0; }
+.shell { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .shell { grid-template-columns: 1fr; } }
+.pnav { position: sticky; top: 12px; display: grid; gap: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
+@media (max-width: 860px) { .pnav { position: static; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } .pnav .nav-h { grid-column: 1 / -1; } }
+.pnav .nav-h { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; margin: 8px 6px 2px; }
+.pnav .nav-h:first-child { margin-top: 2px; }
+.pnav a { display: block; text-decoration: none; color: var(--fg); padding: 7px 10px; border-radius: 9px; line-height: 1.25; }
+.pnav a small { display: block; color: var(--muted); font-size: 0.76rem; }
+.pnav a:hover { background: var(--bg); }
+.pnav a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.pnav a[aria-current="page"] small { color: var(--accent-ink); opacity: .85; }
+.page { display: grid; gap: 16px; min-width: 0; }
+.page > h2 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 800; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 0.8rem; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 3px 10px; }
+.tag b { color: var(--accent); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.card > h3, .card h3 { font-family: var(--display); font-weight: 600; font-size: 1.12rem; margin: 0; }
+.card h4 { margin: 0; font-size: 1rem; }
+.card p { margin: 0; }
+.prose { max-width: 78ch; display: grid; gap: 10px; }
+.prose ul, .prose ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.defn { border-left: 4px solid var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--panel)); padding: 10px 12px; border-radius: 0 10px 10px 0; }
+.defn b:first-child { color: var(--accent); }
+.ex { border-left: 4px solid var(--pen3); background: color-mix(in srgb, var(--pen3) 7%, var(--panel)); padding: 10px 12px; border-radius: 0 10px 10px 0; }
+.mono { font-family: var(--mono); }
+.ov { text-decoration: overline; text-decoration-thickness: 1.5px; }
+.teach { border: 1px dashed var(--pv); border-radius: 12px; padding: 0; }
+.teach > summary { padding: 10px 12px; color: var(--pv); }
+.teach > div { padding: 0 14px 12px; display: grid; gap: 8px; }
+.teach ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 14px; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+.tbl { overflow-x: auto; }
+.tbl table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+.tbl th, .tbl td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
+.tbl th { background: var(--bg); font-size: 0.8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.tbl tr.here td { background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+.tbl a { color: var(--accent); }
+a { color: var(--accent); }
+
+/* Venn widget */
+.vbox { position: relative; width: 100%; max-width: 520px; }
+.vbox svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.vbox svg.clickable { cursor: pointer; }
+.vbox .vlayer { position: absolute; inset: 0; pointer-events: none; }
+.vbox .vlayer > * { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; }
+.vin { width: 3.4em; text-align: center; font-family: var(--mono); font-weight: 600; padding: 3px 2px !important; border-radius: 8px !important; border: 1.5px solid var(--line); background: var(--panel); font-size: 0.95rem; }
+.vin.given { border-color: var(--accent); }
+.vin.okv { border-color: var(--good); box-shadow: 0 0 0 2px var(--good-bg); }
+.vnum { font-family: var(--mono); font-weight: 700; font-size: 1.05rem; pointer-events: none !important; }
+.vstroke { fill: none; stroke: var(--ink); stroke-width: 2; }
+.vlabel { fill: var(--ink); font-family: var(--body); font-weight: 700; }
+.reg-hl { fill: var(--hl); fill-opacity: .45; }
+.reg-ans { fill: var(--answer); fill-opacity: .55; }
+
+/* Tool rows */
+.tools2 { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tools2 button[aria-pressed="true"] { border: 2px solid var(--accent); padding: 6px 11px; font-weight: 700; }
+.tools2 svg { vertical-align: middle; margin-right: 4px; border-radius: 3px; border: 1px solid var(--line); }
+.prob { display: grid; gap: 10px; }
+.prob-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.prob-num { font-family: var(--display); font-weight: 800; font-size: 1.25rem; color: var(--accent); }
+.prob-expr { font-family: var(--mono); font-size: 1.35rem; font-weight: 600; }
+.steps-out { display: grid; gap: 6px; }
+.steps-out ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.qline { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; }
+.qline .row input[type="text"] { flex: 1 1 120px; }
+.fb { font-size: 0.9rem; }
+.fb.good { color: var(--good); } .fb.warn { color: var(--warn); }
+.clues { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.clues li { display: flex; gap: 8px; align-items: baseline; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line); font-size: 0.93rem; }
+.clues li .st { flex: none; width: 1.4em; text-align: center; font-weight: 700; }
+.clues li.met { border-color: var(--good); background: var(--good-bg); color: var(--good); }
+.clues li.off .st { color: var(--warn); }
+.clues li .have { margin-left: auto; font-family: var(--mono); font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
+.clues li.met .have { color: var(--good); }
+.tok { min-width: 34px; height: 34px; padding: 0 10px; border-radius: 999px; font-family: var(--body); font-weight: 700; font-size: 0.9rem; background: var(--panel); border: 2px solid var(--ink); touch-action: none; user-select: none; line-height: 1; }
+.tok[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.tok.ok { border-color: var(--good); box-shadow: 0 0 0 3px var(--good-bg); }
+.tok.bad { border-color: var(--warn); box-shadow: 0 0 0 3px var(--warn-bg); }
+.tok.dragging { position: fixed !important; z-index: 60; pointer-events: none; transform: translate(-50%, -50%); }
+.tok.mono { font-family: var(--mono); }
+.ttray { display: flex; flex-wrap: wrap; gap: 6px; min-height: 46px; padding: 8px; border: 2px dashed var(--line); border-radius: 12px; }
+.ttray:empty::before { content: attr(data-empty); color: var(--muted); font-size: 0.9rem; align-self: center; }
+.pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.pick button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+.tf { display: grid; gap: 8px; }
+.tf .item { display: grid; gap: 6px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.tf .stmt { font-family: var(--mono); font-size: 1.05rem; }
+.match { display: grid; gap: 8px; }
+.match svg { width: 100%; height: auto; display: block; }
+.mtok { cursor: pointer; }
+.mtok circle { fill: var(--panel); stroke: var(--ink); stroke-width: 2; }
+.mtok.sel circle { fill: var(--accent); stroke: var(--accent); }
+.mtok.sel text { fill: var(--accent-ink); }
+.mtok.done circle { stroke: var(--good); stroke-width: 3; }
+.mtok text { fill: var(--ink); font-family: var(--mono); font-weight: 600; font-size: 15px; pointer-events: none; }
+.mtok:focus { outline: none; }
+.mtok:focus-visible circle { stroke: var(--accent); stroke-width: 4; }
+.mline { stroke: var(--pen2); stroke-width: 2.5; }
+.mleft circle { stroke: var(--warn); stroke-dasharray: 4 3; stroke-width: 3; }
+.subsets { display: flex; flex-wrap: wrap; gap: 6px; }
+.subsets span { font-family: var(--mono); border: 1px solid var(--line); border-radius: 8px; padding: 3px 8px; background: var(--bg); }
+.subsets span.proper { border-color: var(--accent); }
+.subsets span.cur { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.prod { border-collapse: collapse; }
+.prod th, .prod td { border: 1px solid var(--line); padding: 6px 9px; text-align: center; font-family: var(--mono); font-size: 0.88rem; }
+.prod th { background: var(--bg); font-family: var(--body); }
+.prod td.on { background: var(--accent); color: var(--accent-ink); }
+.big2 { font-family: var(--display); font-weight: 800; font-size: 1.5rem; }
+.dots { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-height: 34px; }
+.dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--ink); display: inline-grid; place-items: center; font-size: .7rem; font-weight: 700; }
+.dot.a { background: color-mix(in srgb, var(--pen1) 30%, var(--panel)); }
+.dot.b { background: color-mix(in srgb, var(--pen2) 30%, var(--panel)); }
+.dot.left { border-color: var(--warn); border-style: dashed; }
+.slider { display: grid; grid-template-columns: 9em 1fr 3ch; gap: 8px; align-items: center; }
+.slider input { width: 100%; accent-color: var(--accent); }
+.slider output { font-family: var(--mono); font-weight: 700; }
+.kbd-regions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.kbd-regions button { font-size: 0.8rem; padding: 4px 8px; }
+.lab-wrap { display: grid; gap: 14px; }
+.lab-wrap .topbar { margin-top: 2px; }
+@media print { .pnav, .teach > summary::marker { display: none; } .shell { grid-template-columns: 1fr; } }
+
+.page > h2:focus { outline: none; }
+.card, .page, .prob { grid-template-columns: minmax(0, 1fr); }
+
+.embed { min-height: 60px; border-radius: 12px; background: var(--bg); }
+.go { font-size: 0.85rem; padding: 3px 10px; border-radius: 999px; }
+.pilebox { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-end; min-height: 120px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.pone { display: inline-block; line-height: 0; }
+.pone.left { outline: 2px dashed var(--warn); outline-offset: 2px; border-radius: 3px; }
+.pgrp { display: inline-flex; gap: 2px; align-items: flex-end; padding: 4px; border: 2px dashed var(--accent); border-radius: 10px; line-height: 0; }
+.cncol { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-width: 2.2em; min-height: 2.2em; padding: 6px; border: 1.5px solid var(--line); border-radius: 10px; font-size: 1.5rem; line-height: 1.1; background: var(--paper); }
+.cnrow { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; margin-top: 8px; }
+.cnfig { margin: 0; display: grid; justify-items: center; gap: 6px; }
+.cnfig figcaption { font-size: .85rem; color: var(--muted); }
+.cnbtn { font-size: 1.15rem; padding: 4px 9px; }
+td.cn { font-size: 1.3rem; }
+.embed { min-height: 60px; border-radius: 12px; background: var(--bg); }
+.go { font-size: 0.85rem; padding: 3px 10px; border-radius: 999px; margin-left: 4px; }
+.quick { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.dgroups { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.dgroup { border: 1.5px solid var(--line); border-radius: 10px; padding: 6px 8px; display: grid; gap: 4px; max-width: 220px; }
+.dgroup.left { border-style: dashed; border-color: var(--warn); }
+.dgroup .dot { width: 18px; height: 18px; }
+.prod td.on { background: var(--accent); color: var(--accent-ink); }
+.stmt { font-family: var(--mono); }
+.go2 { font-size: 0.85rem; padding: 3px 10px; border-radius: 999px; }
+.ppath { margin: 6px 0 0; padding-left: 1.4em; display: grid; gap: 4px; }
+.ppath li { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+.ppath .why { font-size: 0.85rem; color: var(--pv); font-style: italic; }
+table.alg { border-collapse: collapse; font-family: var(--mono); font-size: 1.15rem; margin: 6px 0; }
+table.alg td { padding: 2px 6px; text-align: right; min-width: 1.2em; }
+table.alg tr.carry td { font-size: 0.8rem; color: var(--pen1); }
+table.alg tr.under td { border-bottom: 2px solid var(--ink); }
+table.alg tr.over td { border-top: 2px solid var(--ink); }
+table.alg s { color: var(--muted); }
+table.alg.inter td:nth-child(2) { text-align: left; font-family: var(--body); }
+table.alg.scaf td { text-align: left; padding: 3px 10px; }
+.muted { color: var(--muted); }
+.rects { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin-top: 8px; }
+.rect { margin: 0; display: grid; gap: 4px; justify-items: center; }
+.rect figcaption { font-family: var(--mono); font-size: .85rem; color: var(--muted); }
+.arr { display: grid; gap: 2px; }
+.arr span { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in srgb, var(--pen2) 55%, var(--panel)); border: 1px solid var(--ink); }
+.sieve { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; max-width: 460px; margin: 8px 0; }
+.sv { display: grid; place-items: center; font-family: var(--mono); font-size: .85rem; padding: 6px 0; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.sv.x { background: color-mix(in srgb, var(--c) 18%, var(--panel)); color: var(--muted); text-decoration: line-through; text-decoration-color: var(--c); text-decoration-thickness: 2px; }
+.sv.p { background: var(--good-bg); color: var(--good); font-weight: 700; border-color: var(--good); }
+.sv.one { color: var(--muted); border-style: dashed; }
+.ftree { font-family: var(--mono); overflow-x: auto; padding: 4px 0; }
+.tnode { display: inline-flex; flex-direction: column; align-items: center; margin: 0 4px; }
+.tval { padding: 2px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.tkids { display: flex; gap: 6px; align-items: flex-start; margin-top: 10px; position: relative; padding-top: 4px; border-top: 1.5px solid var(--muted); }
+.tleaf { display: inline-block; padding: 2px 8px; border: 2px solid var(--good); border-radius: 999px; color: var(--good); font-weight: 700; margin: 0 4px; }
+.pchip { fill: color-mix(in srgb, var(--answer) 35%, var(--panel)); stroke: var(--ink); stroke-width: 1.5; }
+.cupview { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
+.chipn { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--ink); font-family: var(--mono); font-weight: 700; background: var(--paper); }
+b.yes { color: var(--good); } b.no { color: var(--warn); }
+
+.fig{margin:4px 0;display:grid;gap:6px}
+.fig figcaption{font-size:.86rem;color:var(--muted);text-align:center}
+.figrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-items:end}
+.worked{border-left:4px solid var(--pen3);background:color-mix(in srgb,var(--pen3) 7%,var(--panel));padding:10px 12px;border-radius:0 10px 10px 0}
+.worked>div,.worked>.tbl{margin-top:6px}
+.worked .steps{font-family:var(--mono);font-size:.95rem;display:grid;grid-template-columns:auto 1fr;gap:2px 16px}
+.worked .steps span:nth-child(2n){color:var(--muted);font-family:var(--body);font-size:.85rem;align-self:center}
+.newtag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.02em;border-radius:999px;padding:1px 8px;margin-left:6px;background:color-mix(in srgb,var(--pen4) 16%,var(--panel));color:var(--pen4);vertical-align:middle}
+.ft-grid{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:2px;max-width:460px;font-family:var(--mono);font-size:.8rem}
+.ft-grid div{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:3px;background:var(--panel);min-width:0}
+.ft-grid .hd{background:color-mix(in srgb,var(--fg) 8%,var(--panel));font-weight:700}
+.ft-grid .sh{background:color-mix(in srgb,var(--fg) 14%,var(--panel));color:transparent}
+.ft-status{font-size:.95rem}
+.ft-status b{font-family:var(--mono)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.84rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line)}
+.cls-item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px}
+.cls-item p{margin:0}
+.cls-item .fb{font-size:.9rem}
+.cls-item .fb.bad{color:var(--warn)}
+.cls-item .fb.ok{color:var(--good)}
+.grid22{table-layout:fixed;width:100%}.grid22 th:first-child{width:22%}
+.scaffold{font-family:var(--mono);font-size:.95rem;line-height:1.35;display:inline-grid;grid-template-columns:auto auto;column-gap:14px}
+.scaffold .r{text-align:right}
+
+.cls-item{min-width:0}.cls-item label{flex-wrap:wrap;max-width:100%}.cls-item select{max-width:100%;min-width:0}
+.card .figrow{align-items:start}
+.fgrid td,.fgrid th{text-align:center;font-family:var(--mono)}
+
+/* ===== Oregon State University theme for the MTH 212 teaching outlines =====
+   Primary: Beaver Orange #D73F09 and Black. Secondary accents from the OSU palette:
+   Stratosphere #006A8E, Pine Stand #4A773C, Luminance #FFB500, High Tide #0D5257, Seafoam #B8DDE1. */
+:root {
+  --osu-orange: #D73F09; --osu-black: #000000; --osu-strat: #006A8E; --osu-pine: #4A773C; --osu-lum: #FFB500; --osu-tide: #0D5257;
+  --bg: #f6f4f1; --panel: #ffffff; --paper: #ffffff; --fg: #1b1b1b; --muted: #5a5753; --line: #ddd8d1; --ink: #1b1b1b;
+  --accent: #D73F09; --accent-ink: #ffffff; --accent-text: #A8370A;
+  --good: #2f6b2a; --good-bg: #e5f0df; --warn: #b3261e; --warn-bg: #fbe6e3;
+  --pen1: #D73F09; --pen2: #006A8E; --pen3: #4A773C; --pen4: #7a4f9a; --answer: #FFB500;
+  --hl: #FFB500; --pv: #0D5257;
+  --chip-red: #c62828; --chip-black: #1b1b1b;
+  --display: "Barlow Semi Condensed", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "Atkinson Hyperlegible Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111111; --panel: #1b1b1b; --paper: #202020; --fg: #f1eeea; --muted: #b0aaa3; --line: #3a3632; --ink: #f1eeea;
+    --accent: #ff6a2b; --accent-ink: #140800; --accent-text: #ff8a55;
+    --good: #8fd18a; --good-bg: #1d3320; --warn: #ff8f84; --warn-bg: #3d1f1c;
+    --pen1: #ff6a2b; --pen2: #4fb3d9; --pen3: #8cc97f; --pen4: #c59be6; --answer: #FFB500; --hl: #FFB500; --pv: #7fd0c8;
+    --chip-red: #ff6b6b; --chip-black: #e9e9e9;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111111; --panel: #1b1b1b; --paper: #202020; --fg: #f1eeea; --muted: #b0aaa3; --line: #3a3632; --ink: #f1eeea;
+  --accent: #ff6a2b; --accent-ink: #140800; --accent-text: #ff8a55;
+  --good: #8fd18a; --good-bg: #1d3320; --warn: #ff8f84; --warn-bg: #3d1f1c;
+  --pen1: #ff6a2b; --pen2: #4fb3d9; --pen3: #8cc97f; --pen4: #c59be6; --answer: #FFB500; --hl: #FFB500; --pv: #7fd0c8;
+  --chip-red: #ff6b6b; --chip-black: #e9e9e9;
+  color-scheme: dark;
+}
+a, .tbl a { color: var(--accent-text); }
+.tag b { color: var(--accent-text); }
+.defn b:first-child { color: var(--accent-text); }
+.prob-num { color: var(--accent-text); }
+h1, h2, .card h3, .page > h2 { font-family: var(--display); }
+.page > h2 { font-weight: 700; letter-spacing: .005em; }
+
+/* --- Brand bar --- */
+.osu-bar { background: #000; color: #fff; border-radius: 14px; overflow: hidden; display: grid; }
+.osu-bar .top { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; justify-content: space-between; padding: 12px 18px; }
+.osu-word { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+.osu-mark { width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--osu-orange); display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 1.05rem; color: #fff; letter-spacing: .02em; }
+.osu-name { display: grid; line-height: 1.05; }
+.osu-name b { font-family: var(--display); font-weight: 800; font-size: 1.15rem; letter-spacing: .09em; text-transform: uppercase; }
+.osu-name span { font-size: .8rem; color: #d9d4ce; letter-spacing: .03em; }
+.osu-course { text-align: right; font-size: .85rem; color: #e8e3dc; line-height: 1.25; }
+.osu-course b { color: var(--osu-lum); font-family: var(--display); font-size: 1.05rem; letter-spacing: .03em; }
+.osu-bar .stripe { height: 6px; background: var(--osu-orange); }
+.hero { display: grid; gap: 6px; padding: 18px 18px 16px; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 14px 14px; background: var(--panel); margin-top: -14px; padding-top: 28px; }
+.hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem, 3.8vw, 2.5rem); letter-spacing: .005em; }
+.hero .kicker { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: .82rem; color: var(--accent-text); }
+.hero .byline { margin: 0; }
+.hero .lede { margin: 0; }
+.osu-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: center; font-size: .83rem; color: var(--muted); border-top: 4px solid var(--osu-orange); padding-top: 10px; margin-top: 8px; }
+.osu-foot b { color: var(--fg); font-family: var(--display); letter-spacing: .06em; text-transform: uppercase; }
+@media (max-width: 640px) { .osu-course { text-align: left; } }
+
+/* --- Navigation and cards in OSU style --- */
+.pnav { border-top: 4px solid var(--osu-orange); }
+.pnav a[aria-current="page"] { background: var(--osu-black); color: #fff; box-shadow: inset 4px 0 0 var(--osu-orange); }
+:root[data-theme="dark"] .pnav a[aria-current="page"] { background: #2c2c2c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pnav a[aria-current="page"] { background: #2c2c2c; } }
+.pnav .nav-h { color: var(--accent-text); }
+.card > h3, .card h3 { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.wk { display: inline-block; font-family: var(--display); font-weight: 700; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; background: var(--osu-black); color: #fff; border-radius: 999px; padding: 2px 9px; }
+.wk.o { background: var(--osu-orange); }
+.manip-h { font-family: var(--display); font-weight: 700; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-text); }
+.teach { border-color: var(--pv); background: color-mix(in srgb, var(--pv) 5%, var(--panel)); }
+.teach > summary { color: var(--pv); }
+button.primary { background: var(--osu-orange); border-color: var(--osu-orange); color: #fff; }
+.seg button[aria-pressed="true"], .pick button[aria-pressed="true"] { background: var(--osu-black); color: #fff; border-color: var(--osu-black); box-shadow: inset 0 -3px 0 var(--osu-orange); }
+:root[data-theme="dark"] .seg button[aria-pressed="true"], :root[data-theme="dark"] .pick button[aria-pressed="true"] { background: #333; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .seg button[aria-pressed="true"], :root:not([data-theme="light"]) .pick button[aria-pressed="true"] { background: #333; } }
+.go { border-color: var(--osu-orange); color: var(--accent-text); font-weight: 700; background: color-mix(in srgb, var(--osu-orange) 6%, var(--panel)); }
+.go:hover { background: var(--osu-orange); color: #fff; }
+.tabs [role="tab"][aria-selected="true"] { box-shadow: inset 0 3px 0 var(--osu-orange); }
+.theme-t { margin-left: auto; font-size: .8rem; padding: 4px 10px; border-radius: 999px; background: #1f1f1f; color: #fff; border-color: #444; }
+
+/* --- Stacked fractions --- */
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .82em; line-height: 1.05; margin: 0 .08em; }
+.fr > b { font-weight: inherit; display: block; padding: 0 .12em; }
+.fr > b:first-child { border-bottom: 1.4px solid currentColor; }
+.mx { white-space: nowrap; }
+
+/* --- Widgets shared by all chapters --- */
+.wbox { display: grid; gap: 10px; min-width: 0; }
+.wbox svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.wbox .ctrl { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.wbox .ctrl label { display: inline-flex; gap: 6px; align-items: center; font-size: .92rem; }
+.wbox input[type="text"], .wbox input[type="number"] { width: 6.5em; font-family: var(--mono); border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 6px 8px; }
+.wbox input[type="number"] { width: 5em; }
+.wbox input[type="range"] { accent-color: var(--osu-orange); }
+.out { font-size: .95rem; border-radius: 10px; padding: 9px 12px; background: var(--bg); border: 1px solid var(--line); display: block; }
+.out > * + * { margin-top: 5px; }
+.out:empty { display: none; }
+.out .big { font-family: var(--mono); font-weight: 700; font-size: 1.15rem; }
+.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.steps li.now { font-weight: 700; }
+.steps li.later { color: var(--muted); }
+.stage { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); padding: 8px; min-width: 0; overflow-x: auto; }
+.legend2 { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .84rem; color: var(--muted); }
+.legend2 i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 5px; vertical-align: -2px; border: 1px solid var(--ink); }
+.reveal-a { border-left: 4px solid var(--osu-lum); background: color-mix(in srgb, var(--osu-lum) 10%, var(--panel)); padding: 8px 12px; border-radius: 0 10px 10px 0; }
+.ans-btn { font-size: .82rem; padding: 3px 10px; border-radius: 999px; }
+.qlist { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; }
+.qlist > li > .go { margin-left: 6px; }
+.flash { animation: flash 1.2s ease-out; }
+@keyframes flash { from { box-shadow: 0 0 0 4px var(--osu-orange); } to { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .flash { animation: none; } }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; font-size: .93rem; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; font-family: var(--mono); font-weight: 700; }
+.chipc { cursor: pointer; }
+.sel-ring { stroke: var(--osu-orange) !important; stroke-width: 3.5 !important; }
+.pill { display: inline-block; font-size: .78rem; border-radius: 999px; padding: 1px 8px; border: 1px solid var(--line); background: var(--bg); }
+.pill.ok { border-color: var(--good); color: var(--good); background: var(--good-bg); }
+.pill.no { border-color: var(--warn); color: var(--warn); background: var(--warn-bg); }
+.calrow td:first-child { white-space: nowrap; font-weight: 700; }
+.ext { font-size: .85rem; }
+.ext a { font-weight: 700; }
+@media print { .osu-bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .go, .theme-t { display: none; } }
+
+/* --- Self-study quiz --- */
+.quizlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.qz { border-left: 5px solid var(--osu-orange); }
+.qz-h { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.qz-st { margin-left: auto; }
+.quiz-top { position: sticky; top: 8px; z-index: 5; border-top: 4px solid var(--osu-orange); }
+.reveal-a .tbl { margin-top: 6px; }
+
+</style>
+<!--cn:css--><style id="cn-css">
+.cnav { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px 12px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: .88rem; }
+.cnav a { text-decoration: none; color: var(--fg); }
+.cnav .cn-side { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.cnav .cn-side.r { justify-content: flex-end; text-align: right; }
+.cnav .cn-side a { display: inline-flex; gap: 6px; align-items: center; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); max-width: 100%; }
+.cnav .cn-side a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cnav .cn-side a:hover, .cnav .cn-pills a:hover { border-color: var(--osu-orange, #D73F09); color: var(--accent-text); }
+.cnav .cn-pills { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+.cnav .cn-pills a { min-width: 30px; height: 30px; padding: 0 8px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--line); font-family: var(--display); font-weight: 700; }
+.cnav .cn-pills a.home { padding: 0 12px; }
+.cnav .cn-pills a[aria-current="page"] { background: #000; color: #fff; border-color: #000; box-shadow: inset 0 -3px 0 var(--osu-orange, #D73F09); }
+.cn-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
+.cn-pager a { display: grid; gap: 2px; text-decoration: none; color: var(--fg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--panel); }
+.cn-pager a:hover { border-color: var(--osu-orange, #D73F09); }
+.cn-pager a.next { text-align: right; grid-column: 2; }
+.cn-pager small { font-family: var(--display); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .72rem; color: var(--accent-text); }
+.cn-pager b { font-weight: 700; }
+@media (max-width: 720px) { .cnav { grid-template-columns: 1fr 1fr; } .cnav .cn-pills { grid-column: 1 / -1; order: -1; } .cn-pager { grid-template-columns: 1fr; } .cn-pager a.next { grid-column: 1; } }
+</style><!--/cn-->
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="osu-bar">
+      <div class="top">
+        <div class="osu-word"><span class="osu-mark" aria-hidden="true">212</span><span class="osu-name"><b>Oregon State University</b><span>College of Science · Department of Mathematics</span></span></div>
+        <div class="osu-course"><b>MTH 212</b> · Foundations of Elementary Mathematics<br><button type="button" class="theme-t" id="themeT">Dark mode</button></div>
+      </div>
+      <div class="stripe"></div>
+    </div>
+    <div class="hero">
+      <div class="kicker">Chapter 8 · Teaching outline with virtual manipulatives</div>
+      <h1>Chapter 8: Integers</h1>
+      <p class="byline">By <strong>Dr. Murat Kol</strong> · Department of Mathematics, Oregon State University</p>
+      <p class="lede">A teaching outline for Chapter 8 (addition and subtraction; multiplication, division, and order). Chapter notes, the MTH 212 activities in a suggested order, built-in virtual manipulatives, and a practice lab.</p>
+    </div>
+  </header>
+<!--cn:bar--><nav class="cnav" aria-label="Course chapters"><div class="cn-side"><a href="Chapter7-Decimals%2C%20Ratio%2C%20Proportion%2C%20and%20Percent.html" title="Chapter 7: Decimals, Ratio, Proportion, and Percent">←<span>Chapter 7: Decimals, Ratio, Proportion, and Percent</span></a></div><div class="cn-pills"><a class="home" href="index.html">⌂ All chapters</a><a href="Chapter6-Fractions.html" title="Chapter 6: Fractions">6</a><a href="Chapter7-Decimals%2C%20Ratio%2C%20Proportion%2C%20and%20Percent.html" title="Chapter 7: Decimals, Ratio, Proportion, and Percent">7</a><a href="Chapter8-Integers.html" title="Chapter 8: Integers" aria-current="page">8</a><a href="Chapter9-Rational%20Numbers%2C%20Real%20Numbers%2C%20and%20Algebra.html" title="Chapter 9: Rational Numbers, Real Numbers, and Algebra">9</a><a href="Chapter10-Statistics.html" title="Chapter 10: Statistics">10</a><a href="Chapter11-Probability.html" title="Chapter 11: Probability">11</a><a href="MTH212-Final-Exam-Review.html" title="Final Exam Review">★</a></div><div class="cn-side r"><a href="Chapter9-Rational%20Numbers%2C%20Real%20Numbers%2C%20and%20Algebra.html" title="Chapter 9: Rational Numbers, Real Numbers, and Algebra"><span>Chapter 9: Rational Numbers, Real Numbers, and Algebra</span>→</a></div></nav><!--/cn-->
+
+  <div class="shell">
+    <nav class="pnav" aria-label="Pages">
+      <div class="nav-h">Start here</div>
+      <a href="#overview" data-page="overview">Chapter 8 overview<small>Sequence, big idea, tools</small></a>
+      <div class="nav-h">Chapter notes</div>
+      <a href="#n1" data-page="n1">Notes (1) Introducing Integers</a>
+      <a href="#n2" data-page="n2">Notes (2) Multiplying and Ordering</a>
+      <a href="#n3" data-page="n3">Notes (3) Dividing Integers</a>
+      <div class="nav-h">Activities</div>
+      <a href="#a81" data-page="a81">8.1 Integer Subtraction</a>
+      <a href="#a82" data-page="a82">8.2 Set Model for Multiplication</a>
+      <a href="#a84" data-page="a84">8.4 Set Model for Division</a>
+      <a href="#a83" data-page="a83">8.3 Integer Discussion</a>
+      <div class="nav-h">Practice for self-study</div>
+      <a href="#quiz" data-page="quiz">Chapter 8 Self-Study Quiz<small>Questions with detailed solutions</small></a>
+      <a href="#practice" data-page="practice">Chapter 8 Practice Lab<small>New problems every time</small></a>
+    </nav>
+    <main id="main">
+
+<section class="page" id="pg-overview" aria-labelledby="h-overview">
+  <h2 id="h-overview">Chapter 8 overview</h2>
+  <div class="meta"><span class="tag"><b>Chapter</b> 8</span><span class="tag"><b>Topics</b> Addition and Subtraction · Multiplication, Division, and Order</span></div>
+  <div class="card prose">
+    <p><b>Big idea.</b> The integers extend the whole numbers with their opposites so that subtraction always has an answer. Two models carry the whole chapter: the <b>set model</b> (black chips = +1, red chips = −1, and a red–black pair is a <i>zero pair</i>) and the <b>measurement model</b> (directed distance on a number line). Every sign rule (“subtracting a negative is adding,” “a negative times a negative is positive”) can be acted out with chips.</p>
+    <p><b>Why it matters for teachers.</b> Memorized sign rules are fragile. Children who can explain <i>why</i> 5 − (−2) = 7 with zero pairs can rebuild the rules when they forget them. Use precise words: say “red chips” and “black chips,” never “negative chips”; say “a negative number of groups,” not “negative groups.”</p>
+    <p><b>How to use this file.</b> Orange buttons open the chip workspace already set up; step through each model with “Next step.” For self-study, use the <a href="#quiz">Self-Study Quiz</a> and the <a href="#practice">Practice Lab</a>.</p>
+  </div>
+  <div class="card">
+    <h3>Suggested sequence for Chapter 8</h3>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">Step</th><th scope="col">Activities and discussions</th><th scope="col">In this file</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Activity 8.1 Modeling Integer Subtraction · Activity 8.2 Modeling Integer Multiplication</td><td><a href="#n1">Notes (1)</a> · <a href="#a81">8.1</a> · <a href="#n2">Notes (2)</a> · <a href="#a82">8.2</a></td></tr>
+        <tr><td>2</td><td>Activity 8.4 Integer Division</td><td><a href="#n3">Notes (3)</a> · <a href="#a84">8.4</a></td></tr>
+        <tr><td>3</td><td>Activity 8.3 Integer Discussion · (Activities 9.1 and 9.4 begin)</td><td><a href="#a83">8.3</a></td></tr>
+        <tr><td>4</td><td>Perusall discussion: Introducing Integers with Floats and Anchors</td><td><a href="#n1">Notes (1): floats and anchors</a></td></tr>
+        <tr><td>5</td><td>Canvas discussion: Integers: Chips, Zero Pairs, and Why the Rules Work</td><td><a href="#n1">Notes (1)</a> · <a href="#n2">Notes (2)</a></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="card">
+    <h3>Virtual manipulatives in this file</h3>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Where</th></tr></thead>
+      <tbody>
+        <tr><td>Red and black chips</td><td>Step-by-step set models for addition; subtraction by take-away, adding the opposite and missing addend; multiplication (put in / take out groups); division by measurement, sharing and missing factor. Explains when an approach can not work.</td><td>All pages</td></tr>
+        <tr><td>Integer number line</td><td>Directed arrows for addition, subtraction (two ways), multiplication as jumps, and opposites.</td><td><a href="#n1">Notes (1)</a> · <a href="#n2">Notes (2)</a></td></tr>
+        <tr><td>Floats and anchors</td><td>A basket raised by floats (+1) and lowered by anchors (−1), the model in Perusall discussion 3.</td><td><a href="#n1">Notes (1)</a></td></tr>
+        <tr><td>Multiplication patterns</td><td>Continue a pattern of products past zero to see why the sign rules must be true.</td><td><a href="#n2">Notes (2)</a></td></tr>
+      </tbody>
+    </table></div>
+    <p class="ext">Also explore: <a href="https://phet.colorado.edu/en/simulations/number-line-integers" target="_blank" rel="noopener">PhET Number Line: Integers</a> · <a href="https://phet.colorado.edu/en/simulations/number-line-operations" target="_blank" rel="noopener">PhET Number Line: Operations</a> · <a href="http://nlvm.usu.edu/en/nav/frames_asid_161_g_1_t_1.html" target="_blank" rel="noopener">NLVM color chips: addition</a> · <a href="http://nlvm.usu.edu/en/nav/frames_asid_162_g_1_t_1.html" target="_blank" rel="noopener">NLVM color chips: subtraction</a></p>
+  </div>
+</section>
+
+<section class="page" id="pg-n1" hidden aria-labelledby="h-n1">
+  <h2 id="h-n1">Chapter 8 Notes (1): Introducing Integers</h2>
+  <div class="meta"><span class="tag"><b>Topic</b> Addition and Subtraction</span><span class="tag"><b>Leads to</b> Activity 8.1</span></div>
+  <div class="card prose">
+    <div class="defn"><b>Integers.</b> Z = {…, −4, −3, −2, −1, 0, 1, 2, 3, 4, …}: the negative integers, 0 (neither positive nor negative) and the positive integers. The non-negative integers are 0 and the positive integers (the whole numbers).</div>
+    <p><b>Three words for “−”:</b> <i>minus</i> (the operation of subtraction: 7 − 3), <i>negative</i> (part of the name of a number: −3), and <i>opposite</i> (−x is the opposite of x, which may be positive: −(−3) = 3).</p>
+    <p><b>Models.</b> (1) <b>Integer number line</b>, a measurement model: think “directed distance.” <b>Definition:</b> the opposite of x, written −x, is the number the same distance from 0 in the opposite direction. (2) <b>Red and black chips</b>, a set model: black = +1, red = −1, and one of each is a zero pair.</p>
+    <h3>Addition</h3>
+    <p>Example −5 + 3: on the number line, start at 0, move 5 left, then 3 right: −2. With chips, put in 5 red and 3 black, remove 3 zero pairs: 2 red. <b>New property:</b> the <b>additive inverse property</b>: for every integer a there is a unique integer −a with a + (−a) = 0.</p>
+  </div>
+  <div class="card"><h3>Red and black chips <span class="wk o">manipulative</span></h3><div id="w-ch1"></div>
+    <div class="row"><button type="button" class="go" data-w="w-ch1" data-set='{"op":"add","a":-5,"b":3}'>−5 + 3</button><button type="button" class="go" data-w="w-ch1" data-set='{"op":"sub","ap":"take","a":-3,"b":-8}'>−3 − (−8) take away</button><button type="button" class="go" data-w="w-ch1" data-set='{"op":"sub","ap":"opp","a":-3,"b":5}'>−3 − 5 add the opposite</button><button type="button" class="go" data-w="w-ch1" data-set='{"op":"sub","ap":"miss","a":-6,"b":9}'>−6 − 9 missing addend</button></div></div>
+  <div class="card prose">
+    <h3>Subtraction: three conceptual approaches</h3>
+    <ul>
+      <li><b>Take-away.</b> −3 − (−8): show −3 with 3 red chips; put in 5 zero pairs so 8 red chips can be taken away; 5 black remain: 5. The number line is not helpful for children when taking away a negative; use the set model.</li>
+      <li><b>Adding the opposite.</b> <i>Definition:</i> a − b = a + (−b). Example: −3 − 5 = −3 + (−5) = −8.</li>
+      <li><b>Missing addend.</b> a − b = c if and only if a = b + c. Example: (−6) − 9 = c iff −6 = 9 + c; the missing addend is −15.</li>
+    </ul>
+    <p><b>Important question:</b> is the set of integers closed under subtraction? Yes: every difference of integers is an integer.</p>
+  </div>
+  <div class="card"><h3>Integer number line <span class="wk o">manipulative</span></h3><div id="w-il"></div>
+    <div class="row"><button type="button" class="go" data-w="w-il" data-set='{"mode":"add","a":-5,"b":3}'>−5 + 3</button><button type="button" class="go" data-w="w-il" data-set='{"mode":"sub","a":-3,"b":5}'>−3 − 5</button><button type="button" class="go" data-w="w-il" data-set='{"mode":"miss","a":-6,"b":9}'>−6 − 9 (from 9 to −6)</button><button type="button" class="go" data-w="w-il" data-set='{"mode":"opp","a":-4,"b":0}'>opposite of −4</button></div></div>
+  <div class="card"><h3>Floats and anchors (Perusall discussion 3) <span class="wk o">manipulative</span></h3><p class="help">A basket held up by floats (+1 each) and pulled down by anchors (−1 each). Try: put in 3 anchors, then take out 2 anchors. What subtraction did you model?</p><div id="w-fl"></div></div>
+  <details class="teach"><summary>Teaching notes: Notes (1)</summary><div><ul><li>Floats and anchors make “taking out a negative” concrete: removing an anchor raises the basket, the same as adding a float. Connect it to zero pairs: a float and an anchor together leave the height unchanged.</li></ul></div></details>
+</section>
+
+<section class="page" id="pg-n2" hidden aria-labelledby="h-n2">
+  <h2 id="h-n2">Chapter 8 Notes (2): Multiplying and Ordering Integers</h2>
+  <div class="meta"><span class="tag"><b>Topic</b> Multiplication, Division, and Order</span><span class="tag"><b>Leads to</b> Activity 8.2</span></div>
+  <div class="card prose">
+    <h3>Multiplication with the set model</h3>
+    <ul>
+      <li><b>3 × 2:</b> start with nothing on the table and put in 3 groups of 2 black chips: 6.</li>
+      <li><b>3 × (−2):</b> put in 3 groups of 2 red chips: −6.</li>
+      <li><b>(−3) × 2:</b> interpret −3 as <i>take out</i> 3 groups. There is nothing to take, so represent 0 with 6 zero pairs, take out 3 groups of 2 black chips: −6 remains.</li>
+      <li><b>(−3) × (−2):</b> take out 3 groups of 2 red chips from 6 zero pairs: 6 remains.</li>
+    </ul>
+    <p><b>Measurement model:</b> 3 × (−2) is three jumps of −2 from 0, landing on −6.</p>
+  </div>
+  <div class="card"><h3>Chips: multiplication <span class="wk o">manipulative</span></h3><div id="w-ch2"></div>
+    <div class="row"><button type="button" class="go" data-w="w-ch2" data-set='{"op":"mul","a":3,"b":2}'>3 × 2</button><button type="button" class="go" data-w="w-ch2" data-set='{"op":"mul","a":3,"b":-2}'>3 × (−2)</button><button type="button" class="go" data-w="w-ch2" data-set='{"op":"mul","a":-3,"b":2}'>(−3) × 2</button><button type="button" class="go" data-w="w-ch2" data-set='{"op":"mul","a":-3,"b":-2}'>(−3) × (−2)</button></div></div>
+  <div class="card"><h3>Why the sign rules must be true <span class="wk o">manipulative</span></h3><div id="w-pat"></div></div>
+  <div class="card prose">
+    <h3>Two important properties</h3>
+    <div class="defn"><b>Multiplicative cancellation property.</b> If ab = ac and a ≠ 0, then b = c.</div>
+    <div class="defn"><b>Zero divisors property.</b> ab = 0 if and only if a = 0 or b = 0.</div>
+    <h3>Ordering integers</h3>
+    <p>a &lt; b if and only if a is to the left of b on the number line; equivalently, there is a positive integer p with a + p = b (b − a is positive). Ordering properties for whole numbers (transitive, adding c, multiplying by a positive c) still hold.</p>
+    <div class="defn"><b>New property: less than and multiplication by a negative.</b> If a &lt; b and c &lt; 0, then ac &gt; bc. Example: 2 &lt; 5, but 2(−3) = −6 &gt; −15 = 5(−3).</div>
+  </div>
+  <div class="card"><h3>Number line: multiplication <span class="wk o">manipulative</span></h3><div id="w-il2"></div><div class="row"><button type="button" class="go" data-w="w-il2" data-set='{"mode":"mul","a":3,"b":-2}'>3 × (−2)</button><button type="button" class="go" data-w="w-il2" data-set='{"mode":"mul","a":-3,"b":-2}'>(−3) × (−2)</button></div></div>
+  <div class="card"><h3>Check yourself: order</h3><div id="w-ord"></div></div>
+</section>
+
+<section class="page" id="pg-n3" hidden aria-labelledby="h-n3">
+  <h2 id="h-n3">Chapter 8 Notes (3): Dividing Integers</h2>
+  <div class="meta"><span class="tag"><b>Topic</b> Multiplication, Division, and Order</span><span class="tag"><b>Leads to</b> Activity 8.4</span></div>
+  <div class="card prose">
+    <p><b>Approaches</b> are ways of thinking about a problem; <b>models</b> are ways of showing the work. The three approaches to division from the whole numbers still apply:</p>
+    <ul>
+      <li><b>Measurement:</b> the dividend is what we start with; the divisor tells what goes in each group; the quotient is the number of groups. Example: −12 ÷ (−3): make groups of 3 red chips from 12 red chips: 4 groups.</li>
+      <li><b>Sharing (partitive):</b> the dividend is what we start with; the divisor tells how many groups; the quotient is what is in each group. Example: −12 ÷ 3: share 12 red chips into 3 groups: each holds −4.</li>
+      <li><b>Missing factor:</b> a ÷ b = c if and only if b × c = a. Used when neither of the others works (you will explore it in Activity 8.4).</li>
+    </ul>
+    <p>In the measurement and sharing approaches we model a <i>division</i> process; in the missing-factor approach we model a <i>multiplication</i>. Use the missing factor only when the other two approaches do not work.</p>
+  </div>
+  <div class="card"><h3>Chips: division <span class="wk o">manipulative</span></h3><div id="w-ch3"></div>
+    <div class="row"><button type="button" class="go" data-w="w-ch3" data-set='{"op":"div","ap":"meas","a":-12,"b":-3}'>−12 ÷ (−3) measurement</button><button type="button" class="go" data-w="w-ch3" data-set='{"op":"div","ap":"share","a":-12,"b":3}'>−12 ÷ 3 sharing</button><button type="button" class="go" data-w="w-ch3" data-set='{"op":"div","ap":"miss","a":12,"b":-3}'>12 ÷ (−3) missing factor</button></div></div>
+</section>
+
+<section class="page" id="pg-a81" hidden aria-labelledby="h-a81">
+  <h2 id="h-a81">Activity 8.1: Integer Subtraction</h2>
+  <div class="meta"><span class="tag"><b>Notes</b> Notes (1)</span><span class="tag"><b>Manipulative</b> red and black chips</span></div>
+  <div class="card prose">
+    <p><b>Part 1: Take-away (no comparison).</b> Model with chips before computing mentally; record diagrams and a short explanation.</p>
+    <ol class="qlist">
+      <li>−6 − (−2) <button type="button" class="go" data-w="w-ch81" data-set='{"op":"sub","ap":"take","a":-6,"b":-2}'>Model</button></li>
+      <li>a. 5 − 8 <button type="button" class="go" data-w="w-ch81" data-set='{"op":"sub","ap":"take","a":5,"b":8}'>Model</button> &nbsp; b. −3 − 5 <button type="button" class="go" data-w="w-ch81" data-set='{"op":"sub","ap":"take","a":-3,"b":5}'>Model</button> &nbsp; <i>Check point.</i> &nbsp; c. −4 − (−2) <button type="button" class="go" data-w="w-ch81" data-set='{"op":"sub","ap":"take","a":-4,"b":-2}'>Model</button> &nbsp; d. 5 − (−2) <button type="button" class="go" data-w="w-ch81" data-set='{"op":"sub","ap":"take","a":5,"b":-2}'>Model</button></li>
+    </ol>
+    <p><b>Part 2: Adding the opposite.</b> In 5 − (−2) you put in 2 zero pairs and took away 2 red chips, ending with 7 black: the same as adding 2 black chips. Definition: a − b = a + (−b).</p>
+    <ol class="qlist" type="a">
+      <li>−5 − 4 = −5 + ___ = ___ <button type="button" class="go" data-w="w-ch81" data-set='{"op":"sub","ap":"opp","a":-5,"b":4}'>Model</button></li>
+      <li>3 − (−2) = 3 + ___ = ___ <button type="button" class="go" data-w="w-ch81" data-set='{"op":"sub","ap":"opp","a":3,"b":-2}'>Model</button></li>
+      <li>−4 − (−2) = −4 + ___ = ___ <button type="button" class="go" data-w="w-ch81" data-set='{"op":"sub","ap":"opp","a":-4,"b":-2}'>Model</button></li>
+    </ol>
+    <p><b>Part 3: Missing addend.</b> a − b = c if and only if a = b + c.</p>
+    <ol class="qlist" type="a">
+      <li>2 − 6 = ___ if and only if ___ <button type="button" class="go" data-w="w-ch81" data-set='{"op":"sub","ap":"miss","a":2,"b":6}'>Model</button></li>
+      <li>3 − (−2) = ___ if and only if ___ <button type="button" class="go" data-w="w-ch81" data-set='{"op":"sub","ap":"miss","a":3,"b":-2}'>Model</button></li>
+      <li>−5 − (−3) = ___ if and only if ___ <button type="button" class="go" data-w="w-ch81" data-set='{"op":"sub","ap":"miss","a":-5,"b":-3}'>Model</button></li>
+    </ol>
+  </div>
+  <div class="card"><h3>Red and black chips <span class="wk o">manipulative</span></h3><div id="w-ch81"></div></div>
+  <details class="teach"><summary>Answers: Activity 8.1</summary><div><ul>
+    <li>Part 1: −4; 5 − 8 = −3 (put in 3 zero pairs); −3 − 5 = −8 (put in 5 zero pairs); −4 − (−2) = −2; 5 − (−2) = 7 (put in 2 zero pairs).</li>
+    <li>Part 2: −5 + (−4) = −9; 3 + 2 = 5; −4 + 2 = −2. Part 3: 2 − 6 = −4 iff 2 = 6 + (−4); 3 − (−2) = 5 iff 3 = −2 + 5; −5 − (−3) = −2 iff −5 = −3 + (−2).</li>
+    <li>Have work checked at each check point. Students must model before computing mentally; mental answers interfere with understanding the model.</li>
+  </ul></div></details>
+</section>
+
+<section class="page" id="pg-a82" hidden aria-labelledby="h-a82">
+  <h2 id="h-a82">Activity 8.2: A Set Model for Integer Multiplication</h2>
+  <div class="meta"><span class="tag"><b>Notes</b> Notes (2)</span><span class="tag"><b>Manipulative</b> red and black chips</span></div>
+  <div class="card prose">
+    <p>For each product: write a verbal interpretation (for 3 × (−2): “Put in 3 groups of 2 red chips”), model it with chips, then record drawings and an explanation.</p>
+    <ol class="qlist">
+      <li>4 × 3 <button type="button" class="go" data-w="w-ch82" data-set='{"op":"mul","a":4,"b":3}'>Model</button></li>
+      <li>5 × (−2) <button type="button" class="go" data-w="w-ch82" data-set='{"op":"mul","a":5,"b":-2}'>Model</button></li>
+      <li>(−3) × 4 <button type="button" class="go" data-w="w-ch82" data-set='{"op":"mul","a":-3,"b":4}'>Model</button></li>
+      <li>2 × (−4) <button type="button" class="go" data-w="w-ch82" data-set='{"op":"mul","a":2,"b":-4}'>Model</button></li>
+      <li>(−2) × 8 <button type="button" class="go" data-w="w-ch82" data-set='{"op":"mul","a":-2,"b":8}'>Model</button></li>
+      <li>(−2) × (−5) <button type="button" class="go" data-w="w-ch82" data-set='{"op":"mul","a":-2,"b":-5}'>Model</button></li>
+    </ol>
+  </div>
+  <div class="card"><h3>Red and black chips <span class="wk o">manipulative</span></h3><div id="w-ch82"></div></div>
+  <details class="teach"><summary>Teaching notes and answers: Activity 8.2</summary><div><ul>
+    <li>Before the activity, work through Notes (2) with chips: 3 × 2, then 3 × (−2) (“put in 3 groups of 2 red”), then (−3) × 2. Students will say “that’s the same as 2 × (−3).” Agree, but ask for a model that extends to two negative factors: interpret −3 as “take away 3 groups.” Ask: can we show 0 on the table other than with no chips? (Zero pairs.)</li>
+    <li>Answers: 12; −10 (put in 5 groups of 2 red); −12 (take out 3 groups of 4 black from 12 zero pairs); −8; −16 (take out 2 groups of 8 black from 16 zero pairs); 10 (take out 2 groups of 5 red from 10 zero pairs).</li>
+  </ul></div></details>
+</section>
+
+<section class="page" id="pg-a84" hidden aria-labelledby="h-a84">
+  <h2 id="h-a84">Activity 8.4: A Set Model for Integer Division</h2>
+  <div class="meta"><span class="tag"><b>Notes</b> Notes (3)</span><span class="tag"><b>Manipulative</b> red and black chips</span></div>
+  <div class="card prose">
+    <p><b>Part 1.</b> Set out the dividend, decide whether to use measurement or sharing, write a sentence describing what you will do, then find the quotient.</p>
+    <ol class="qlist">
+      <li>−8 ÷ (−2) <button type="button" class="go" data-w="w-ch84" data-set='{"op":"div","ap":"meas","a":-8,"b":-2}'>Measurement</button> <button type="button" class="go" data-w="w-ch84" data-set='{"op":"div","ap":"share","a":-8,"b":-2}'>Try sharing</button></li>
+      <li>−10 ÷ 5 <button type="button" class="go" data-w="w-ch84" data-set='{"op":"div","ap":"share","a":-10,"b":5}'>Sharing</button> <button type="button" class="go" data-w="w-ch84" data-set='{"op":"div","ap":"meas","a":-10,"b":5}'>Try measurement</button></li>
+      <li>−12 ÷ 6 <button type="button" class="go" data-w="w-ch84" data-set='{"op":"div","ap":"share","a":-12,"b":6}'>Sharing</button></li>
+      <li>−12 ÷ (−4) <button type="button" class="go" data-w="w-ch84" data-set='{"op":"div","ap":"meas","a":-12,"b":-4}'>Measurement</button></li>
+      <li>Why is it impossible to use sharing for #1 and #4?</li>
+      <li>Why is it impossible to use measurement for #2 and #3?</li>
+    </ol>
+    <p><b>Part 2: The missing-factor approach.</b> Consider 10 ÷ (−5).</p>
+    <ol class="qlist">
+      <li>Explain why 10 ÷ (−5) can not be modeled with measurement. <button type="button" class="go" data-w="w-ch84" data-set='{"op":"div","ap":"meas","a":10,"b":-5}'>Try it</button></li>
+      <li>Explain why it can not be modeled with sharing. <button type="button" class="go" data-w="w-ch84" data-set='{"op":"div","ap":"share","a":10,"b":-5}'>Try it</button></li>
+      <li>10 ÷ (−5) = ☐ iff (−5) × ☐ = 10. a. Start with a set representing 0 from which 5 groups can be taken out leaving 10 black chips. b. What is in each group? c. So 10 ÷ (−5) = ___. <button type="button" class="go" data-w="w-ch84" data-set='{"op":"div","ap":"miss","a":10,"b":-5}'>Missing factor</button></li>
+      <li>Find: a. 8 ÷ (−2) <button type="button" class="go" data-w="w-ch84" data-set='{"op":"div","ap":"miss","a":8,"b":-2}'>Model</button> b. (−12) ÷ (−4) <button type="button" class="go" data-w="w-ch84" data-set='{"op":"div","ap":"miss","a":-12,"b":-4}'>Model</button> c. 6 ÷ (−2) <button type="button" class="go" data-w="w-ch84" data-set='{"op":"div","ap":"miss","a":6,"b":-2}'>Model</button></li>
+      <li>One problem in #4 could have been done with measurement or sharing. Which one, which approach? Redo it. <button type="button" class="go" data-w="w-ch84" data-set='{"op":"div","ap":"meas","a":-12,"b":-4}'>Redo</button></li>
+    </ol>
+  </div>
+  <div class="card"><h3>Red and black chips <span class="wk o">manipulative</span></h3><div id="w-ch84"></div></div>
+  <details class="teach"><summary>Teaching notes and answers: Activity 8.4</summary><div><ul>
+    <li>Before the activity, complete Notes (3): model the measurement and sharing examples; review rewriting division as a missing factor, but do not model it yet.</li>
+    <li>Vocabulary: do not say “cannot have negative groups” (too vague). Say “I cannot have a negative number of groups” or “I cannot make groups of red chips when I only have black chips.” Say “red chips/black chips,” not “negative/positive chips.”</li>
+    <li>Part 1: 4; −2; −2; 3. #5: sharing would need −2 (or −4) groups. #6: measurement would need groups of 5 (or 6) black chips, but there are only red chips.</li>
+    <li>Part 2: #1 groups of 5 red chips from black chips; #2 −5 groups; #3 start with 10 zero pairs, take out 5 groups of 2 red chips, leaving 10 black: −2. #4 −4, 3, −3. #5 (−12) ÷ (−4) by measurement: 3 groups of 4 red.</li>
+  </ul></div></details>
+</section>
+
+<section class="page" id="pg-a83" hidden aria-labelledby="h-a83">
+  <h2 id="h-a83">Activity 8.3: Integer Discussion</h2>
+  <div class="meta"><span class="tag"><b>Notes</b> Notes (1)–(3)</span></div>
+  <div class="card prose">
+    <ol class="qlist">
+      <li>Is there a largest whole number? integer? negative integer? positive integer? If yes, what is it? <button type="button" class="ans-btn" data-reveal="s831">Show answer</button><div class="reveal-a" id="s831" hidden>Only the negative integers have a largest element: −1. For any whole number, integer or positive integer n, n + 1 is larger.</div></li>
+      <li>Is there a smallest whole number? integer? negative integer? positive integer? <button type="button" class="ans-btn" data-reveal="s832">Show answer</button><div class="reveal-a" id="s832" hidden>Smallest whole number: 0. Smallest positive integer: 1. There is no smallest integer or negative integer: for any n, n − 1 is smaller.</div></li>
+      <li>The answer to (−x)(−y)(−z) is given as −xyz. A student asks, “How do you know the answer is negative if you don’t know what x, y and z are?” How do you respond? <button type="button" class="ans-btn" data-reveal="s833">Show answer</button><div class="reveal-a" id="s833" hidden>The “−” in −xyz means “the opposite of,” not “negative.” (−x)(−y)(−z) = (−1)(−1)(−1)xyz = −(xyz). It is a negative number only when xyz is positive; for x = −2, y = 1, z = 1 it equals 2.</div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="page" id="pg-quiz" hidden aria-labelledby="h-quiz">
+  <h2 id="h-quiz">Chapter 8 Self-Study Quiz</h2>
+  <p class="lede">Practice for self-study. Answer, check, then open the detailed solution. Type negative numbers with a minus sign, such as -8.</p>
+  <div id="w-quiz"></div>
+</section>
+
+<section class="page" id="pg-practice" hidden aria-labelledby="h-practice">
+  <h2 id="h-practice">Chapter 8 Practice Lab</h2>
+  <p class="lede">New problems every time, each with the chip or number line reasoning.</p>
+  <div id="w-practice"></div>
+</section>
+    <!--cn:pager--><nav class="cn-pager" id="cn-pager" aria-label="Previous and next"></nav><!--/cn-->
+</main>
+  </div>
+
+  <footer class="osu-foot"><span><b>Oregon State University</b> · Department of Mathematics · MTH 212 Foundations of Elementary Mathematics</span><span>Chapter 8 Teaching Outline · © 2026 Dr. Murat Kol</span></footer>
+</div>
+<script>
+/* MTH 212 teaching outlines: shared library (routing, fractions, quizzes, practice lab, SVG helpers). */
+const K = (() => {
+  const $ = (id) => document.getElementById(id);
+  const rand = (k) => Math.floor(Math.random() * k);
+  const rint = (a, b) => a + rand(b - a + 1);
+  const pick = (a) => a[rand(a.length)];
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
+  const lcm = (a, b) => Math.abs(a * b) / gcd(a, b);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const round = (x, d = 2) => { const p = 10 ** d; return Math.round((x + Number.EPSILON) * p) / p; };
+  const fmt = (x, d = 2) => { const r = round(x, d); return r.toLocaleString('en-US', { maximumFractionDigits: d }); };
+  function el(tag, attrs, html) { const e = document.createElement(tag); if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
+  const NS = 'http://www.w3.org/2000/svg';
+  const VARPROPS = { fill: 1, stroke: 1, 'font-family': 1, 'stop-color': 1 };
+  function S(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag); let st = '';
+    if (attrs) for (const k in attrs) {
+      const v = attrs[k];
+      if (k === 'text') e.textContent = v;
+      else if (VARPROPS[k] && String(v).includes('var(')) st += `${k}:${v};`;
+      else e.setAttribute(k, v);
+    }
+    if (st) e.setAttribute('style', st + (e.getAttribute('style') || ''));
+    if (parent) parent.appendChild(e); return e;
+  }
+  function svg(w, h, label) { const s = S('svg', { viewBox: `0 0 ${w} ${h}`, role: 'img', 'aria-label': label || 'diagram' }); return s; }
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, reduceMotion ? 0 : ms));
+
+  /* ---------- fractions (exact rational arithmetic) ---------- */
+  function F(n, d = 1) { if (d === 0) throw new Error('zero denominator'); if (d < 0) { n = -n; d = -d; } const g = gcd(n, d); return { n: n / g, d: d / g }; }
+  const add = (a, b) => F(a.n * b.d + b.n * a.d, a.d * b.d);
+  const sub = (a, b) => F(a.n * b.d - b.n * a.d, a.d * b.d);
+  const mul = (a, b) => F(a.n * b.n, a.d * b.d);
+  const div = (a, b) => F(a.n * b.d, a.d * b.n);
+  const val = (a) => a.n / a.d;
+  const eq = (a, b) => a.n * b.d === b.n * a.d;
+  /* parse "3/4", "2 1/3", "-1 1/2", "5", "0.25" */
+  function parse(s) {
+    s = String(s).trim().replace(/−/g, '-').replace(/\s+/g, ' ');
+    let m;
+    if ((m = s.match(/^(-?)(\d+) (\d+)\/(\d+)$/))) { const w = +m[2], n = +m[3], d = +m[4]; if (!d) return null; const f = F(w * d + n, d); return m[1] ? F(-f.n, f.d) : f; }
+    if ((m = s.match(/^(-?\d+)\/(-?\d+)$/))) { if (+m[2] === 0) return null; return F(+m[1], +m[2]); }
+    if ((m = s.match(/^-?\d+$/))) return F(+s, 1);
+    if ((m = s.match(/^(-?)(\d*)\.(\d+)$/))) { const d = 10 ** m[3].length; const f = F(+(m[2] || 0) * d + +m[3], d); return m[1] ? F(-f.n, f.d) : f; }
+    return null;
+  }
+  function html(f, mixed = true) {
+    if (f.d === 1) return `${f.n < 0 ? '−' : ''}${Math.abs(f.n)}`;
+    const neg = f.n < 0, n = Math.abs(f.n);
+    if (mixed && n > f.d) { const w = Math.floor(n / f.d), r = n % f.d; return `<span class="mx">${neg ? '−' : ''}${w}<span class="fr"><b>${r}</b><b>${f.d}</b></span></span>`; }
+    return `${neg ? '−' : ''}<span class="fr"><b>${n}</b><b>${f.d}</b></span>`;
+  }
+  const fr = (n, d) => `<span class="fr"><b>${n}</b><b>${d}</b></span>`;
+  function txt(f, mixed = true) {
+    if (f.d === 1) return String(f.n);
+    const neg = f.n < 0, n = Math.abs(f.n);
+    if (mixed && n > f.d) return `${neg ? '-' : ''}${Math.floor(n / f.d)} ${n % f.d}/${f.d}`;
+    return `${neg ? '-' : ''}${n}/${f.d}`;
+  }
+
+  /* ---------- instance registry: activity buttons set up tools ---------- */
+  const inst = {};
+  function reg(id, api) { inst[id] = api; return api; }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-w]'); if (!b) return;
+    const id = b.dataset.w, api = inst[id]; if (!api) return;
+    let args = {}; try { args = JSON.parse(b.dataset.set || '{}'); } catch (err) {}
+    if (api.set) api.set(args);
+    const host = $(id); if (!host) return;
+    const box = host.closest('.card') || host;
+    box.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash');
+  });
+  /* reveal-answer buttons: <button class="ans-btn" data-reveal="id"> */
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-reveal]'); if (!b) return;
+    const t = $(b.dataset.reveal); if (!t) return;
+    t.hidden = !t.hidden; b.setAttribute('aria-expanded', String(!t.hidden));
+    b.textContent = t.hidden ? (b.dataset.show || 'Show answer') : (b.dataset.hide || 'Hide answer');
+  });
+
+  /* ---------- segmented control ---------- */
+  function seg(host, opts, cur, onchange) {
+    host.classList.add('seg'); host.setAttribute('role', 'group'); host.innerHTML = '';
+    opts.forEach(([v, label]) => { const b = el('button', { type: 'button', 'data-v': v, 'aria-pressed': String(v === cur) }, label); host.appendChild(b); });
+    host.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; set(b.dataset.v); onchange(b.dataset.v); };
+    function set(v) { host.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.v === v))); }
+    return { set };
+  }
+
+  /* ---------- tabs inside a widget ---------- */
+  function tabs(host, list, onchange) {
+    const bar = el('div', { class: 'tabs', role: 'tablist' });
+    list.forEach(([v, label], i) => bar.appendChild(el('button', { type: 'button', role: 'tab', 'data-v': v, 'aria-selected': String(i === 0) }, label)));
+    host.prepend(bar);
+    bar.onclick = (e) => { const b = e.target.closest('[role=tab]'); if (b) { set(b.dataset.v); onchange(b.dataset.v); } };
+    function set(v) { bar.querySelectorAll('[role=tab]').forEach((x) => x.setAttribute('aria-selected', String(x.dataset.v === v))); }
+    return { set };
+  }
+
+  /* ---------- classifier (choose from select boxes, then check) ---------- */
+  function classifier(id, items, fields) {
+    const host = $(id); if (!host) return; host.innerHTML = ''; host.classList.add('tf');
+    items.forEach((it, i) => {
+      const box = el('div', { class: 'cls-item' });
+      box.appendChild(el('p', null, `<b>${i + 1}.</b> ${it.q}`));
+      const row = el('div', { class: 'row' });
+      const sels = fields.map((f) => {
+        const lab = el('label', { style: 'display:flex;gap:6px;align-items:center;font-size:.9rem' });
+        if (f.name) lab.appendChild(document.createTextNode(f.name));
+        const sel = el('select'); sel.appendChild(el('option', { value: '' }, 'choose'));
+        f.opts.forEach((o) => sel.appendChild(el('option', { value: o }, o)));
+        lab.appendChild(sel); row.appendChild(lab); return sel;
+      });
+      const btn = el('button', { type: 'button', class: 'go' }, 'Check'); row.appendChild(btn);
+      const fb = el('p', { class: 'fb', 'aria-live': 'polite' });
+      box.appendChild(row); box.appendChild(fb);
+      btn.onclick = () => {
+        if (sels.some((s) => !s.value)) { fb.className = 'fb warn'; fb.textContent = 'Choose an answer for each box first.'; return; }
+        const ok = sels.every((s, j) => s.value === it.a[j]);
+        fb.className = 'fb ' + (ok ? 'good' : 'warn'); fb.innerHTML = (ok ? 'Correct. ' : 'Not quite. ') + it.why;
+      };
+      sels.forEach((s) => { s.onchange = () => { fb.textContent = ''; }; });
+      host.appendChild(box);
+    });
+  }
+
+  /* ---------- practice lab: generators return {text, ans, check?(s), opts?, show()} ---------- */
+  function practice(id, topics) {
+    const host = $(id); if (!host) return;
+    host.innerHTML = `<div class="card"><div class="row"><label for="${id}-t" class="label">Topic</label><select id="${id}-t"><option value="mix">Mix of all topics</option>${Object.entries(topics).map(([k, t]) => `<option value="${k}">${t.name}</option>`).join('')}</select><button type="button" class="primary" id="${id}-n">New problem</button><span class="pill" id="${id}-sc">0 correct out of 0</span></div>
+      <div class="prob"><div id="${id}-q" class="prose" style="font-size:1.05rem"></div><div id="${id}-a"></div><p class="fb" id="${id}-fb" aria-live="polite"></p><div id="${id}-x" class="out"></div></div></div>`;
+    let Q = null, n = 0, ok = 0;
+    const T = $(id + '-t');
+    function make() {
+      let t = T.value; if (t === 'mix') t = pick(Object.keys(topics));
+      Q = topics[t].gen(); Q.done = false;
+      $(id + '-q').innerHTML = `<div>${Q.text}</div>`; $(id + '-fb').textContent = ''; $(id + '-x').innerHTML = '';
+      $(id + '-a').innerHTML = Q.opts
+        ? `<div class="pick" role="group" aria-label="Answer choices">${Q.opts.map((o) => `<button type="button" data-o="${esc(o)}">${o}</button>`).join('')}</div>`
+        : `<form class="row" id="${id}-f"><label for="${id}-in">Answer</label><input type="text" id="${id}-in" class="mono" style="width:12em" autocomplete="off"><button type="submit" class="primary">Check</button><button type="button" data-showsol="1">Show the solution</button></form>`;
+    }
+    function fin(r) {
+      if (!Q.done) { n++; if (r) ok++; Q.done = true; }
+      $(id + '-sc').textContent = `${ok} correct out of ${n}`;
+      const fb = $(id + '-fb'); fb.className = 'fb ' + (r ? 'good' : 'warn');
+      fb.innerHTML = r ? 'Correct!' : `The answer is <b>${Q.ansHTML || Q.ans}</b>.`;
+      $(id + '-x').innerHTML = Q.show ? Q.show() : '';
+    }
+    $(id + '-a').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-o]'); if (b) { $(id + '-a').querySelectorAll('[data-o]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); fin(b.dataset.o === String(Q.ans)); }
+      if (e.target.closest('[data-showsol]')) fin(false);
+    });
+    $(id + '-a').addEventListener('submit', (e) => { e.preventDefault(); const s = $(id + '-in').value.trim(); if (!s) return; fin(Q.check ? Q.check(s) : s.replace(/\s+/g, '') === String(Q.ans).replace(/\s+/g, '')); });
+    $(id + '-n').onclick = make; T.onchange = make; make();
+  }
+  /* ---------- self-study quiz: fixed questions with detailed solutions ----------
+     item: {q, opts?:[...], ans (string; for opts the exact option text), check?(s)->bool, sol (HTML), topic?} */
+  function quiz(id, items) {
+    const host = $(id); if (!host) return;
+    const done = new Array(items.length).fill(null);
+    host.innerHTML = `<div class="card quiz-top"><div class="row"><span class="pill" id="${id}-sc">Score: 0 / ${items.length}</span><span class="help" id="${id}-pr">0 of ${items.length} answered</span><button type="button" id="${id}-all">Show all solutions</button><button type="button" id="${id}-rs">Reset quiz</button></div></div><ol class="quizlist" id="${id}-l"></ol>`;
+    const list = $(id + '-l');
+    items.forEach((it, i) => {
+      const li = el('li', { class: 'card qz' });
+      const inp = it.opts
+        ? `<div class="pick" role="group" aria-label="Answer choices for question ${i + 1}">${it.opts.map((o) => `<button type="button" data-o="${esc(o)}">${o}</button>`).join('')}</div>`
+        : `<form class="row" data-f="${i}"><label class="sr" for="${id}-i${i}">Your answer</label><input type="text" id="${id}-i${i}" class="mono" style="width:13em" autocomplete="off" placeholder="your answer"><button type="submit" class="primary">Check</button></form>`;
+      li.innerHTML = `<div class="qz-h"><span class="prob-num">Q${i + 1}</span>${it.topic ? `<span class="pill">${it.topic}</span>` : ''}<span class="qz-st" id="${id}-s${i}"></span></div><div class="prose"><div>${it.q}</div></div>${inp}<p class="fb" id="${id}-fb${i}" aria-live="polite"></p><div><button type="button" class="ans-btn" data-reveal="${id}-sol${i}" data-show="Show detailed solution" data-hide="Hide solution" aria-expanded="false">Show detailed solution</button></div><div class="reveal-a prose" id="${id}-sol${i}" hidden><div><b>Answer:</b> ${it.ansHTML || it.ans}</div>${it.sol}</div>`;
+      list.appendChild(li);
+      const fin = (ok) => {
+        if (done[i] === null) done[i] = ok;
+        const fb = $(`${id}-fb${i}`); fb.className = 'fb ' + (ok ? 'good' : 'warn');
+        fb.innerHTML = ok ? 'Correct! Read the solution to compare your reasoning.' : 'Not quite. Try again, or open the detailed solution.';
+        $(`${id}-s${i}`).innerHTML = done[i] ? '<span class="pill ok">✓ first try</span>' : '<span class="pill no">review</span>';
+        const n = done.filter((x) => x !== null).length, c = done.filter((x) => x).length;
+        $(id + '-sc').textContent = `Score: ${c} / ${items.length}`; $(id + '-pr').textContent = `${n} of ${items.length} answered` + (n === items.length ? ' · finished!' : '');
+      };
+      li.addEventListener('click', (e) => { const b = e.target.closest('[data-o]'); if (!b) return; li.querySelectorAll('[data-o]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); fin(b.dataset.o === it.ans); });
+      li.addEventListener('submit', (e) => { e.preventDefault(); const s = $(`${id}-i${i}`).value.trim(); if (!s) return; fin(it.check ? it.check(s) : s.replace(/\s+/g, '').toLowerCase() === String(it.ans).replace(/\s+/g, '').toLowerCase()); });
+    });
+    $(id + '-all').onclick = () => { const show = list.querySelector('.reveal-a[hidden]') !== null; list.querySelectorAll('.reveal-a').forEach((x) => { x.hidden = !show; }); list.querySelectorAll('[data-reveal]').forEach((b) => { b.textContent = show ? 'Hide solution' : 'Show detailed solution'; }); $(id + '-all').textContent = show ? 'Hide all solutions' : 'Show all solutions'; };
+    $(id + '-rs').onclick = () => quiz(id, items);
+  }
+
+  /* answer checkers */
+  const chkFrac = (target) => (s) => { const f = parse(s.replace(/,/g, '')); return !!f && eq(f, target); };
+  const chkNum = (target, tol = 0.011) => (s) => { const x = parseFloat(s.replace(/[$,%\s]/g, '')); return isFinite(x) && Math.abs(x - target) <= tol; };
+
+  /* ---------- page routing ---------- */
+  function route(key) {
+    const pages = [...document.querySelectorAll('section.page')].map((s) => s.id.slice(3));
+    const shown = {};
+    function go(focus) {
+      let id = location.hash.slice(1); if (!pages.includes(id)) id = 'overview';
+      pages.forEach((p) => { $('pg-' + p).hidden = p !== id; });
+      document.querySelectorAll('.pnav a').forEach((a) => { if (a.dataset.page === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      if (!shown[id]) { shown[id] = true; document.dispatchEvent(new CustomEvent('pageshown', { detail: id })); }
+      Object.values(inst).forEach((x) => x.redraw && x.redraw());
+      try { localStorage.setItem(key, id); } catch (e) {}
+      if (focus) { const h = $('h-' + id); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); window.scrollTo({ top: Math.max(0, $('main').offsetTop - 12) }); }
+    }
+    window.addEventListener('hashchange', () => go(true));
+    if (!location.hash) { try { const s = localStorage.getItem(key); if (s && pages.includes(s)) history.replaceState(null, '', '#' + s); } catch (e) {} }
+    go(false);
+    /* theme toggle */
+    const tt = $('themeT');
+    if (tt) {
+      const cur = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      try { const s = localStorage.getItem('mth212-theme'); if (s) document.documentElement.dataset.theme = s; } catch (e) {}
+      const lab = () => { tt.textContent = cur() === 'dark' ? 'Light mode' : 'Dark mode'; };
+      lab();
+      tt.onclick = () => { const t = cur() === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('mth212-theme', t); } catch (e) {} lab(); };
+    }
+  }
+
+  /* ---------- small SVG helpers ---------- */
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  function text(p, x, y, s, attrs = {}) { return S('text', Object.assign({ x, y, 'text-anchor': 'middle', 'font-size': 14, fill: 'var(--ink)', 'font-family': 'var(--body)', text: s }, attrs), p); }
+  /* stacked fraction inside SVG */
+  function svgFrac(p, x, y, f, size = 13, color = 'var(--ink)') {
+    if (f.d === 1) return text(p, x, y + size * 0.35, String(f.n), { 'font-size': size + 2, fill: color, 'font-weight': 700 });
+    const g = S('g', null, p); const neg = f.n < 0; let n = Math.abs(f.n), w = 0;
+    if (n > f.d) { w = Math.floor(n / f.d); n = n % f.d; }
+    let cx = x;
+    if (w) { text(g, x - size * 0.55, y + size * 0.4, (neg ? '−' : '') + w, { 'font-size': size + 2, fill: color, 'font-weight': 700 }); cx = x + size * 0.35; }
+    else if (neg) text(g, x - size * 0.8, y + size * 0.4, '−', { 'font-size': size + 2, fill: color, 'font-weight': 700 });
+    text(g, cx, y - 2, String(n), { 'font-size': size, fill: color, 'font-weight': 700 });
+    S('line', { x1: cx - size * 0.6, x2: cx + size * 0.6, y1: y + 1, y2: y + 1, stroke: color, 'stroke-width': 1.4 }, g);
+    text(g, cx, y + size + 1, String(f.d), { 'font-size': size, fill: color, 'font-weight': 700 });
+    return g;
+  }
+
+  return { $, el, S, svg, rand, rint, pick, shuffle, gcd, lcm, esc, round, fmt, sleep, reduceMotion,
+    F, add, sub, mul, div, val, eq, parse, html, fr, txt, reg, inst, seg, tabs, classifier, practice, quiz, chkFrac, chkNum, route, css, text, svgFrac };
+})();
+
+</script>
+<script>
+/* ===== Chapter 8: Integers — virtual manipulatives ===== */
+(() => {
+const { $, el, S, svg, rint, pick, reg, seg, text, fmt } = K;
+const neg = (n) => (n < 0 ? `(−${-n})` : `${n}`);
+const sgn = (n) => (n < 0 ? `−${-n}` : `${n}`);
+const col = (n) => (n < 0 ? 'red' : 'black');
+
+/* ---------- chip renderer: groups = [{b, r, xb, xr, box, label}] ---------- */
+function drawChips(groups) {
+  const sv = svg(720, 600, 'Red and black chips'); let x = 12, y = 14, rowH = 0; const R = 13, G = 30;
+  groups.forEach((g) => {
+    const n = g.b + g.r; const per = g.box ? Math.max(1, Math.min(n, n > 10 ? 5 : n)) : 10;
+    const cols = Math.min(per, Math.max(1, n)), rows = Math.max(1, Math.ceil(n / per));
+    const w = cols * G + (g.box ? 16 : 0), h = rows * G + (g.box ? 26 : 0);
+    if (x + w > 708) { x = 12; y += rowH + 14; rowH = 0; }
+    if (g.box) { S('rect', { x, y, width: w, height: h, rx: 10, fill: 'none', stroke: 'var(--osu-orange)', 'stroke-width': 2, 'stroke-dasharray': g.out ? '6 4' : '' }, sv); if (g.label) text(sv, x + w / 2, y + h - 7, g.label, { 'font-size': 11, fill: 'var(--accent-text)', 'font-weight': 700 }); }
+    const ox = x + (g.box ? 8 : 0), oy = y + (g.box ? 4 : 0);
+    for (let i = 0; i < n; i++) {
+      const isB = i < g.b; const cx = ox + (i % per) * G + G / 2, cy = oy + Math.floor(i / per) * G + G / 2;
+      S('circle', { cx, cy, r: R, fill: isB ? 'var(--chip-black)' : 'var(--chip-red)', stroke: 'var(--ink)', 'stroke-width': 1.2 }, sv);
+      text(sv, cx, cy + 5, isB ? '+' : '−', { 'font-size': 15, fill: isB ? 'var(--panel)' : '#fff', 'font-weight': 700 });
+      const crossed = isB ? i >= g.b - g.xb : i - g.b >= g.r - g.xr;
+      if (crossed) { S('line', { x1: cx - 14, y1: cy - 14, x2: cx + 14, y2: cy + 14, stroke: 'var(--osu-orange)', 'stroke-width': 3 }, sv); S('line', { x1: cx + 14, y1: cy - 14, x2: cx - 14, y2: cy + 14, stroke: 'var(--osu-orange)', 'stroke-width': 3 }, sv); }
+    }
+    if (!n) text(sv, x + 40, y + 20, g.label || '(empty: value 0)', { 'font-size': 12, fill: 'var(--muted)' });
+    x += Math.max(w, n ? 0 : 120) + 16; rowH = Math.max(rowH, h);
+  });
+  sv.setAttribute('viewBox', `0 0 720 ${Math.max(60, y + rowH + 12)}`);
+  return sv;
+}
+const L = (b, r, extra = {}) => Object.assign({ b, r, xb: 0, xr: 0, box: false }, extra);
+const set = (n) => L(Math.max(0, n), Math.max(0, -n));
+
+/* ---------- plans for each operation ---------- */
+function plan(op, a, b, approach) {
+  const P = []; const A = Math.abs(a), B = Math.abs(b);
+  if (op === 'add') {
+    P.push({ t: `Put in ${A} ${col(a)} chip${A === 1 ? '' : 's'} to show ${sgn(a)}.`, g: [set(a)] });
+    P.push({ t: `Put in ${B} ${col(b)} chip${B === 1 ? '' : 's'} to add ${sgn(b)}.`, g: [L(Math.max(0, a) + Math.max(0, b), Math.max(0, -a) + Math.max(0, -b))] });
+    const bl = Math.max(0, a) + Math.max(0, b), rd = Math.max(0, -a) + Math.max(0, -b), z = Math.min(bl, rd);
+    if (z) P.push({ t: `Each red–black pair is a zero pair (value 0). Remove ${z} zero pair${z === 1 ? '' : 's'}.`, g: [L(bl, rd, { xb: z, xr: z })] });
+    P.push({ t: `What is left: ${sgn(a + b)}.`, g: [set(a + b)], res: `${sgn(a)} + ${neg(b)} = ${sgn(a + b)}` });
+  } else if (op === 'sub') {
+    if (approach === 'opp') return plan('add', a, -b).map((s, i) => (i === 0 ? Object.assign({}, s, { t: `Adding the opposite: ${sgn(a)} − ${neg(b)} = ${sgn(a)} + ${neg(-b)}. ` + s.t }) : s)).map((s) => s.res ? Object.assign({}, s, { res: `${sgn(a)} − ${neg(b)} = ${sgn(a)} + ${neg(-b)} = ${sgn(a - b)}` }) : s);
+    if (approach === 'miss') {
+      const c = a - b; P.push({ t: `Missing addend: ${sgn(a)} − ${neg(b)} = ? if and only if ${neg(b)} + ? = ${sgn(a)}. Start with ${sgn(b)}.`, g: [set(b)] });
+      const bl = Math.max(0, b) + Math.max(0, c), rd = Math.max(0, -b) + Math.max(0, -c);
+      P.push({ t: `Add chips until the set is worth ${sgn(a)}: we must put in ${Math.abs(c)} ${col(c)} chip${Math.abs(c) === 1 ? '' : 's'}.`, g: [L(Math.max(0, b), Math.max(0, -b)), L(Math.max(0, c), Math.max(0, -c), { box: true, label: `added: ${sgn(c)}` })] });
+      const z = Math.min(bl, rd); if (z) P.push({ t: `Check: remove ${z} zero pair${z === 1 ? '' : 's'}; the set is worth ${sgn(a)}.`, g: [L(bl, rd, { xb: z, xr: z })] });
+      P.push({ t: `The missing addend is ${sgn(c)}.`, g: [set(a)], res: `${sgn(a)} − ${neg(b)} = ${sgn(c)} because ${neg(b)} + ${neg(c)} = ${sgn(a)}` });
+      return P;
+    }
+    /* take-away */
+    let bl = Math.max(0, a), rd = Math.max(0, -a);
+    P.push({ t: `Take-away: show only the minuend ${sgn(a)} (${A} ${col(a)} chip${A === 1 ? '' : 's'}).`, g: [L(bl, rd)] });
+    const need = B, have = b >= 0 ? bl : rd;
+    if (have < need) { const z = need - have; bl += z; rd += z; P.push({ t: `There are not enough ${col(b)} chips to take away ${B}. Put in ${z} zero pair${z === 1 ? '' : 's'}: the value is still ${sgn(a)}.`, g: [L(bl, rd)] }); }
+    P.push({ t: `Take away ${B} ${col(b)} chip${B === 1 ? '' : 's'}.`, g: [L(bl, rd, b >= 0 ? { xb: B } : { xr: B })] });
+    P.push({ t: `What is left: ${sgn(a - b)}.`, g: [set(a - b)], res: `${sgn(a)} − ${neg(b)} = ${sgn(a - b)}` });
+  } else if (op === 'mul') {
+    if (a >= 0) {
+      P.push({ t: `Start with nothing on the table (value 0).`, g: [L(0, 0, { label: '(empty table)' })] });
+      P.push({ t: `${sgn(a)} × ${neg(b)}: put in ${A} group${A === 1 ? '' : 's'} of ${B} ${col(b)} chip${B === 1 ? '' : 's'}.`, g: Array.from({ length: A }, () => L(Math.max(0, b), Math.max(0, -b), { box: true, label: 'put in' })) });
+      P.push({ t: `The table now holds ${sgn(a * b)}.`, g: [set(a * b)], res: `${sgn(a)} × ${neg(b)} = ${sgn(a * b)}` });
+    } else {
+      const n = A * B;
+      P.push({ t: `${neg(a)} × ${neg(b)}: a negative first factor means <b>take out</b> ${A} group${A === 1 ? '' : 's'} of ${B} ${col(b)} chip${B === 1 ? '' : 's'}. The table is empty, so first show 0 with ${n} zero pair${n === 1 ? '' : 's'}.`, g: [L(n, n)] });
+      P.push({ t: `Take out ${A} group${A === 1 ? '' : 's'} of ${B} ${col(b)} chip${B === 1 ? '' : 's'}.`, g: [...Array.from({ length: A }, () => L(Math.max(0, b), Math.max(0, -b), { box: true, out: true, xb: Math.max(0, b), xr: Math.max(0, -b), label: 'take out' })), L(b >= 0 ? 0 : n, b >= 0 ? n : 0)] });
+      P.push({ t: `What is left: ${sgn(a * b)}.`, g: [set(a * b)], res: `${neg(a)} × ${neg(b)} = ${sgn(a * b)}` });
+    }
+  } else if (op === 'div') {
+    if (b === 0) return [{ t: 'Division by 0 is undefined.', g: [] }];
+    if (a % b !== 0) return [{ t: 'Choose numbers so that the quotient is an integer.', g: [] }];
+    const q = a / b, Q = Math.abs(q);
+    if (approach === 'meas') {
+      if (a !== 0 && Math.sign(a) !== Math.sign(b)) return [{ t: `Measurement needs groups of ${B} ${col(b)} chips, but ${sgn(a)} is made of ${col(a)} chips. We can not make even one group without knowing the answer, so this approach does not work here.`, g: [set(a)], fail: true }];
+      P.push({ t: `Measurement: start with ${sgn(a)}. The divisor tells what goes in each group: ${B} ${col(b)} chips.`, g: [set(a)] });
+      P.push({ t: `Make groups of ${B} ${col(b)} chips and count the groups: ${Q}.`, g: Array.from({ length: Q }, (_, i) => L(Math.max(0, b), Math.max(0, -b), { box: true, label: `group ${i + 1}` })), res: `${sgn(a)} ÷ ${neg(b)} = ${sgn(q)}` });
+    } else if (approach === 'share') {
+      if (b < 0) return [{ t: `Sharing needs ${sgn(b)} groups. We can not make a negative number of groups, so this approach does not work here.`, g: [set(a)], fail: true }];
+      P.push({ t: `Sharing: start with ${sgn(a)}. The divisor tells the number of groups: ${B}.`, g: [set(a)] });
+      P.push({ t: `Share the chips equally into ${B} groups. Each group holds ${sgn(q)}.`, g: Array.from({ length: B }, (_, i) => L(Math.max(0, q), Math.max(0, -q), { box: true, label: `group ${i + 1}` })), res: `${sgn(a)} ÷ ${sgn(b)} = ${sgn(q)}` });
+    } else {
+      P.push({ t: `Missing factor: ${sgn(a)} ÷ ${neg(b)} = ? if and only if ${neg(b)} × ? = ${sgn(a)}.`, g: [set(a)] });
+      if (b > 0) { P.push({ t: `Put in ${B} equal groups to make ${sgn(a)}: each group must hold ${sgn(q)}.`, g: Array.from({ length: B }, () => L(Math.max(0, q), Math.max(0, -q), { box: true, label: 'put in' })), res: `${sgn(a)} ÷ ${sgn(b)} = ${sgn(q)} because ${sgn(b)} × ${neg(q)} = ${sgn(a)}` }); }
+      else {
+        const n = Math.abs(a);
+        P.push({ t: `${neg(b)} × ? means take out ${B} groups. Start with 0 shown so that ${sgn(a)} can be left over: ${n} zero pairs.`, g: [L(n, n)] });
+        P.push({ t: `To leave ${sgn(a)}, each of the ${B} groups taken out must hold ${Q} ${q < 0 ? 'red' : 'black'} chip${Q === 1 ? '' : 's'}, that is, ${sgn(q)}.`, g: [...Array.from({ length: B }, () => L(Math.max(0, q), Math.max(0, -q), { box: true, out: true, xb: Math.max(0, q), xr: Math.max(0, -q), label: 'take out' })), set(a)], res: `${sgn(a)} ÷ ${neg(b)} = ${sgn(q)} because ${neg(b)} × ${neg(q)} = ${sgn(a)}` });
+      }
+    }
+  }
+  return P;
+}
+function chips(id, def) {
+  const host = $(id); if (!host) return;
+  host.innerHTML = `<div class="wbox"><div class="ctrl"><span id="${id}-op"></span><span id="${id}-ap"></span></div><form class="ctrl" id="${id}-f"><label>First <input type="number" id="${id}-a" value="${def.a}" min="-20" max="20"></label><b id="${id}-sym">−</b><label>Second <input type="number" id="${id}-b" value="${def.b}" min="-20" max="20"></label><button class="primary" type="submit">Model it</button><button type="button" id="${id}-p">◀ Back</button><button type="button" id="${id}-n">Next step ▶</button></form>
+  <div class="legend2"><span><i style="background:var(--chip-black)"></i>black chip = +1</span><span><i style="background:var(--chip-red)"></i>red chip = −1</span><span>a red–black pair is a zero pair</span></div>
+  <div class="stage" id="${id}-st"></div><ol class="steps" id="${id}-s"></ol><div class="out" id="${id}-o"></div></div>`;
+  let op = def.op, ap = def.ap || 'take', st = [], k = 0;
+  const APS = { sub: [['take', 'take away'], ['opp', 'add the opposite'], ['miss', 'missing addend']], div: [['meas', 'measurement'], ['share', 'sharing'], ['miss', 'missing factor']] };
+  const SYM = { add: '+', sub: '−', mul: '×', div: '÷' };
+  let apSeg;
+  function aps() { const h = $(id + '-ap'); h.innerHTML = ''; h.className = ''; if (!APS[op]) return; if (!APS[op].some(([v]) => v === ap)) ap = APS[op][0][0]; apSeg = seg(h, APS[op], ap, (v) => { ap = v; build(); }); }
+  const opSeg = seg($(id + '-op'), [['add', 'add'], ['sub', 'subtract'], ['mul', 'multiply'], ['div', 'divide']], op, (v) => { op = v; aps(); build(); });
+  function build() {
+    $(id + '-sym').textContent = SYM[op];
+    const a = Math.max(-20, Math.min(20, Math.round(+$(id + '-a').value || 0))), b = Math.max(-20, Math.min(20, Math.round(+$(id + '-b').value || 0)));
+    if (op === 'mul' && Math.abs(a * b) > 40) { $(id + '-o').innerHTML = 'Keep the product between −40 and 40 so the chips fit.'; return; }
+    st = plan(op, a, b, ap); k = 0; draw();
+  }
+  function draw() {
+    const P = st[k]; const s = $(id + '-st'); s.innerHTML = ''; if (P.g.length) s.appendChild(drawChips(P.g));
+    $(id + '-s').innerHTML = st.map((p, i) => `<li class="${i === k ? 'now' : i > k ? 'later' : ''}">${i <= k ? p.t : '…'}</li>`).join('');
+    const last = st[st.length - 1];
+    $(id + '-o').innerHTML = k === st.length - 1 && last.res ? `<div class="big">${last.res}</div>` : last.fail ? '<div>Try another approach.</div>' : '';
+    $(id + '-p').disabled = k === 0; $(id + '-n').disabled = k === st.length - 1;
+  }
+  $(id + '-f').onsubmit = (e) => { e.preventDefault(); build(); };
+  $(id + '-n').onclick = () => { if (k < st.length - 1) { k++; draw(); } }; $(id + '-p').onclick = () => { if (k > 0) { k--; draw(); } };
+  aps(); build();
+  return reg(id, { set(x) { if (x.op) { op = x.op; opSeg.set(op); } if (x.ap) ap = x.ap; aps(); if (x.a != null) $(id + '-a').value = x.a; if (x.b != null) $(id + '-b').value = x.b; build(); if (x.run) { k = st.length - 1; draw(); } } });
+}
+
+/* ---------- integer number line ---------- */
+function intLine(id) {
+  const host = $(id); if (!host) return;
+  host.innerHTML = `<div class="wbox"><div class="ctrl"><span id="${id}-m"></span></div><form class="ctrl" id="${id}-f"><label>a <input type="number" id="${id}-a" value="-5" min="-12" max="12"></label><label>b <input type="number" id="${id}-b" value="3" min="-12" max="12"></label><button class="primary" type="submit">Show</button></form><div class="stage" id="${id}-st"></div><div class="out" id="${id}-o"></div></div>`;
+  let mode = 'add';
+  const ms = seg($(id + '-m'), [['add', 'a + b'], ['sub', 'a − b (add the opposite)'], ['miss', 'a − b (how far from b to a?)'], ['mul', 'a × b (jumps)'], ['opp', 'opposite of a']], mode, (m) => { mode = m; run(); });
+  function run() {
+    const a = Math.round(+$(id + '-a').value || 0), b = Math.round(+$(id + '-b').value || 0); const vals = { add: [a, a + b], sub: [a, a - b], miss: [a, b], mul: Array.from({ length: Math.abs(a) + 1 }, (_, i) => i * b).concat([a * b]), opp: [a, -a] }[mode].concat([0]);
+    const lo = Math.min(-10, ...vals.filter((v) => Math.abs(v) <= 40)), hi = Math.max(10, ...vals.filter((v) => Math.abs(v) <= 40)); 
+    const sv = svg(720, 170, 'Integer number line'); const X = (v) => 30 + ((v - lo) * 660) / (hi - lo); const y = 120;
+    S('line', { x1: 20, x2: 700, y1: y, y2: y, stroke: 'var(--ink)', 'stroke-width': 2 }, sv);
+    for (let v = lo; v <= hi; v++) { const big = v % 5 === 0; S('line', { x1: X(v), x2: X(v), y1: y - (big ? 8 : 5), y2: y + (big ? 8 : 5), stroke: 'var(--ink)', 'stroke-width': big ? 2 : 1 }, sv); if (big || hi - lo <= 24) text(sv, X(v), y + 26, sgn(v), { 'font-size': 12, 'font-weight': v === 0 ? 800 : 400 }); }
+    const arrow = (x1, x2, yy, c, lab) => { S('line', { x1: X(x1), x2: X(x2), y1: yy, y2: yy, stroke: c, 'stroke-width': 4 }, sv); const d = x2 >= x1 ? -1 : 1; S('polygon', { points: `${X(x2)},${yy} ${X(x2) + 9 * d},${yy - 6} ${X(x2) + 9 * d},${yy + 6}`, fill: c }, sv); if (lab) text(sv, (X(x1) + X(x2)) / 2, yy - 8, lab, { 'font-size': 12, fill: c, 'font-weight': 700 }); };
+    let msg = '';
+    if (mode === 'add') { arrow(0, a, 90, 'var(--pen2)', sgn(a)); arrow(a, a + b, 60, 'var(--pen1)', (b < 0 ? '' : '+') + sgn(b)); msg = `Start at 0, move ${Math.abs(a)} ${a < 0 ? 'left' : 'right'} to ${sgn(a)}, then ${Math.abs(b)} ${b < 0 ? 'left' : 'right'}. <span class="big">${sgn(a)} + ${neg(b)} = ${sgn(a + b)}</span>`; }
+    else if (mode === 'sub') { arrow(0, a, 90, 'var(--pen2)', sgn(a)); arrow(a, a - b, 60, 'var(--pen1)', `+ ${neg(-b)}`); msg = `Subtracting ${neg(b)} is adding its opposite ${neg(-b)}. <span class="big">${sgn(a)} − ${neg(b)} = ${sgn(a)} + ${neg(-b)} = ${sgn(a - b)}</span>`; }
+    else if (mode === 'miss') { S('circle', { cx: X(b), cy: y, r: 6, fill: 'var(--pen2)' }, sv); S('circle', { cx: X(a), cy: y, r: 6, fill: 'var(--pen1)' }, sv); arrow(b, a, 75, 'var(--pen3)', `${sgn(a - b)}`); msg = `a − b asks: what do we add to b to get a? From ${sgn(b)} to ${sgn(a)} is ${Math.abs(a - b)} to the ${a - b < 0 ? 'left' : 'right'}. <span class="big">${sgn(a)} − ${neg(b)} = ${sgn(a - b)}</span>`; }
+    else if (mode === 'mul') { const n = Math.abs(a); if (Math.abs(a * b) > 40) { msg = 'Keep the product between −40 and 40.'; } else { for (let i = 0; i < n; i++) arrow(i * b, (i + 1) * b, 90 - (i % 2) * 18, 'var(--pen1)', ''); if (a < 0) { arrow(0, a * b, 40, 'var(--pen3)', 'opposite'); msg = `${neg(a)} × ${neg(b)} is the opposite of ${n} × ${neg(b)} = ${sgn(-a * b)}. <span class="big">${neg(a)} × ${neg(b)} = ${sgn(a * b)}</span>`; } else msg = `${n} jumps of ${neg(b)} from 0. <span class="big">${sgn(a)} × ${neg(b)} = ${sgn(a * b)}</span>`; } }
+    else { S('circle', { cx: X(a), cy: y, r: 6, fill: 'var(--pen2)' }, sv); S('circle', { cx: X(-a), cy: y, r: 6, fill: 'var(--pen1)' }, sv); S('path', { d: `M${X(a)},${y - 8} Q${X(0)},${y - 90} ${X(-a)},${y - 8}`, fill: 'none', stroke: 'var(--pen3)', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, sv); msg = `The opposite of ${sgn(a)} is the same distance from 0 on the other side: −(${sgn(a)}) = ${sgn(-a)}.`; }
+    const st = $(id + '-st'); st.innerHTML = ''; st.appendChild(sv); $(id + '-o').innerHTML = msg;
+  }
+  $(id + '-f').onsubmit = (e) => { e.preventDefault(); run(); }; run();
+  return reg(id, { set(x) { if (x.mode) { mode = x.mode; ms.set(mode); } if (x.a != null) $(id + '-a').value = x.a; if (x.b != null) $(id + '-b').value = x.b; run(); } });
+}
+
+/* ---------- multiplication pattern table ---------- */
+function pattern(id) {
+  const host = $(id); if (!host) return;
+  host.innerHTML = `<div class="wbox"><div class="ctrl"><label>Second factor <input type="number" id="${id}-b" value="-2" min="-9" max="9"></label><button type="button" class="primary" id="${id}-g">Next row ▼</button><button type="button" id="${id}-r">Start over</button></div><div id="${id}-t"></div><div class="out" id="${id}-o"></div></div>`;
+  let shown = 3;
+  function draw() { const b = Math.round(+$(id + '-b').value || -2); const rows = []; for (let a = 3; a >= 3 - shown; a--) rows.push(`<tr${a < 0 ? ' class="here"' : ''}><td class="mono">${neg(a)} × ${neg(b)}</td><td class="mono"><b>${sgn(a * b)}</b></td><td class="muted">${a < 3 ? `${b < 0 ? 'up' : 'down'} by ${Math.abs(b)}` : ''}</td></tr>`); $(id + '-t').innerHTML = `<div class="tbl"><table><thead><tr><th>Product</th><th>Value</th><th>Change</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`; $(id + '-o').innerHTML = shown >= 4 ? `Each time the first factor decreases by 1, the product changes by ${neg(-b)}. Continuing the pattern past 0 gives ${neg(-1)} × ${neg(b)} = ${sgn(-b)}${b < 0 ? ': a negative times a negative is positive.' : ': a negative times a positive is negative.'}` : 'Predict the next row before you click.'; }
+  $(id + '-g').onclick = () => { if (shown < 6) shown++; draw(); }; $(id + '-r').onclick = () => { shown = 3; draw(); }; $(id + '-b').oninput = draw; draw();
+  return reg(id, { set(x) { if (x.b != null) $(id + '-b').value = x.b; shown = x.shown || 3; draw(); } });
+}
+
+/* ---------- floats and anchors (Perusall 3) ---------- */
+function floats(id) {
+  const host = $(id); if (!host) return;
+  host.innerHTML = `<div class="wbox"><div class="ctrl"><button type="button" data-fa="+f">put in a float</button><button type="button" data-fa="-f">take out a float</button><button type="button" data-fa="+a">put in an anchor</button><button type="button" data-fa="-a">take out an anchor</button><button type="button" data-fa="0">reset</button></div><div class="stage" id="${id}-st"></div><div class="out" id="${id}-o"></div></div>`;
+  let f = 0, a = 0, log = [];
+  function draw() {
+    const h = f - a; const sv = svg(720, 260, 'Floats and anchors'); const y0 = 140, U = 10;
+    S('line', { x1: 40, x2: 680, y1: y0, y2: y0, stroke: 'var(--pen2)', 'stroke-width': 2, 'stroke-dasharray': '8 5' }, sv); text(sv, 650, y0 - 6, 'water level 0', { 'font-size': 11, fill: 'var(--pen2)' });
+    const by = y0 - h * U; S('rect', { x: 330, y: by - 20, width: 60, height: 20, rx: 4, fill: 'var(--paper)', stroke: 'var(--ink)', 'stroke-width': 2 }, sv);
+    for (let i = 0; i < Math.min(f, 12); i++) { const cx = 300 + (i % 6) * 24, cy = by - 40 - Math.floor(i / 6) * 26; S('line', { x1: 360, y1: by - 20, x2: cx, y2: cy + 10, stroke: 'var(--muted)', 'stroke-width': 1 }, sv); S('circle', { cx, cy, r: 10, fill: 'var(--osu-lum)', stroke: 'var(--ink)', 'stroke-width': 1.2 }, sv); }
+    for (let i = 0; i < Math.min(a, 12); i++) { const cx = 300 + (i % 6) * 24, cy = by + 22 + Math.floor(i / 6) * 22; S('line', { x1: 360, y1: by, x2: cx, y2: cy - 8, stroke: 'var(--muted)', 'stroke-width': 1 }, sv); S('rect', { x: cx - 7, y: cy - 7, width: 14, height: 14, fill: '#5a5a5a', stroke: 'var(--ink)' }, sv); }
+    text(sv, 450, by - 4, `height ${h > 0 ? '+' : h < 0 ? '−' : ''}${Math.abs(h)}`, { 'text-anchor': 'start', 'font-weight': 800 });
+    const st = $(id + '-st'); st.innerHTML = ''; st.appendChild(sv);
+    $(id + '-o').innerHTML = `<div>${f} float${f === 1 ? '' : 's'} (+1 each) and ${a} anchor${a === 1 ? '' : 's'} (−1 each): height ${f} + (−${a}) = ${sgn(h)}.</div>${log.length ? `<div class="mono">${log.slice(-4).join(' &nbsp;|&nbsp; ')}</div>` : ''}<div class="help">Taking out an anchor raises the basket, exactly like adding a float: subtracting −1 is the same as adding +1.</div>`;
+  }
+  host.querySelector('.ctrl').onclick = (e) => { const b = e.target.closest('[data-fa]'); if (!b) return; const v = b.dataset.fa, h0 = f - a; if (v === '+f') { f++; log.push(`${sgn(h0)} + 1 = ${sgn(f - a)}`); } else if (v === '-f' && f) { f--; log.push(`${sgn(h0)} − 1 = ${sgn(f - a)}`); } else if (v === '+a') { a++; log.push(`${sgn(h0)} + (−1) = ${sgn(f - a)}`); } else if (v === '-a' && a) { a--; log.push(`${sgn(h0)} − (−1) = ${sgn(f - a)}`); } else if (v === '0') { f = 0; a = 0; log = []; } draw(); };
+  draw();
+  return reg(id, { set(x) { f = x.f || 0; a = x.a || 0; log = []; draw(); } });
+}
+
+/* ---------- mount ---------- */
+chips('w-ch1', { op: 'add', a: -5, b: 3 }); chips('w-ch81', { op: 'sub', ap: 'take', a: -6, b: -2 }); chips('w-ch82', { op: 'mul', a: 4, b: 3 }); chips('w-ch84', { op: 'div', ap: 'meas', a: -8, b: -2 }); chips('w-ch2', { op: 'mul', a: -3, b: -2 }); chips('w-ch3', { op: 'div', ap: 'meas', a: -12, b: -3 });
+intLine('w-il'); intLine('w-il2'); pattern('w-pat'); floats('w-fl');
+
+K.classifier('w-ord', [
+  { q: '−7 ☐ −3', a: ['<'], why: '−7 is to the left of −3 on the number line; equivalently −3 − (−7) = 4 is positive.' },
+  { q: '−2 ☐ 1', a: ['<'], why: 'Every negative integer is less than every positive integer.' },
+  { q: 'If x &lt; 5, then −3x ☐ −15', a: ['>'], why: 'Multiplying both sides of an inequality by a negative number reverses it: −3x &gt; −15.' },
+  { q: '−(−4) ☐ 4', a: ['='], why: 'The opposite of the opposite of 4 is 4.' },
+], [{ name: '', opts: ['<', '=', '>'] }]);
+
+/* ---------- practice lab ---------- */
+const ri = () => { let v = 0; while (v === 0) v = rint(-9, 9); return v; };
+K.practice('w-practice', {
+  add: { name: 'Add integers', gen() { const a = ri(), b = ri(); return { text: `Compute ${sgn(a)} + ${neg(b)}.`, ans: String(a + b), check: (s) => +s.replace('−', '-') === a + b, ansHTML: sgn(a + b), show: () => `Chips: ${Math.abs(a)} ${col(a)} and ${Math.abs(b)} ${col(b)}; ${Math.sign(a) !== Math.sign(b) ? `remove ${Math.min(Math.abs(a), Math.abs(b))} zero pairs; ` : ''}${sgn(a + b)} is left.` }; } },
+  sub: { name: 'Subtract integers', gen() { const a = ri(), b = ri(); return { text: `Compute ${sgn(a)} − ${neg(b)}.`, ans: String(a - b), ansHTML: sgn(a - b), check: (s) => +s.replace('−', '-') === a - b, show: () => `Add the opposite: ${sgn(a)} + ${neg(-b)} = ${sgn(a - b)}. Missing addend check: ${neg(b)} + ${neg(a - b)} = ${sgn(a)}.` }; } },
+  mul: { name: 'Multiply integers', gen() { const a = ri(), b = ri(); return { text: `Compute ${neg(a)} × ${neg(b)}.`, ans: String(a * b), ansHTML: sgn(a * b), check: (s) => +s.replace('−', '-') === a * b, show: () => a > 0 ? `Put in ${a} groups of ${Math.abs(b)} ${col(b)} chips: ${sgn(a * b)}.` : `Start with ${Math.abs(a * b)} zero pairs and take out ${-a} groups of ${Math.abs(b)} ${col(b)} chips: ${sgn(a * b)} is left.` }; } },
+  div: { name: 'Divide integers', gen() { const b = ri(), q = ri(); const a = b * q; return { text: `Compute ${sgn(a)} ÷ ${neg(b)}. Which approach can model it with chips?`, ans: String(q), ansHTML: sgn(q), check: (s) => +s.replace('−', '-') === q, show: () => `${sgn(a)} ÷ ${neg(b)} = ${sgn(q)} because ${neg(b)} × ${neg(q)} = ${sgn(a)}. ${Math.sign(a) === Math.sign(b) ? 'Measurement works (make groups of the divisor).' : b > 0 ? 'Sharing works (make ' + b + ' groups).' : 'Only the missing-factor approach works.'}` }; } },
+  appr: { name: 'Which division approach?', gen() { const b = ri(), q = ri(); const a = b * q; const ans = Math.sign(a) === Math.sign(b) ? (b > 0 ? 'Measurement or sharing' : 'Measurement only') : b > 0 ? 'Sharing only' : 'Missing factor only'; return { text: `Which set-model approach(es) can model ${sgn(a)} ÷ ${neg(b)}?`, opts: ['Measurement only', 'Sharing only', 'Measurement or sharing', 'Missing factor only'], ans, show: () => `Measurement needs groups of ${Math.abs(b)} ${col(b)} chips taken from ${col(a)} chips (works only if they match). Sharing needs ${sgn(b)} groups (needs a positive divisor).` }; } },
+  ord: { name: 'Order', gen() { const a = rint(-12, 12), b = rint(-12, 12); const c = a < b ? '<' : a > b ? '>' : '='; return { text: `${sgn(a)} ☐ ${sgn(b)}`, opts: ['<', '=', '>'], ans: c, show: () => `a &lt; b exactly when a is to the left of b on the number line (b − a is positive): ${sgn(b)} − ${neg(a)} = ${sgn(b - a)}.` }; } },
+});
+
+/* ---------- self-study quiz ---------- */
+const nchk = (v) => (s) => +s.replace(/−/g, '-').replace(/\s/g, '') === v;
+K.quiz('w-quiz', [
+  { topic: 'Take-away', q: 'Model 5 − 8 with chips using take-away. How many zero pairs must you put in?', ans: '3', check: nchk(3), sol: '<p>Start with 5 black chips. We need to take away 8 black chips but have only 5, so put in 3 zero pairs (3 black + 3 red); the value is still 5.</p><p>Now take away 8 black chips. 3 red chips are left: 5 − 8 = −3.</p>' },
+  { topic: 'Take-away', q: 'Compute −3 − 5 with chips (take-away). Type the result.', ans: '-8', ansHTML: '−8', check: nchk(-8), sol: '<p>Show −3 with 3 red chips. There are no black chips to take away, so put in 5 zero pairs: 8 red, 5 black (value −3).</p><p>Take away 5 black chips: 8 red chips remain. −3 − 5 = −8.</p>' },
+  { topic: 'Add the opposite', q: 'Rewrite 3 − (−2) by adding the opposite, then compute.', ans: '5', check: nchk(5), sol: '<p>3 − (−2) = 3 + 2 = 5.</p><p>With chips: taking away 2 red chips from 3 black (after putting in 2 zero pairs) leaves 5 black chips, the same as putting in 2 black chips.</p>' },
+  { topic: 'Missing addend', q: 'Use the missing-addend definition: −5 − (−3) = c if and only if −5 = −3 + c. Find c.', ans: '-2', ansHTML: '−2', check: nchk(-2), sol: '<p>Start with −3 (3 red chips). What must we put in to have a set worth −5? Two more red chips.</p><p>So c = −2 and −5 − (−3) = −2.</p>' },
+  { topic: 'Multiplication', q: 'Which chip action models (−3) × 4?', opts: ['Start with 12 zero pairs and take out 3 groups of 4 black chips', 'Put in 3 groups of 4 red chips', 'Put in 4 groups of 3 red chips', 'Take out 4 groups of 3 black chips from an empty table'], ans: 'Start with 12 zero pairs and take out 3 groups of 4 black chips', sol: '<p>A negative first factor means “take out” groups. The table is empty, so we first show 0 with 12 zero pairs so that there are enough black chips to remove.</p><p>Taking out 3 groups of 4 black chips leaves 12 red chips: (−3) × 4 = −12. (Using commutativity, 4 × (−3) gives the same product, but this model extends to two negative factors.)</p>' },
+  { topic: 'Multiplication', q: 'Compute (−2) × (−5) with the chip model.', ans: '10', check: nchk(10), sol: '<p>Take out 2 groups of 5 red chips. Start with 10 zero pairs (value 0), remove 10 red chips in two groups of 5.</p><p>10 black chips remain: (−2) × (−5) = 10.</p>' },
+  { topic: 'Division', q: 'Why can −8 ÷ (−2) <b>not</b> be modeled with the sharing approach?', opts: ['We can not make −2 groups', 'There are no red chips', 'The quotient is negative', 'Division by a negative is undefined'], ans: 'We can not make −2 groups', sol: '<p>In the sharing approach the divisor is the number of groups. A negative number of groups makes no sense.</p><p>The measurement approach works: make groups of 2 red chips from 8 red chips; there are 4 groups, so −8 ÷ (−2) = 4.</p>' },
+  { topic: 'Division', q: 'Find 10 ÷ (−5) with the missing-factor approach.', ans: '-2', ansHTML: '−2', check: nchk(-2), sol: '<p>10 ÷ (−5) = ? if and only if (−5) × ? = 10. (−5) × ? means take out 5 groups.</p><p>Start with 10 zero pairs. To leave 10 black chips we must take out the 10 red chips, 2 in each of 5 groups. Each group is −2, so 10 ÷ (−5) = −2.</p><p>Measurement fails (groups of 5 red from black chips) and sharing fails (−5 groups).</p>' },
+  { topic: 'Properties', q: 'Is the set of integers closed under subtraction?', opts: ['Yes', 'No'], ans: 'Yes', sol: '<p>Yes. The difference of any two integers is an integer (a − b = a + (−b), and integers are closed under addition and opposites).</p><p>Compare: the whole numbers are not closed under subtraction (3 − 5 is not a whole number). That is one reason we need the integers.</p>' },
+  { topic: 'Order', q: 'If a &lt; b, which is true?', opts: ['−a &gt; −b', '−a &lt; −b', '−a = −b', 'It depends on the signs'], ans: '−a &gt; −b', sol: '<p>Multiplying both sides of an inequality by a negative number (−1) reverses it: if a &lt; b then −a &gt; −b.</p><p>Example: 2 &lt; 5 and −2 &gt; −5.</p>' },
+  { topic: 'Discussion', q: 'Is there a largest negative integer? If so, type it; otherwise type <b>no</b>.', ans: '-1', ansHTML: '−1', check: (s) => nchk(-1)(s), sol: '<p>Yes: −1. There is no largest whole number, integer or positive integer, and no smallest integer or negative integer. The smallest whole number is 0 and the smallest positive integer is 1.</p>' },
+  { topic: 'Discussion', q: 'A student asks: “How can (−x)(−y)(−z) = −xyz be negative if we don’t know x, y and z?” Which is the best response?', opts: ['−xyz means the opposite of xyz; it is negative only when xyz is positive', 'It is always negative because there are three negatives', 'It is positive when x, y, z are negative', 'The rule only works for positive variables'], ans: '−xyz means the opposite of xyz; it is negative only when xyz is positive', sol: '<p>(−x)(−y)(−z) = (−1)³ · xyz = −(xyz), the <b>opposite</b> of xyz. The symbol “−” here means “opposite,” not “negative number.”</p><p>If x = −1, y = 2, z = 3, then xyz = −6 and −xyz = 6, which is positive.</p>' },
+]);
+})();
+
+K.route('mth212-ch8-page');
+</script>
+<!--cn:js--><script id="cn-js">
+(() => {
+  const NAV = {"prev": {"href": "Chapter7-Decimals%2C%20Ratio%2C%20Proportion%2C%20and%20Percent.html", "label": "Chapter 7: Decimals, Ratio, Proportion, and Percent"}, "next": {"href": "Chapter9-Rational%20Numbers%2C%20Real%20Numbers%2C%20and%20Algebra.html", "label": "Chapter 9: Rational Numbers, Real Numbers, and Algebra"}};
+  const host = document.getElementById('cn-pager'); if (!host) return;
+  const links = []; const seen = new Set();
+  document.querySelectorAll('.pnav a[href^="#"]').forEach((a) => {
+    const h = a.getAttribute('href'); if (h.length < 2 || seen.has(h)) return; seen.add(h);
+    const c = a.cloneNode(true); c.querySelectorAll('small').forEach((x) => x.remove());
+    links.push({ h, t: c.textContent.replace(/\s+/g, ' ').trim() });
+  });
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const card = (cls, href, small, label) => `<a class="${cls}" href="${href}"><small>${small}</small><b>${esc(label)}</b></a>`;
+  const draw = () => {
+    const cur = document.querySelector('.pnav a[aria-current="page"]');
+    let i = cur ? links.findIndex((l) => l.h === cur.getAttribute('href')) : links.findIndex((l) => l.h === location.hash);
+    if (i < 0) i = 0;
+    let out = '';
+    if (i > 0) out += card('prev', links[i - 1].h, '← Previous', links[i - 1].t);
+    else if (NAV.prev) out += card('prev', NAV.prev.href, '← Previous chapter', NAV.prev.label);
+    if (i < links.length - 1) out += card('next', links[i + 1].h, 'Next →', links[i + 1].t);
+    else if (NAV.next) out += card('next', NAV.next.href, 'Next chapter →', NAV.next.label);
+    host.innerHTML = out;
+  };
+  window.addEventListener('hashchange', () => setTimeout(draw, 0));
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"], .pnav a, button.go')) setTimeout(draw, 30); });
+  setTimeout(draw, 50);
+})();
+</script><!--/cn-->
+</body>
+</html>

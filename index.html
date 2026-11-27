@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTH 212 · Foundations of Elementary Mathematics II | Oregon State University</title>
+<meta name="description" content="Interactive teaching outlines for MTH 212. Each chapter page has notes with worked explanations, the course activities with virtual manipulatives, a self-study quiz with detailed solutions, and a practice lab.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Semi+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --orange:#D73F09; --lum:#FFB500; --strat:#006A8E; --tide:#0D5257;
+  --bg:#f6f4f1; --panel:#fff; --fg:#1b1b1b; --muted:#5a5753; --line:#ddd8d1; --accent:#A8370A;
+  --display:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif; --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif; color-scheme:light; }
+:root[data-theme="dark"] { --bg:#111; --panel:#1b1b1b; --fg:#f1eeea; --muted:#b0aaa3; --line:#3a3632; --accent:#ff8a55; color-scheme:dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#111; --panel:#1b1b1b; --fg:#f1eeea; --muted:#b0aaa3; --line:#3a3632; --accent:#ff8a55; color-scheme:dark; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 var(--body); }
+.wrap { max-width:1080px; margin:0 auto; padding:20px 18px 40px; display:grid; gap:18px; }
+a { color:var(--accent); }
+.bar { background:#000; color:#fff; border-radius:14px; overflow:hidden; }
+.bar .top { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; justify-content:space-between; padding:12px 18px; }
+.word { display:flex; align-items:center; gap:12px; }
+.mark { width:42px; height:42px; border-radius:50%; background:var(--orange); display:grid; place-items:center; font:800 1.05rem var(--display); }
+.name b { display:block; font:800 1.15rem/1.05 var(--display); letter-spacing:.09em; text-transform:uppercase; }
+.name span { font-size:.8rem; color:#d9d4ce; }
+.right { display:flex; align-items:center; gap:14px; }
+.course { text-align:right; font-size:.85rem; color:#e8e3dc; line-height:1.25; }
+.course b { color:var(--lum); font:700 1.05rem var(--display); letter-spacing:.03em; }
+.theme { font:inherit; font-size:.8rem; padding:4px 11px; border-radius:999px; background:#1f1f1f; color:#fff; border:1px solid #444; cursor:pointer; }
+.stripe { height:6px; background:var(--orange); }
+.hero { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px 22px 18px; display:grid; gap:8px; }
+.kicker { font:700 .82rem var(--display); letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin:0; }
+h1 { font:800 clamp(1.8rem,4vw,2.6rem)/1.1 var(--display); margin:0; }
+.hero p { margin:0; max-width:72ch; }
+.by { color:var(--muted); font-size:.92rem; }
+.toc { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+.toc a { text-decoration:none; color:var(--fg); border:1px solid var(--line); border-radius:999px; padding:4px 12px 4px 4px; font-size:.9rem; display:flex; gap:8px; align-items:center; background:var(--bg); }
+.toc a b { background:#000; color:#fff; border-radius:999px; min-width:26px; height:26px; display:grid; place-items:center; font:700 .85rem var(--display); }
+.toc a:hover { border-color:var(--orange); }
+.how { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+.how div { background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--orange); border-radius:10px; padding:10px 14px; font-size:.92rem; }
+.how b { display:block; font:700 1rem var(--display); letter-spacing:.03em; }
+.sec { font:800 1.35rem var(--display); margin:8px 0 -4px; letter-spacing:.01em; border-bottom:4px solid var(--orange); padding-bottom:4px; }
+.grid { display:grid; gap:14px; }
+.ch { background:var(--panel); border:1px solid var(--line); border-radius:14px; overflow:hidden; scroll-margin-top:12px; }
+.ch-head { display:grid; grid-template-columns:auto 1fr auto; gap:14px; align-items:center; padding:14px 18px; text-decoration:none; color:var(--fg); border-bottom:1px solid var(--line); }
+.ch-head:hover { background:color-mix(in srgb, var(--orange) 7%, var(--panel)); }
+.num { width:46px; height:46px; border-radius:12px; background:#000; color:#fff; display:grid; place-items:center; font:800 1.4rem var(--display); box-shadow:inset 0 -4px 0 var(--orange); }
+.ttl { font:800 1.3rem/1.15 var(--display); }
+.ttl small { display:block; font:700 .75rem var(--display); letter-spacing:.12em; text-transform:uppercase; color:var(--accent); }
+.open { font:700 .9rem var(--display); letter-spacing:.04em; background:var(--orange); color:#fff; padding:7px 14px; border-radius:999px; white-space:nowrap; }
+.blurb { margin:12px 18px 4px; color:var(--fg); }
+.rows { display:grid; gap:8px; padding:8px 18px 16px; }
+.row { display:grid; grid-template-columns:110px 1fr; gap:10px; align-items:start; }
+.lab { font:700 .75rem var(--display); letter-spacing:.1em; text-transform:uppercase; color:var(--muted); padding-top:5px; }
+.chips { display:flex; flex-wrap:wrap; gap:6px; }
+.chip { font-size:.86rem; text-decoration:none; color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:3px 10px; background:var(--bg); }
+.chip:hover { border-color:var(--orange); color:var(--accent); }
+.chip.study { border-color:var(--tide); color:var(--tide); font-weight:700; }
+:root[data-theme="dark"] .chip.study { border-color:#7fd0c8; color:#7fd0c8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chip.study { border-color:#7fd0c8; color:#7fd0c8; } }
+.final { border:2px solid var(--orange); }
+.final .num { background:var(--orange); box-shadow:none; }
+.tools { display:grid; gap:10px; }
+.tool { display:grid; gap:2px; text-decoration:none; color:var(--fg); background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 16px; }
+.tool b { font:800 1.1rem var(--display); color:var(--accent); }
+.tool:hover { border-color:var(--orange); }
+footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 16px; font-size:.83rem; color:var(--muted); border-top:4px solid var(--orange); padding-top:10px; }
+footer b { color:var(--fg); font-family:var(--display); letter-spacing:.06em; text-transform:uppercase; }
+@media (max-width:640px) { .course { text-align:left; } .ch-head { grid-template-columns:auto 1fr; } .open { grid-column:1 / -1; justify-self:start; } .row { grid-template-columns:1fr; gap:4px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <div class="top">
+      <div class="word"><span class="mark">212</span><span class="name"><b>Oregon State University</b><span>Department of Mathematics</span></span></div>
+      <div class="right"><div class="course"><b>MTH 212</b><br>Foundations of Elementary Mathematics II</div><button class="theme" id="themeT" type="button">Dark mode</button></div>
+    </div>
+    <div class="stripe"></div>
+  </header>
+
+  <section class="hero">
+    <p class="kicker">Course materials · Chapters 6–11</p>
+    <h1>MTH 212: Foundations of Elementary Mathematics II</h1>
+    <p>Interactive teaching outlines for MTH 212. Each chapter page has notes with worked explanations, the course activities with virtual manipulatives, a self-study quiz with detailed solutions, and a practice lab.</p>
+    <p class="by">By Dr. Murat Kol · Department of Mathematics, Oregon State University</p>
+    <nav class="toc" aria-label="Chapters"><a href="#ch6"><b>6</b> Fractions</a><a href="#ch7"><b>7</b> Decimals, Ratio, Proportion, and Percent</a><a href="#ch8"><b>8</b> Integers</a><a href="#ch9"><b>9</b> Rational Numbers, Real Numbers, and Algebra</a><a href="#ch10"><b>10</b> Statistics</a><a href="#ch11"><b>11</b> Probability</a><a href="#final"><b>★</b> Final Exam Review</a></nav>
+  </section>
+
+  <section class="how" aria-label="How to use these pages">
+    <div><b>Notes</b>Short explanations of each idea with worked examples and built-in manipulatives.</div>
+    <div><b>Activities</b>The course activities in a suggested order. Buttons open a manipulative set up for that problem.</div>
+    <div><b>Self-Study Quiz</b>Questions with answers and detailed solutions. Check your work, then reveal the solution.</div>
+    <div><b>Practice Lab</b>New random problems every time, with step-by-step answers.</div>
+  </section>
+
+  <h2 class="sec">Chapters</h2>
+  <div class="grid">
+  <article class="ch" id="ch6">
+    <a class="ch-head" href="Chapter6-Fractions.html">
+      <span class="num">6</span>
+      <span class="ttl"><small>Chapter 6</small>Fractions</span>
+      <span class="open">Open chapter <span aria-hidden="true">→</span></span>
+    </a>
+    <p class="blurb">What a fraction means and how to compare, add, subtract, multiply and divide fractions. Pattern blocks, a fraction wall, egg cartons, strip and area models, and number lines for “how many groups” division.</p>
+    <div class="rows">
+      <div class="row"><span class="lab">Notes</span><div class="chips"><a class="chip" href="Chapter6-Fractions.html#n1">Notes 1 · Introduction to Fractions</a><a class="chip" href="Chapter6-Fractions.html#n2">Notes 2 · Adding and Subtracting</a><a class="chip" href="Chapter6-Fractions.html#n3">Notes 3 · Multiplying and Dividing</a></div></div>
+      <div class="row"><span class="lab">Activities</span><div class="chips"><a class="chip" href="Chapter6-Fractions.html#a61">6.1 Fraction Refresher and Warm Up</a><a class="chip" href="Chapter6-Fractions.html#a62">6.2 Modeling Addition and Subtraction</a><a class="chip" href="Chapter6-Fractions.html#a63">6.3 Area Model for Multiplication</a><a class="chip" href="Chapter6-Fractions.html#a64">6.4 Modeling Fraction Operations</a><a class="chip" href="Chapter6-Fractions.html#a65">6.5 The Great Divide</a><a class="chip" href="Chapter6-Fractions.html#a66">6.6 Properties of Arithmetic</a></div></div>
+      <div class="row"><span class="lab">Self-study</span><div class="chips"><a class="chip study" href="Chapter6-Fractions.html#quiz">Self-Study Quiz</a><a class="chip study" href="Chapter6-Fractions.html#practice">Practice Lab</a></div></div>
+    </div>
+  </article>
+  <article class="ch" id="ch7">
+    <a class="ch-head" href="Chapter7-Decimals%2C%20Ratio%2C%20Proportion%2C%20and%20Percent.html">
+      <span class="num">7</span>
+      <span class="ttl"><small>Chapter 7</small>Decimals, Ratio, Proportion, and Percent</span>
+      <span class="open">Open chapter <span aria-hidden="true">→</span></span>
+    </a>
+    <p class="blurb">Decimals with base pieces, decimal operations and repeating decimals, ratio and proportion (mixtures, double number lines), and percent with 10 × 10 grids, including stacked discounts and working backward.</p>
+    <div class="rows">
+      <div class="row"><span class="lab">Notes</span><div class="chips"><a class="chip" href="Chapter7-Decimals%2C%20Ratio%2C%20Proportion%2C%20and%20Percent.html#n1">Notes 1 · Decimals with Base Pieces</a><a class="chip" href="Chapter7-Decimals%2C%20Ratio%2C%20Proportion%2C%20and%20Percent.html#n2">Notes 2 · Introducing Decimals</a><a class="chip" href="Chapter7-Decimals%2C%20Ratio%2C%20Proportion%2C%20and%20Percent.html#n3">Notes 3 · Operations with Decimals</a><a class="chip" href="Chapter7-Decimals%2C%20Ratio%2C%20Proportion%2C%20and%20Percent.html#n4">Notes 4 · Ratio and Proportion</a><a class="chip" href="Chapter7-Decimals%2C%20Ratio%2C%20Proportion%2C%20and%20Percent.html#n5">Notes 5 · Percent</a></div></div>
+      <div class="row"><span class="lab">Activities</span><div class="chips"><a class="chip" href="Chapter7-Decimals%2C%20Ratio%2C%20Proportion%2C%20and%20Percent.html#a71">7.1 Exploring Decimals</a><a class="chip" href="Chapter7-Decimals%2C%20Ratio%2C%20Proportion%2C%20and%20Percent.html#a72">7.2 Decimal Representations of Fractions</a><a class="chip" href="Chapter7-Decimals%2C%20Ratio%2C%20Proportion%2C%20and%20Percent.html#a74">7.4 Multiplication of Decimals</a><a class="chip" href="Chapter7-Decimals%2C%20Ratio%2C%20Proportion%2C%20and%20Percent.html#a76">7.6 Ratio and Proportion</a><a class="chip" href="Chapter7-Decimals%2C%20Ratio%2C%20Proportion%2C%20and%20Percent.html#a77">7.7 Modeling Percent</a><a class="chip" href="Chapter7-Decimals%2C%20Ratio%2C%20Proportion%2C%20and%20Percent.html#a78">7.8 More on Modeling Percent</a><a class="chip" href="Chapter7-Decimals%2C%20Ratio%2C%20Proportion%2C%20and%20Percent.html#a79">7.9 Practicing with Percent</a><a class="chip" href="Chapter7-Decimals%2C%20Ratio%2C%20Proportion%2C%20and%20Percent.html#a712">7.12 Sample Solution: Working Backward</a><a class="chip" href="Chapter7-Decimals%2C%20Ratio%2C%20Proportion%2C%20and%20Percent.html#a711">7.11 Working Backward</a></div></div>
+      <div class="row"><span class="lab">Self-study</span><div class="chips"><a class="chip study" href="Chapter7-Decimals%2C%20Ratio%2C%20Proportion%2C%20and%20Percent.html#quiz">Self-Study Quiz</a><a class="chip study" href="Chapter7-Decimals%2C%20Ratio%2C%20Proportion%2C%20and%20Percent.html#practice">Practice Lab</a></div></div>
+    </div>
+  </article>
+  <article class="ch" id="ch8">
+    <a class="ch-head" href="Chapter8-Integers.html">
+      <span class="num">8</span>
+      <span class="ttl"><small>Chapter 8</small>Integers</span>
+      <span class="open">Open chapter <span aria-hidden="true">→</span></span>
+    </a>
+    <p class="blurb">Integers with red and black chips and the number line: addition, take-away and missing-addend subtraction, multiplication and division as set models, sign patterns, and floats and anchors.</p>
+    <div class="rows">
+      <div class="row"><span class="lab">Notes</span><div class="chips"><a class="chip" href="Chapter8-Integers.html#n1">Notes 1 · Introducing Integers</a><a class="chip" href="Chapter8-Integers.html#n2">Notes 2 · Multiplying and Ordering</a><a class="chip" href="Chapter8-Integers.html#n3">Notes 3 · Dividing Integers</a></div></div>
+      <div class="row"><span class="lab">Activities</span><div class="chips"><a class="chip" href="Chapter8-Integers.html#a81">8.1 Integer Subtraction</a><a class="chip" href="Chapter8-Integers.html#a82">8.2 Set Model for Multiplication</a><a class="chip" href="Chapter8-Integers.html#a84">8.4 Set Model for Division</a><a class="chip" href="Chapter8-Integers.html#a83">8.3 Integer Discussion</a></div></div>
+      <div class="row"><span class="lab">Self-study</span><div class="chips"><a class="chip study" href="Chapter8-Integers.html#quiz">Self-Study Quiz</a><a class="chip study" href="Chapter8-Integers.html#practice">Practice Lab</a></div></div>
+    </div>
+  </article>
+  <article class="ch" id="ch9">
+    <a class="ch-head" href="Chapter9-Rational%20Numbers%2C%20Real%20Numbers%2C%20and%20Algebra.html">
+      <span class="num">9</span>
+      <span class="ttl"><small>Chapter 9</small>Rational Numbers, Real Numbers, and Algebra</span>
+      <span class="open">Open chapter <span aria-hidden="true">→</span></span>
+    </a>
+    <p class="blurb">Rational and real numbers, closure and number-system classification, square roots on the geoboard, and solving equations and inequalities with a balance scale and work-backward diagrams.</p>
+    <div class="rows">
+      <div class="row"><span class="lab">Notes</span><div class="chips"><a class="chip" href="Chapter9-Rational%20Numbers%2C%20Real%20Numbers%2C%20and%20Algebra.html#n1">Notes 1 · The Set of Real Numbers</a><a class="chip" href="Chapter9-Rational%20Numbers%2C%20Real%20Numbers%2C%20and%20Algebra.html#n2">Notes 2 · Equations and Inequalities</a></div></div>
+      <div class="row"><span class="lab">Activities</span><div class="chips"><a class="chip" href="Chapter9-Rational%20Numbers%2C%20Real%20Numbers%2C%20and%20Algebra.html#a91">9.1 Rational Numbers</a><a class="chip" href="Chapter9-Rational%20Numbers%2C%20Real%20Numbers%2C%20and%20Algebra.html#a94">9.4 Square Roots on the Geoboard</a><a class="chip" href="Chapter9-Rational%20Numbers%2C%20Real%20Numbers%2C%20and%20Algebra.html#a95">9.5 Number Systems Summary</a><a class="chip" href="Chapter9-Rational%20Numbers%2C%20Real%20Numbers%2C%20and%20Algebra.html#a96">9.6 Thinking about Number Systems</a><a class="chip" href="Chapter9-Rational%20Numbers%2C%20Real%20Numbers%2C%20and%20Algebra.html#a92">9.2 Solving Equations</a><a class="chip" href="Chapter9-Rational%20Numbers%2C%20Real%20Numbers%2C%20and%20Algebra.html#a93">9.3 Inequalities</a><a class="chip" href="Chapter9-Rational%20Numbers%2C%20Real%20Numbers%2C%20and%20Algebra.html#a910">9.10 Skills Quiz Practice</a></div></div>
+      <div class="row"><span class="lab">Self-study</span><div class="chips"><a class="chip study" href="Chapter9-Rational%20Numbers%2C%20Real%20Numbers%2C%20and%20Algebra.html#quiz">Self-Study Quiz</a><a class="chip study" href="Chapter9-Rational%20Numbers%2C%20Real%20Numbers%2C%20and%20Algebra.html#practice">Practice Lab</a></div></div>
+    </div>
+  </article>
+  <article class="ch" id="ch10">
+    <a class="ch-head" href="Chapter10-Statistics.html">
+      <span class="num">10</span>
+      <span class="ttl"><small>Chapter 10</small>Statistics</span>
+      <span class="open">Open chapter <span aria-hidden="true">→</span></span>
+    </a>
+    <p class="blurb">Statistical problem solving: mean as leveling and balance, median and mode, variance and standard deviation built step by step, and spotting misleading graphs and statistics.</p>
+    <div class="rows">
+      <div class="row"><span class="lab">Notes</span><div class="chips"><a class="chip" href="Chapter10-Statistics.html#n1">Notes 1 · Introduction to Statistics</a><a class="chip" href="Chapter10-Statistics.html#n2">Notes 2 · Analyzing and Interpreting Data</a></div></div>
+      <div class="row"><span class="lab">Activities</span><div class="chips"><a class="chip" href="Chapter10-Statistics.html#a101">10.1 Interpretations of the Mean</a><a class="chip" href="Chapter10-Statistics.html#a102">10.2 Measures of Central Tendency</a><a class="chip" href="Chapter10-Statistics.html#a103">10.3 Measures of Dispersion</a><a class="chip" href="Chapter10-Statistics.html#a105">10.5 True/False Practice</a></div></div>
+      <div class="row"><span class="lab">Self-study</span><div class="chips"><a class="chip study" href="Chapter10-Statistics.html#quiz">Self-Study Quiz</a><a class="chip study" href="Chapter10-Statistics.html#practice">Practice Lab</a></div></div>
+    </div>
+  </article>
+  <article class="ch" id="ch11">
+    <a class="ch-head" href="Chapter11-Probability.html">
+      <span class="num">11</span>
+      <span class="ttl"><small>Chapter 11</small>Probability</span>
+      <span class="open">Open chapter <span aria-hidden="true">→</span></span>
+    </a>
+    <p class="blurb">Experimental and theoretical probability, outcome and probability trees, counting, conditional probability and expected value. Dice, spinners, a card deck, a cup of blocks and a horse-race simulation.</p>
+    <div class="rows">
+      <div class="row"><span class="lab">Notes</span><div class="chips"><a class="chip" href="Chapter11-Probability.html#n1">Notes 1 · Introducing Probability</a><a class="chip" href="Chapter11-Probability.html#n2">Notes 2 · Multistage Experiments</a><a class="chip" href="Chapter11-Probability.html#n3">Notes 3 · Conditional Probability and Expected Value</a></div></div>
+      <div class="row"><span class="lab">Activities</span><div class="chips"><a class="chip" href="Chapter11-Probability.html#a110">11.0 Common Probability Scenarios</a><a class="chip" href="Chapter11-Probability.html#a111">11.1 Introducing Probability</a><a class="chip" href="Chapter11-Probability.html#a112">11.2 Outcome and Probability Trees</a><a class="chip" href="Chapter11-Probability.html#a113">11.3 More Fun with Trees</a><a class="chip" href="Chapter11-Probability.html#a114">11.4 Probability Misconceptions</a><a class="chip" href="Chapter11-Probability.html#a117">11.7 Extra Fun Probability Review</a></div></div>
+      <div class="row"><span class="lab">Self-study</span><div class="chips"><a class="chip study" href="Chapter11-Probability.html#quiz">Self-Study Quiz</a><a class="chip study" href="Chapter11-Probability.html#practice">Practice Lab</a></div></div>
+    </div>
+  </article>
+  </div>
+
+  <h2 class="sec" id="final">Final exam</h2>
+  <article class="ch final">
+    <a class="ch-head" href="MTH212-Final-Exam-Review.html">
+      <span class="num">★</span>
+      <span class="ttl"><small>All chapters</small>Final Exam Review</span>
+      <span class="open">Open review <span aria-hidden="true">→</span></span>
+    </a>
+    <p class="blurb">A comprehensive practice final covering Chapters 6–11, with questions modeled on the course activities and a detailed solution for every item. It also has a final quiz for each chapter and a practice lab that generates new problems from every chapter.</p>
+    <div class="rows">
+      <div class="row"><span class="lab">Practice final</span><div class="chips"><a class="chip study" href="MTH212-Final-Exam-Review.html#qall">Comprehensive practice final</a><a class="chip study" href="MTH212-Final-Exam-Review.html#practice">Final Practice Lab</a></div></div>
+      <div class="row"><span class="lab">Chapter quizzes</span><div class="chips"><a class="chip" href="MTH212-Final-Exam-Review.html#q6">Chapter 6</a><a class="chip" href="MTH212-Final-Exam-Review.html#q7">Chapter 7</a><a class="chip" href="MTH212-Final-Exam-Review.html#q8">Chapter 8</a><a class="chip" href="MTH212-Final-Exam-Review.html#q9">Chapter 9</a><a class="chip" href="MTH212-Final-Exam-Review.html#q10">Chapter 10</a><a class="chip" href="MTH212-Final-Exam-Review.html#q11">Chapter 11</a></div></div>
+    </div>
+  </article>
+
+  
+
+  <footer><span><b>Oregon State University</b> · MTH 212 · Foundations of Elementary Mathematics II</span><span>All pages run in the browser. No login needed.</span></footer>
+</div>
+<script>
+(() => {
+  const root = document.documentElement, b = document.getElementById('themeT');
+  const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  try { const t = localStorage.getItem('osu-theme'); if (t) root.dataset.theme = t; } catch (e) {}
+  const lab = () => b.textContent = dark() ? 'Light mode' : 'Dark mode';
+  b.onclick = () => { root.dataset.theme = dark() ? 'light' : 'dark'; try { localStorage.setItem('osu-theme', root.dataset.theme); } catch (e) {} lab(); };
+  lab();
+})();
+</script>
+</body>
+</html>
